@@ -199,7 +199,7 @@ h2 + .vrai { border: 2px solid var(--su); border-radius: 12px 8px 14px 9px / 8px
 @keyframes tampon { from { transform: rotate(-4deg) scale(1.7); opacity: 0; } }
 
 /* ---------- Boss et fin ---------- */
-.centre { text-align: center; padding-top: 16vh; }
+.centre { text-align: center; padding-top: 12vh; }
 .centre .titre, .centre .tampon { color: var(--couleur); }
 .centre p + p, .centre h1 + p { margin-top: 12px; }
 .grand { font-size: 23px; }
@@ -222,7 +222,6 @@ dialog .boutons { margin-top: 18px; }
 .profils li:first-child { margin-top: 14px; }
 .profils button { display: flex; justify-content: space-between; align-items: center; gap: 14px; width: 100%; min-height: 78px; text-align: left; }
 .profils .nom { --couleur: var(--encre); overflow-wrap: anywhere; }
-.profils [aria-current] .nom { --couleur: var(--analyse); }
 .profils .discret { flex: none; text-align: right; }
 input[type=text] { display: block; width: 100%; margin-top: 6px; padding: 10px 14px; font: 400 22px/1.4 var(--livre); color: inherit; background: none; border: 2px solid var(--encre); border-radius: 12px 8px 14px 9px; }
 input[type=text]:focus { outline: 3px solid var(--analyse); outline-offset: 2px; }
@@ -230,3 +229,15 @@ input[type=text]:focus { outline: 3px solid var(--analyse); outline-offset: 2px;
 .departs button span { display: block; font: 400 16px/1.4 var(--livre); color: var(--doux); }
 dialog .boutons { flex-wrap: wrap; }
 dialog .boutons button { min-width: 96px; }
+
+input[type=password] { display: block; width: 100%; margin-top: 6px; padding: 10px 14px; font: 400 22px/1.4 var(--livre); color: inherit; background: none; border: 2px solid var(--encre); border-radius: 12px 8px 14px 9px; }
+input[type=password]:focus { outline: 3px solid var(--analyse); outline-offset: 2px; }
+#code { letter-spacing: .3em; }
+form { margin-top: 18px; }
+form p { margin-top: 8px; }
+#nom + label { display: block; margin-top: 16px; }
+.case { display: flex; align-items: center; gap: 10px; min-height: 48px; margin-top: 6px; text-align: left; }
+.case input { width: 24px; height: 24px; flex: none; accent-color: var(--analyse); }
+.centre form { max-width: 300px; margin: 22px auto 0; }
+.centre #code { text-align: center; }
+.occupe #app button { opacity: .6; }

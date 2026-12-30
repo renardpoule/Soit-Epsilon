@@ -1,0 +1,13 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "profils": {
+      "$cle": {
+        ".read": "$cle.length === 64",
+        ".write": "$cle.length === 64 && newData.exists()",
+        ".validate": "newData.isString() && newData.val().length < 120000"
+      }
+    }
+  }
+}

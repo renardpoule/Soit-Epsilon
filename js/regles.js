@@ -74,10 +74,16 @@ export const estActif = (etat, cle) => etat.reglages.chapitres[cle] ?? (etat.dep
 const enJeu = (etat, c, jour) => estActif(etat, cleChapitre(c)) && !examenPasse(c.matiere, jour);
 const estDue = (s, jour) => s.du !== null && s.du <= jour;
 
+// `t` : instant de la note, pour départager deux appareils (voir fusionner).
+function ranger(etat, carte, s, t) {
+  if (t) s.t = t;
+  etat.cartes[carte.id] = s;
+}
+
 // Note une carte du mode 1 : "rate", "presque" ou "su".
 // Une carte revue avant sa date peut descendre, mais pas monter : sinon il suffirait
 // de rejouer dix fois la même carte le même jour pour la croire sue.
-export function noter(etat, carte, note, jour) {
+export function noter(etat, carte, note, jour, t) {
   const s = { ...suivi(etat, carte) };
   const enAvance = s.vu !== null && !estDue(s, jour);
   if (note === 'rate') {
@@ -91,15 +97,15 @@ export function noter(etat, carte, note, jour) {
   }
   s.vu ??= jour;
   s.d = jour;
-  etat.cartes[carte.id] = s;
+  ranger(etat, carte, s, t);
 }
 
 // Énoncé à vérifier manqué : la carte redescend au niveau 0 du mode 1.
-export function redescendre(etat, carte, jour) {
+export function redescendre(etat, carte, jour, t) {
   const s = { ...suivi(etat, carte) };
   if (!estDue(s, jour)) s.du = prochaine(carte.matiere, 1, jour);
   s.n = 0;
-  etat.cartes[carte.id] = s;
+  ranger(etat, carte, s, t);
 }
 
 /* ---------- Choix des cartes ---------- */
@@ -289,6 +295,34 @@ export function prevision(cartes, etat, jour, toutes = false) {
   return { date: Object.values(fin).sort().pop() ?? null, fin, retard, conseil };
 }
 
+/* ---------- Un profil sur plusieurs appareils ---------- */
+
+// Texte identique pour deux objets de même contenu, quel que soit l'ordre des clés.
+export const canon = (x) => JSON.stringify(x, (_, v) =>
+  (v !== null && typeof v === 'object' && !Array.isArray(v)
+    ? Object.fromEntries(Object.entries(v).sort(([a], [b]) => (a < b ? -1 : 1))) : v));
+
+const plusRecent = (a, b, ta = 0, tb = 0) => (ta !== tb ? (ta > tb ? a : b) : canon(a) >= canon(b) ? a : b);
+
+// Réunit deux versions d'un même profil, sans rien perdre : pour chaque carte, la note la plus
+// récente ; tous les jours joués ; tous les boss. L'ordre des deux versions ne change rien.
+export function fusionner(a, b) {
+  const r = structuredClone(plusRecent(a, b, a.maj, b.maj)); // nom, réglages, signalements
+  r.debut = a.debut < b.debut ? a.debut : b.debut;
+  r.jours = [...new Set([...a.jours, ...b.jours])].sort();
+  r.cartes = {};
+  for (const id of Object.keys({ ...a.cartes, ...b.cartes }).sort()) {
+    const x = a.cartes[id];
+    const y = b.cartes[id];
+    r.cartes[id] = structuredClone(x && y ? plusRecent(x, y, x.t, y.t) : x ?? y);
+  }
+  r.boss = {};
+  for (const k of Object.keys({ ...a.boss, ...b.boss }).sort()) {
+    r.boss[k] = [a.boss[k], b.boss[k]].filter(Boolean).sort().pop();
+  }
+  return r;
+}
+
 /* ---------- Sauvegarde ---------- */
 
 const estDate = (x) => typeof x === 'string' && /^\d{4}-\d\d-\d\d$/.test(x);
@@ -301,11 +335,13 @@ export const nomValide = (x) => typeof x === 'string' && x === x.trim() && x.len
 export function estValide(e) {
   return (
     estObjet(e) && e.v === 1 && estDate(e.debut) &&
+    (e.maj === undefined || Number.isFinite(e.maj)) &&
     nomValide(e.nom) && ['prevu', 'zero'].includes(e.depart) &&
     estObjet(e.cartes) &&
     Object.values(e.cartes).every(
       (s) => estObjet(s) && Number.isInteger(s.n) && s.n >= 0 && s.n <= 4 &&
-        [s.du, s.vu, s.d].every((x) => x === null || estDate(x)),
+        [s.du, s.vu, s.d].every((x) => x === null || estDate(x)) &&
+        (s.t === undefined || Number.isFinite(s.t)),
     ) &&
     Array.isArray(e.jours) && e.jours.every(estDate) &&
     estObjet(e.boss) && Object.values(e.boss).every(estDate) &&

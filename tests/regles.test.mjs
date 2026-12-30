@@ -193,3 +193,28 @@ test('profil parti de zéro : tout est nouveau, tout est activé, tout est vu à
   assert.deepEqual(p.retard, []);
   assert.equal(R.composerPartie(cartes, e, J0, graine(1)).length, 10);
 });
+
+test('fusion de deux appareils : rien de perdu, ordre sans importance', () => {
+  const base = R.etatNeuf(J0);
+  R.noter(base, par('an-06'), 'su', J0, 100);
+  const a = structuredClone(base);
+  const b = structuredClone(base);
+  R.noter(a, par('an-06'), 'rate', '2026-12-31', 200);
+  R.noter(a, par('an-09'), 'su', '2026-12-31', 210);
+  a.jours.push('2026-12-31');
+  R.noter(b, par('an-06'), 'su', '2027-01-01', 300);
+  R.noter(b, par('al-02'), 'su', '2027-01-01', 310);
+  b.jours.push('2027-01-01');
+  b.boss['analyse-1'] = '2027-01-01';
+  a.reglages.nouvelles = 12;
+  a.maj = 250;
+  const f = R.fusionner(a, b);
+  assert.equal(R.canon(f), R.canon(R.fusionner(b, a)));
+  assert.equal(R.canon(f), R.canon(R.fusionner(f, a)));
+  assert.equal(f.cartes['an-06'].t, 300);
+  assert.deepEqual(Object.keys(f.cartes), ['al-02', 'an-06', 'an-09']);
+  assert.deepEqual(f.jours, ['2026-12-31', '2027-01-01']);
+  assert.deepEqual([f.boss['analyse-1'], f.reglages.nouvelles], ['2027-01-01', 12]);
+  assert.ok(R.estValide(f));
+  assert.ok(R.estValide(base));
+});

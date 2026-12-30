@@ -7,6 +7,8 @@ const PREFIXE = 'soit-epsilon:';
 const CLE_LISTE = `${PREFIXE}profils`;
 const CLE_SESSION = `${PREFIXE}session`;
 export const cleEtat = (id) => `${PREFIXE}progression:${id}`;
+const cleLien = (id) => `${PREFIXE}lien:${id}`;
+const CLE_RESTER = `${PREFIXE}rester`;
 const clePartie = (id) => `${PREFIXE}partie:${id}`;
 
 function lire(cle) {
@@ -46,17 +48,27 @@ export function supprimerProfil(id) {
   ecrire(CLE_LISTE, ids().filter((x) => x !== id));
   ecrire(cleEtat(id), null);
   ecrire(clePartie(id), null);
+  ecrire(cleLien(id), null);
+  if (lire(CLE_RESTER) === id) ecrire(CLE_RESTER, null);
 }
 export const enregistrerEtat = (id, etat) => ecrire(cleEtat(id), etat);
 export const chargerPartie = (id) => lire(clePartie(id));
 export const enregistrerPartie = (id, partie) => ecrire(clePartie(id), partie);
+
+// Ce qui relie un profil à son nom et son code : { uid, id, cle, epoque, perime }.
+// Le code lui-même n'est jamais enregistré.
+export const chargerLien = (id) => lire(cleLien(id));
+export const enregistrerLien = (id, lien) => ecrire(cleLien(id), lien);
+// Le profil ouvert sans redemander le code ("rester connecté").
+export const resterConnecte = () => lire(CLE_RESTER);
+export const choisirRester = (id) => ecrire(CLE_RESTER, id);
 
 // Le joueur choisi, gardé tant que l'application reste ouverte (même si la page se recharge).
 export const joueurSession = () => {
   try { return sessionStorage.getItem(CLE_SESSION); } catch { return null; }
 };
 export const retenirJoueur = (id) => {
-  try { sessionStorage.setItem(CLE_SESSION, id); } catch { /* sans gravité : on redemandera */ }
+  try { if (id) sessionStorage.setItem(CLE_SESSION, id); else sessionStorage.removeItem(CLE_SESSION); } catch { /* sans gravité : on redemandera */ }
 };
 
 export function demanderPersistance() {

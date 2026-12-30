@@ -1,5 +1,6 @@
 import * as R from './regles.js';
 import * as S from './stockage.js';
+import * as L from './ligne.js';
 import { rendre, ajuster } from './maths.js';
 import { VERSION } from './version.js';
 
@@ -33,6 +34,8 @@ let cartes = [];
 let parId = new Map();
 let joueur = null; // identifiant du profil en cours
 let etat = null; // sa progression
+let lien = null; // ce qui relie le profil à son nom et son code
+let profilVise = null; // profil touché dans la liste, code pas encore donné
 let partie = null; // { type, cle, date, items, i, etape, fautes, reponse }
 let ecran = 'accueil';
 let bossVise = null;
@@ -52,6 +55,7 @@ function sauver() {
   const a = S.enregistrerEtat(joueur, etat);
   const b = S.enregistrerPartie(joueur, partie);
   stockageOK = a && b;
+  prevoirEnvoi();
 }
 
 /* ---------- Dessins à la craie ---------- */
@@ -132,7 +136,7 @@ function voirAccueil() {
   haut.innerHTML = '';
   vue.innerHTML = `
     <div class="rang"><h1 class="titre">Soit ${rendre('$\\varepsilon > 0$')}</h1>
-      <button class="lien joueur" data-a="aller" data-v="profils" aria-label="Changer de joueur, ${echapper(etat.nom)} joue">${echapper(etat.nom)}</button></div>
+      <button class="lien joueur" data-a="changer" aria-label="Changer de joueur, ${echapper(etat.nom)} joue">${echapper(etat.nom)}</button></div>
     <p class="serie">${s.total ? `<span><strong>${pluriel(s.total, 'jour')}</strong> d'affilée</span>` : 'Une partie, et ta série commence.'}${
       s.total ? `<span class="discret">${s.jokerUtilise ? 'Joker de la semaine utilisé' : 'Joker de la semaine disponible'}</span>` : ''}</p>
     ${stockageOK ? '' : '<p class="alerte">Ta progression ne peut pas être enregistrée : le stockage du navigateur est plein ou bloqué. Exporte-la depuis les réglages.</p>'}
@@ -198,8 +202,8 @@ function voirReglages() {
   haut.innerHTML = '';
   vue.innerHTML = `<h1 class="titre">Réglages</h1>
     <section><h2>Profil</h2>
-      <p><strong>${echapper(etat.nom)}</strong>. Les réglages et la sauvegarde ci-dessous sont ceux de ce profil.</p>
-      <div class="boutons"><button class="second" data-a="renommer">Renommer</button><button class="second" data-a="aller" data-v="profils">Changer</button></div>
+      <p><strong>${echapper(etat.nom)}</strong>. <span id="statut">${texteStatut()}</span></p>
+      <div class="boutons"><button class="second" data-a="identite">Nom et code</button><button class="second" data-a="changer">Changer</button></div>
       <button class="lien" data-a="supprimer">Supprimer ce profil</button></section>
     <section><h2>Nouvelles cartes par jour</h2>
       <div class="pas"><button data-a="nouvelles" data-v="-1" aria-label="Une de moins" ${etat.reglages.nouvelles <= R.NOUVELLES_MIN ? 'disabled' : ''}>−</button>
@@ -207,7 +211,8 @@ function voirReglages() {
       <button data-a="nouvelles" data-v="1" aria-label="Une de plus" ${etat.reglages.nouvelles >= R.NOUVELLES_MAX ? 'disabled' : ''}>+</button></div>
       ${textePrevision()}</section>
     <section><h2>Sauvegarde</h2>
-      <p>Ta progression reste sur cet appareil. Safari peut effacer les données d'un site peu utilisé : exporte-la de temps en temps. Le même fichier sert à passer du téléphone à l'ordinateur.</p>
+      <p><strong>Ta progression s'enregistre toute seule</strong> après chaque carte${L.EN_LIGNE ? ', dans ton profil. Avec ton nom et ton code, tu la retrouves sur n\'importe quel appareil' : ', sur cet appareil'}.</p>
+      <p>${L.EN_LIGNE ? 'L\'export est une copie de secours en plus.' : 'L\'export sert de copie de secours, si Safari efface les données du site ou si tu perds ton téléphone. Il sert aussi à passer du téléphone à l\'ordinateur.'}</p>
       <p class="discret">${etat.sauvegarde ? `Dernier export le ${dateFr(etat.sauvegarde)}.` : 'Pas encore exportée.'}</p>
       <div class="boutons"><button class="second" data-a="importer">Importer</button><button class="second" data-a="exporter">Exporter</button></div>
       <input type="file" id="fichier" accept=".json,application/json" hidden></section>
@@ -223,25 +228,35 @@ function voirReglages() {
 /* ---------- Profils ---------- */
 
 function voirProfils() {
-  haut.innerHTML = joueur ? '<button class="quitter" data-a="aller" data-v="accueil" aria-label="Retour">✕</button>' : '';
+  haut.innerHTML = '';
   vue.innerHTML = `<h1 class="titre">Qui joue ?</h1>
     <ul class="profils">${S.profils().map(({ id, etat: e }) => {
       const s = R.serie(e.jours, jour());
       const sues = cartes.filter((c) => R.suivi(e, c).n >= R.NIVEAU_SU).length;
-      return `<li><button data-a="entrer" data-v="${id}"${id === joueur ? ' aria-current="true"' : ''}><span class="nom">${echapper(e.nom)}</span>
-        <span class="discret">${pluriel(sues, 'carte sue', 'cartes sues')}<br>${s.total ? `${pluriel(s.total, 'jour')} d'affilée` : 'pas de série en cours'}</span></button></li>`;
+      return `<li><button data-a="ouvrir" data-v="${id}"><span class="nom">${echapper(e.nom)}</span>
+        <span class="discret">${sues} sues sur ${cartes.length}<br>${s.total ? `${pluriel(s.total, 'jour')} d'affilée` : 'pas de série en cours'}</span></button></li>`;
     }).join('')}</ul>`;
-  bas.innerHTML = '<div class="boutons"><button class="second" data-a="aller" data-v="nouveau">Nouveau profil</button></div>';
+  bas.innerHTML = `<div class="boutons">${L.EN_LIGNE ? '<button class="second" data-a="aller" data-v="retrouver">J\'ai un profil</button>' : ''}
+    <button class="second" data-a="aller" data-v="nouveau">Nouveau profil</button></div>`;
 }
+
+const retour = () => (S.profils().length ? '<button class="quitter" data-a="aller" data-v="profils" aria-label="Retour">✕</button>' : '');
+const champNom = (v = '') => `<label for="nom">Ton prénom ou ton pseudo</label>
+  <input id="nom" type="text" maxlength="${R.NOM_MAX}" autocomplete="username" autocapitalize="words" spellcheck="false" value="${echapper(v)}">`;
+const champCode = (titre, nouveau) => `<label for="code">${titre}</label>
+  <input id="code" type="${nouveau ? 'text' : 'password'}" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="${nouveau ? 'off' : 'current-password'}">`;
+const champRester = `<label class="case"><input id="rester" type="checkbox" checked> Rester connecté sur cet appareil</label>`;
+const zoneSouci = '<p class="alerte" id="souci" role="alert"></p>';
 
 function voirNouveau() {
   const compte = (x) => cartes.filter((c) => c.etat_initial === x).length;
-  haut.innerHTML = S.profils().length ? '<button class="quitter" data-a="aller" data-v="profils" aria-label="Retour">✕</button>' : '';
+  haut.innerHTML = retour();
   vue.innerHTML = `<h1 class="titre">Nouveau profil</h1>
-    <p>Chaque profil a sa progression, sa série et ses réglages. Tout reste sur cet appareil.</p>
-    <section><label for="nom">Ton prénom ou ton pseudo</label>
-      <input id="nom" type="text" maxlength="${R.NOM_MAX}" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="done">
-      <p class="alerte" id="souci" role="alert"></p></section>
+    <p>Chaque profil a son code, sa progression et sa série. Tout s'enregistre tout seul.</p>
+    ${L.EN_LIGNE ? '<p><button class="lien" data-a="aller" data-v="retrouver">J\'ai déjà un profil</button></p>' : ''}
+    <form>${champNom()}${champCode('Ton code à 6 chiffres', true)}
+      <p class="discret">Retiens-le : personne ne peut le retrouver à ta place. Ne prends pas celui de ton téléphone ou de ta carte.</p>
+      ${champRester}${zoneSouci}</form>
     <section class="departs"><h2>D'où pars-tu ?</h2>
       <button class="second" data-a="creer" data-v="zero">De zéro<span>Toutes les cartes sont nouvelles, tous les chapitres sont activés.</span></button>
       <button class="second" data-a="creer" data-v="prevu">Départ préparé<span>${compte('su')} cartes déjà sues, ${compte('a_revoir')} à revoir en premier, algèbre 3 à 7 désactivés.</span></button></section>
@@ -250,11 +265,205 @@ function voirNouveau() {
   bas.innerHTML = '';
 }
 
+// Demande le code d'un profil de l'appareil, ou en fait choisir un s'il n'en a pas encore.
+function voirCode() {
+  const e = S.chargerEtat(profilVise);
+  const sans = !S.chargerLien(profilVise);
+  haut.innerHTML = retour();
+  vue.innerHTML = `<div class="centre"><h1 class="titre">${echapper(e.nom)}</h1>
+    ${sans ? '<p>Choisis un code pour protéger ce profil. Retiens-le : personne ne peut le retrouver à ta place.</p>' : ''}
+    <form data-f="valider">${champCode(sans ? 'Nouveau code à 6 chiffres' : 'Code à 6 chiffres', sans)}${champRester}${zoneSouci}</form></div>`;
+  bas.innerHTML = `<div class="boutons"><button class="principal" data-a="valider">${sans ? 'Choisir ce code' : 'Entrer'}</button></div>`;
+}
+
+function voirRetrouver() {
+  haut.innerHTML = retour() || '<button class="quitter" data-a="aller" data-v="nouveau" aria-label="Retour">✕</button>';
+  vue.innerHTML = `<h1 class="titre">Retrouver mon profil</h1><p>Le nom et le code que tu utilises sur ton autre appareil.</p>
+    <form data-f="retrouver">${champNom()}${champCode('Code à 6 chiffres', false)}${champRester}${zoneSouci}</form>`;
+  bas.innerHTML = '<div class="boutons"><button class="principal" data-a="retrouver">Retrouver</button></div>';
+}
+
 const nomPris = (nom, sauf = null) =>
   S.profils().some((p) => p.id !== sauf && p.etat.nom.toLowerCase() === nom.toLowerCase());
-// Le problème du nom, ou une chaîne vide s'il convient.
-const souciNom = (nom, sauf) =>
-  (!nom ? 'Écris d\'abord un nom.' : nomPris(nom, sauf) ? 'Ce nom est déjà pris sur cet appareil.' : '');
+
+/* Ce que l'écran demande : un nom, un code. */
+function souci(texte, champ = '#code') {
+  $('#souci').textContent = texte;
+  if (texte) $(champ)?.focus();
+}
+const nomSaisi = () => $('#nom').value.trim();
+const codeSaisi = () => $('#code').value.trim();
+const SANS_RESEAU = 'Pas de réseau. Réessaie dans un instant.';
+const DEJA_PRIS = 'Quelqu\'un utilise déjà ce nom avec ce code. Choisis un autre code.';
+
+// Une seule action à la fois : le calcul du code prend une fraction de seconde.
+let occupe = false;
+async function seul(action) {
+  if (occupe) return;
+  occupe = true;
+  document.body.classList.add('occupe');
+  try {
+    await action();
+  } finally {
+    occupe = false;
+    document.body.classList.remove('occupe');
+  }
+}
+
+const nouveauLien = async (nom, code) => ({
+  uid: crypto.randomUUID(), epoque: Date.now(), ...(await L.deriver(nom, code)),
+});
+// "libre", "pris" ou "inconnu" (pas de réseau).
+async function place(l) {
+  if (!L.EN_LIGNE) return 'libre';
+  try {
+    const d = await L.lire(l);
+    return !d || d.fin ? 'libre' : 'pris';
+  } catch {
+    return 'inconnu';
+  }
+}
+
+// Installe un profil sur l'appareil et l'ouvre.
+function installer(e, l, rester) {
+  const id = S.creerProfil(e);
+  if (!id) return informer('Le navigateur refuse d\'enregistrer sur cet appareil (navigation privée ou stockage plein).');
+  S.demanderPersistance();
+  if (!l) {
+    // Importé d'un fichier : il lui faut un code avant de jouer.
+    deconnecter();
+    profilVise = id;
+    return aller('code');
+  }
+  S.enregistrerLien(id, l);
+  S.choisirRester(rester ? id : null);
+  entrer(id);
+}
+function deconnecter() {
+  if (joueur) synchroniser(joueur);
+  if (joueur && S.resterConnecte() === joueur) S.choisirRester(null);
+  S.retenirJoueur(null);
+  joueur = null;
+  etat = null;
+  lien = null;
+  partie = null;
+}
+
+/* ---------- En ligne ---------- */
+
+let statut = ''; // '', 'ok', 'attente' ou 'conflit'
+let minuterie = 0;
+let enCours = false;
+let encore = null;
+let dernierEnvoi = ''; // contenu connu de la base, pour ne pas renvoyer la même chose
+
+function texteStatut() {
+  if (!L.EN_LIGNE) return 'Ta progression est enregistrée sur cet appareil.';
+  return {
+    ok: 'Ta progression est enregistrée en ligne.',
+    attente: 'Enregistré sur cet appareil. L\'envoi se fera dès que le réseau revient.',
+    conflit: 'Quelqu\'un utilise déjà ton nom avec le même code : change ton code pour enregistrer en ligne.',
+  }[statut] ?? 'Enregistrement en ligne en cours.';
+}
+function majStatut(s) {
+  statut = s;
+  const el = $('#statut');
+  if (el) el.textContent = texteStatut();
+}
+function prevoirEnvoi(delai = 4000) {
+  if (!L.EN_LIGNE || !joueur || !lien || statut === 'conflit' || R.canon(etat) === dernierEnvoi) return;
+  clearTimeout(minuterie);
+  minuterie = setTimeout(() => synchroniser(joueur), delai);
+}
+
+// Réserve la ligne pour une opération qui déplace ou efface le profil.
+async function sansEnvoi(action) {
+  while (enCours) await new Promise((ok) => { setTimeout(ok, 60); });
+  enCours = true;
+  clearTimeout(minuterie);
+  try {
+    return await action();
+  } finally {
+    enCours = false;
+    encore = null;
+  }
+}
+
+// Lit le profil en ligne, le réunit avec celui de l'appareil, puis renvoie le résultat.
+async function synchroniser(id) {
+  const l = S.chargerLien(id);
+  if (!L.EN_LIGNE || !l || l.perime) return;
+  if (enCours) {
+    encore = id;
+    return;
+  }
+  enCours = true;
+  clearTimeout(minuterie);
+  try {
+    const d = await L.lire(l);
+    const local = id === joueur ? etat : S.chargerEtat(id);
+    const actuel = S.chargerLien(id); // a pu changer pendant la lecture
+    if (!local || actuel?.id !== l.id) return;
+    if (d?.fin) return partiAilleurs(id, d.fin);
+    if (d && d.uid !== actuel.uid) {
+      if (id === joueur) majStatut('conflit');
+      return;
+    }
+    if (d && !R.estValide(d.etat)) throw new Error('profil en ligne illisible');
+    // Une époque plus récente vient d'un import : elle remplace tout au lieu de fusionner.
+    let resultat = local;
+    if (d && d.epoque > actuel.epoque) resultat = d.etat;
+    else if (d && d.epoque === actuel.epoque) resultat = R.fusionner(local, d.etat);
+    const epoque = Math.max(actuel.epoque, d?.epoque ?? 0);
+    const texte = R.canon(resultat);
+    if (texte !== R.canon(local)) {
+      S.enregistrerEtat(id, resultat);
+      if (id === joueur) {
+        etat = resultat;
+        if (['accueil', 'progression', 'reglages'].includes(ecran) && !dialogue.open) afficher();
+      }
+    }
+    if (epoque !== actuel.epoque) {
+      actuel.epoque = epoque;
+      S.enregistrerLien(id, actuel);
+      if (id === joueur) lien = actuel;
+    }
+    if (!d || d.epoque !== epoque || R.canon(d.etat) !== texte) {
+      await L.ecrire(actuel, { uid: actuel.uid, epoque, etat: JSON.parse(texte) });
+    }
+    if (id === joueur) {
+      dernierEnvoi = texte;
+      majStatut('ok');
+    }
+  } catch {
+    if (id === joueur) majStatut('attente');
+  } finally {
+    enCours = false;
+    const suivant = encore;
+    encore = null;
+    if (suivant) synchroniser(suivant);
+    else prevoirEnvoi(statut === 'attente' ? 30000 : 4000);
+  }
+}
+
+// Le profil a été effacé, ou son nom ou son code changé, depuis un autre appareil.
+function partiAilleurs(id, fin) {
+  const nom = S.chargerEtat(id).nom;
+  const ouvert = id === joueur;
+  if (ouvert) {
+    joueur = null; // rien à renvoyer
+    deconnecter();
+  }
+  if (fin === 'supprime') S.supprimerProfil(id);
+  else S.enregistrerLien(id, { ...S.chargerLien(id), perime: true });
+  if (ouvert) {
+    aller(S.profils().length ? 'profils' : 'nouveau');
+    informer(fin === 'supprime' ? `Le profil ${echapper(nom)} a été effacé depuis un autre appareil.`
+      : `Le nom ou le code de ${echapper(nom)} a changé sur un autre appareil. Entre les nouveaux.`);
+  }
+}
+
+/* ---------- Ouvrir un profil ---------- */
 
 // Une partie interrompue se reprend le jour même.
 function lirePartie(id) {
@@ -266,25 +475,16 @@ function entrer(id) {
   if (!e) return aller('profils');
   joueur = id;
   etat = e;
+  lien = S.chargerLien(id);
+  dernierEnvoi = '';
+  statut = '';
   bilan = null;
   bossVise = null;
   partie = lirePartie(id);
   S.retenirJoueur(id);
   aller('accueil');
+  synchroniser(id);
 }
-function ajouterProfil(e) {
-  const id = S.creerProfil(e);
-  if (!id) return informer('Le navigateur refuse d\'enregistrer sur cet appareil (navigation privée ou stockage plein).');
-  S.demanderPersistance();
-  entrer(id);
-}
-function quitterProfil() {
-  joueur = null;
-  etat = null;
-  partie = null;
-  aller(S.profils().length ? 'profils' : 'nouveau');
-}
-
 /* ---------- Partie ---------- */
 
 const refTexte = (c) => `${MATIERES[c.matiere].toLowerCase()}, chap. ${c.chapitre}, ${c.ref}`.replace(/, Chapitre \d+$/, '');
@@ -412,7 +612,7 @@ function voirFin() {
 
 /* ---------- Affichage et actions ---------- */
 
-const VUES = { accueil: voirAccueil, progression: voirProgression, reglages: voirReglages, boss: voirBoss, partie: voirPartie, fin: voirFin, profils: voirProfils, nouveau: voirNouveau };
+const VUES = { accueil: voirAccueil, progression: voirProgression, reglages: voirReglages, boss: voirBoss, partie: voirPartie, fin: voirFin, profils: voirProfils, nouveau: voirNouveau, code: voirCode, retrouver: voirRetrouver };
 
 // Espace insécable avant la ponctuation double, à l'affichage seulement.
 function insecables(racine) {
@@ -444,6 +644,7 @@ function aller(e) {
 }
 
 function demander(html, actions) {
+  if (dialogue.open) dialogue.close();
   dialogue.innerHTML = `${html}<div class="boutons">${actions}</div>`;
   insecables(dialogue);
   dialogue.returnValue = '';
@@ -471,40 +672,138 @@ const ACTIONS = {
   erreurs: () => lancer('erreur'),
   boss: () => lancer('boss'),
   reprendre: () => aller('partie'),
-  entrer: (v) => entrer(v),
-  creer(v) {
-    const nom = $('#nom').value.trim();
-    const souci = souciNom(nom);
-    if (souci) {
-      $('#souci').textContent = souci;
-      return $('#nom').focus();
-    }
-    ajouterProfil(R.etatNeuf(jour(), nom, v));
+  ouvrir(v) {
+    if (S.chargerLien(v)?.perime) return aller('retrouver');
+    profilVise = v;
+    aller('code');
   },
-  async renommer() {
-    const r = await demander(`<label for="nom">Nouveau nom</label><input id="nom" type="text" maxlength="${R.NOM_MAX}" autocomplete="off" spellcheck="false" value="${echapper(etat.nom)}">`,
-      boutonDialogue('non', 'Annuler', 'second') + boutonDialogue('oui', 'Renommer', 'principal'));
+  changer() {
+    deconnecter();
+    aller('profils');
+  },
+  valider: () => seul(async () => {
+    const code = codeSaisi();
+    const rester = $('#rester').checked;
+    if (!L.codeValide(code)) return souci('Le code a 6 chiffres.');
+    const e = S.chargerEtat(profilVise);
+    const l = S.chargerLien(profilVise);
+    if (l) {
+      if ((await L.deriver(e.nom, code)).id !== l.id) {
+        $('#code').value = '';
+        return souci('Ce n\'est pas le bon code.');
+      }
+    } else {
+      const n = await nouveauLien(e.nom, code);
+      if ((await place(n)) === 'pris') return souci(DEJA_PRIS);
+      S.enregistrerLien(profilVise, n);
+    }
+    S.choisirRester(rester ? profilVise : null);
+    entrer(profilVise);
+  }),
+  creer: (depart) => seul(async () => {
+    const nom = nomSaisi();
+    const code = codeSaisi();
+    const rester = $('#rester').checked;
+    if (!nom) return souci('Écris d\'abord ton nom.', '#nom');
+    if (nomPris(nom)) return souci('Ce nom est déjà pris sur cet appareil.', '#nom');
+    if (!L.codeValide(code)) return souci('Choisis un code de 6 chiffres.');
+    const l = await nouveauLien(nom, code);
+    if ((await place(l)) === 'pris') return souci(`${DEJA_PRIS} Si c'est toi, touche "J'ai déjà un profil".`);
+    installer(R.etatNeuf(jour(), nom, depart), l, rester);
+  }),
+  retrouver: () => seul(async () => {
+    const nom = nomSaisi();
+    const code = codeSaisi();
+    const rester = $('#rester').checked;
+    if (!nom) return souci('Écris ton nom.', '#nom');
+    if (!L.codeValide(code)) return souci('Le code a 6 chiffres.');
+    const acces = await L.deriver(nom, code);
+    let d;
+    try {
+      d = await L.lire(acces);
+    } catch {
+      return souci(SANS_RESEAU);
+    }
+    if (!d || d.fin || !R.estValide(d.etat)) return souci('Aucun profil avec ce nom et ce code.');
+    const l = { uid: d.uid, epoque: d.epoque, ...acces };
+    // Déjà sur cet appareil : on le met à jour, sans perdre ce qui y a été joué.
+    const connu = S.profils().find((p) => S.chargerLien(p.id)?.uid === d.uid);
+    if (!connu) return installer(d.etat, l, rester);
+    if (S.chargerLien(connu.id).epoque === d.epoque) {
+      S.enregistrerEtat(connu.id, { ...R.fusionner(connu.etat, d.etat), nom: d.etat.nom });
+    } else {
+      S.enregistrerEtat(connu.id, d.etat);
+    }
+    S.enregistrerLien(connu.id, l);
+    S.choisirRester(rester ? connu.id : null);
+    entrer(connu.id);
+  }),
+  // Changer de nom ou de code change l'adresse du profil en ligne : on déménage.
+  identite: () => seul(async () => {
+    const r = await demander(`<h2>Nom et code</h2>${champNom(etat.nom)}${champCode('Code à 6 chiffres, le même ou un nouveau', true)}`,
+      boutonDialogue('non', 'Annuler', 'second') + boutonDialogue('oui', 'Enregistrer', 'principal'));
     if (r !== 'oui') return;
-    const nom = $('#nom').value.trim();
-    const souci = souciNom(nom, joueur);
-    if (souci) return informer(souci);
-    etat.nom = nom;
+    const id = joueur;
+    const nom = dialogue.querySelector('#nom').value.trim();
+    const code = dialogue.querySelector('#code').value.trim();
+    if (!nom) return informer('Il faut un nom. Rien n\'a été changé.');
+    if (nomPris(nom, id)) return informer('Ce nom est déjà pris sur cet appareil. Rien n\'a été changé.');
+    if (!L.codeValide(code)) return informer('Le code doit avoir 6 chiffres. Rien n\'a été changé.');
+    const ancien = lien;
+    const nouveau = { ...ancien, ...(await L.deriver(nom, code)) };
+    const renomme = { ...etat, nom, maj: Date.now() };
+    if (nouveau.id !== ancien.id && L.EN_LIGNE) {
+      const p = await place(nouveau);
+      if (p === 'pris') return informer(`${DEJA_PRIS} Rien n'a été changé.`);
+      try {
+        if (p === 'inconnu') throw new Error('réseau');
+        await sansEnvoi(async () => {
+          await L.ecrire(nouveau, { uid: nouveau.uid, epoque: nouveau.epoque, etat: renomme });
+          // En conflit, l'ancienne adresse appartient à quelqu'un d'autre : on n'y touche pas.
+          if (statut !== 'conflit') await L.fermer(ancien, 'deplace').catch(() => {});
+          lien = nouveau;
+          S.enregistrerLien(id, nouveau);
+        });
+      } catch {
+        return informer('Il faut du réseau pour changer de nom ou de code. Rien n\'a été changé.');
+      }
+    }
+    lien = nouveau;
+    S.enregistrerLien(id, nouveau);
+    etat = renomme;
     sauver();
     afficher();
-  },
+    synchroniser(id);
+  }),
   async supprimer() {
-    const r = await demander(`<h2>Supprimer ${echapper(etat.nom)} ?</h2><p>Sa progression sera effacée de cet appareil. Sans fichier exporté, elle est perdue.</p>`,
-      boutonDialogue('oui', 'Supprimer', 'rate') + boutonDialogue('non', 'Garder', 'principal'));
-    if (r !== 'oui') return;
-    S.supprimerProfil(joueur);
-    quitterProfil();
+    const r = await demander(`<h2>Supprimer ${echapper(etat.nom)} ?</h2>${L.EN_LIGNE
+      ? '<p>Retiré de cet appareil, il se retrouve avec son nom et son code. Effacé partout, il est perdu pour de bon.</p>'
+      : '<p>Sa progression sera effacée de cet appareil. Sans fichier exporté, elle est perdue.</p>'}`,
+      (L.EN_LIGNE ? boutonDialogue('ici', 'Retirer d\'ici', 'second') : '')
+      + boutonDialogue('partout', L.EN_LIGNE ? 'Effacer' : 'Supprimer', 'rate') + boutonDialogue('non', 'Garder', 'principal'));
+    if (r !== 'ici' && r !== 'partout') return;
+    const id = joueur;
+    if (r === 'ici') {
+      await synchroniser(id);
+      if (statut !== 'ok' || R.canon(etat) !== dernierEnvoi) return informer('La dernière version n\'a pas pu être enregistrée en ligne. Réessaie avec du réseau : rien n\'a été retiré.');
+    } else if (L.EN_LIGNE && statut !== 'conflit') {
+      try {
+        await sansEnvoi(() => L.fermer(lien, 'supprime'));
+      } catch {
+        return informer('Il faut du réseau pour l\'effacer partout. Rien n\'a été effacé.');
+      }
+    }
+    joueur = null;
+    deconnecter();
+    S.supprimerProfil(id);
+    aller(S.profils().length ? 'profils' : 'nouveau');
   },
   viser: (v) => { bossVise = v; aller('boss'); },
   dialogue: (v) => dialogue.close(v),
 
   retourner: () => etape('verso'),
   noter(v) {
-    R.noter(etat, parId.get(partie.items[partie.i].id), v, jour());
+    R.noter(etat, parId.get(partie.items[partie.i].id), v, jour(), Date.now());
     resultat(v);
     presenter();
   },
@@ -539,6 +838,7 @@ const ACTIONS = {
 
   signaler(v) {
     etat.signalees = etat.signalees.includes(v) ? etat.signalees.filter((x) => x !== v) : [...etat.signalees, v];
+    etat.maj = Date.now();
     sauver();
     const b = vue.querySelector('[data-a="signaler"]');
     const oui = etat.signalees.includes(v);
@@ -547,6 +847,7 @@ const ACTIONS = {
   },
   oublier(v) {
     etat.signalees = etat.signalees.filter((x) => x !== v);
+    etat.maj = Date.now();
     sauver();
     afficher();
   },
@@ -562,6 +863,7 @@ const ACTIONS = {
   },
   chapitre(v) {
     etat.reglages.chapitres[v] = !R.estActif(etat, v);
+    etat.maj = Date.now();
     sauver();
     afficher();
     vue.querySelector(`[data-a="chapitre"][data-v="${v}"]`).focus({ preventScroll: true });
@@ -569,6 +871,7 @@ const ACTIONS = {
   nouvelles(v) {
     const n = etat.reglages.nouvelles + Number(v);
     etat.reglages.nouvelles = Math.max(R.NOUVELLES_MIN, Math.min(R.NOUVELLES_MAX, n));
+    etat.maj = Date.now();
     sauver();
     afficher();
     vue.querySelector(`[data-a="nouvelles"][data-v="${v}"]`).focus({ preventScroll: true });
@@ -585,7 +888,7 @@ const ACTIONS = {
 
 function conclureVerif(bon) {
   const it = partie.items[partie.i];
-  if (!bon) R.redescendre(etat, parId.get(it.id), jour());
+  if (!bon) R.redescendre(etat, parId.get(it.id), jour(), Date.now());
   resultat(bon ? 'su' : 'rate');
   presenter();
 }
@@ -601,7 +904,7 @@ async function importer(fichier) {
   if (!e) return informer('Ce fichier n\'est pas une sauvegarde du jeu, ou il est abîmé. Rien n\'a été changé.');
   if (!etat) {
     e.nom = nomLibre(e.nom);
-    return ajouterProfil(e);
+    return installer(e, null);
   }
   const vues = (x) => pluriel(Object.values(x.cartes).filter((s) => s.vu).length, 'carte vue', 'cartes vues');
   const r = await demander(
@@ -611,12 +914,15 @@ async function importer(fichier) {
   );
   if (r === 'ajouter') {
     e.nom = nomLibre(e.nom);
-    return ajouterProfil(e);
+    return installer(e, null);
   }
   if (r !== 'remplacer') return;
-  if (nomPris(e.nom, joueur)) e.nom = etat.nom;
+  e.nom = etat.nom; // le nom fait partie de l'accès au profil
   etat = e;
   partie = null;
+  // Nouvelle époque : les autres appareils prennent l'import tel quel, sans le mélanger à l'ancien.
+  lien.epoque = Math.max(Date.now(), lien.epoque + 1);
+  S.enregistrerLien(joueur, lien);
   sauver();
   afficher();
 }
@@ -633,6 +939,17 @@ document.addEventListener('click', (ev) => {
     else if (partie.etape === 'cherche') ACTIONS.verite();
   }
 });
+document.addEventListener('submit', (ev) => {
+  ev.preventDefault();
+  ACTIONS[ev.target.dataset.f]?.();
+});
+document.addEventListener('input', (ev) => {
+  if (ev.target.id !== 'code') return;
+  ev.target.value = ev.target.value.replace(/\D/g, '');
+  // Sixième chiffre : on entre sans avoir à toucher le bouton.
+  if (ecran === 'code' && S.chargerLien(profilVise) && L.codeValide(ev.target.value)) ACTIONS.valider();
+});
+addEventListener('online', () => joueur && synchroniser(joueur));
 document.addEventListener('change', (ev) => {
   if (ev.target.id !== 'fichier') return;
   const [f] = ev.target.files;
@@ -652,6 +969,8 @@ document.addEventListener('keydown', (ev) => {
 });
 addEventListener('resize', () => ajuster(vue));
 document.addEventListener('visibilitychange', () => {
+  // En partant : envoi immédiat. En revenant : on récupère ce qui a été joué ailleurs.
+  if (joueur && (document.visibilityState === 'visible' || R.canon(etat) !== dernierEnvoi)) synchroniser(joueur);
   if (document.visibilityState !== 'visible') return;
   if (['accueil', 'progression', 'reglages'].includes(ecran) && !dialogue.open && etat) afficher();
   navigator.serviceWorker?.getRegistration().then((r) => r?.update()).catch(() => {});
@@ -660,7 +979,7 @@ document.addEventListener('visibilitychange', () => {
 addEventListener('storage', (ev) => {
   if (!joueur || ev.key !== S.cleEtat(joueur)) return;
   const e = S.chargerEtat(joueur);
-  if (!e) return quitterProfil(); // profil supprimé dans l'autre onglet
+  if (!e) { joueur = null; deconnecter(); return aller(S.profils().length ? 'profils' : 'nouveau'); } // profil supprimé dans l'autre onglet
   etat = e;
   if (ecran !== 'partie' && !dialogue.open) {
     partie = lirePartie(joueur);
@@ -674,7 +993,7 @@ function installerHorsLigne() {
   navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' }).catch(() => {});
   navigator.serviceWorker.addEventListener('controllerchange', () => {
     if (!dejaControle) return; // première visite : rien à recharger
-    if (ecran === 'partie' || ecran === 'fin' || ecran === 'nouveau' || dialogue.open) majEnAttente = true;
+    if (ecran === 'partie' || ecran === 'fin' || ['nouveau', 'code', 'retrouver'].includes(ecran) || dialogue.open) majEnAttente = true;
     else location.reload();
   });
 }
@@ -688,9 +1007,9 @@ async function demarrer() {
   }
   parId = new Map(cartes.map((c) => [c.id, c]));
   await document.fonts.load('1em "Playwrite FR"').catch(() => {});
-  // Plusieurs joueurs sur l'appareil : on demande qui joue, pour ne rien mélanger.
+  // On n'entre sans code que si le joueur l'a demandé, ou si la page vient de se recharger.
   const liste = S.profils();
-  const connu = liste.find((p) => p.id === S.joueurSession()) ?? (liste.length === 1 ? liste[0] : null);
+  const connu = liste.find((p) => [S.joueurSession(), S.resterConnecte()].includes(p.id) && S.chargerLien(p.id) && !S.chargerLien(p.id).perime);
   if (connu) entrer(connu.id);
   else aller(liste.length ? 'profils' : 'nouveau');
   document.fonts.ready.then(() => ajuster(vue));

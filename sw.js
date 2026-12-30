@@ -1,5 +1,5 @@
 // VERSION et FICHIERS sont écrits par outils/version.mjs.
-const VERSION = 'be146939';
+const VERSION = 'd0571052';
 const FICHIERS = [
   './',
   './cartes.json',
@@ -9,6 +9,8 @@ const FICHIERS = [
   './icones/icone-512.png',
   './index.html',
   './js/app.js',
+  './js/config.js',
+  './js/ligne.js',
   './js/maths.js',
   './js/regles.js',
   './js/stockage.js',

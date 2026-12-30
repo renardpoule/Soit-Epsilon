@@ -5,6 +5,7 @@ Un jeu de cartes pour apprendre des définitions et des théorèmes d'analyse et
 - `cartes.json` : les 228 cartes
 - `js/regles.js` : répétition espacée, choix des cartes, boss, série de jours
 - `js/app.js` : l'interface
+- `js/ligne.js` : profils en ligne, chiffrés avant l'envoi (adresse de la base dans `js/config.js`, règles dans `outils/regles-firebase.json`)
 - `sw.js` : le mode hors ligne
 
 Après chaque modification, et avant de publier :
