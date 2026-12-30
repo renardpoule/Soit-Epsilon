@@ -1,0 +1,3422 @@
+[
+ {
+  "id": "an-01",
+  "matiere": "analyse",
+  "chapitre": 1,
+  "type": "definition",
+  "ref": "Déf. 1.20",
+  "question": "Image réciproque $f^{-1}(B)$",
+  "reponse": "Soient $f : X \\to Y$ et $B \\subset Y$. $$f^{-1}(B) := \\{x \\in X : f(x) \\in B\\}$$ Elle existe pour n'importe quelle $f$.",
+  "piege": {
+   "texte": "Soient $f : X \\to Y$ et $B \\subset Y$. L'ensemble $f^{-1}(B) := \\{x \\in X : f(x) \\in B\\}$ n'existe que si $f$ est bijective.",
+   "erreur": "L'image réciproque existe pour toute fonction. C'est la fonction inverse qui demande $f$ bijective."
+  },
+  "etat_initial": "a_revoir",
+  "priorite": 1
+ },
+ {
+  "id": "an-02",
+  "matiere": "analyse",
+  "chapitre": 1,
+  "type": "definition",
+  "ref": "Déf. 1.24",
+  "question": "Fonction injective, surjective, bijective",
+  "reponse": "Soit $f : X \\to Y$. Injective : $\\forall x, x' \\in X,\\ x \\neq x' \\Rightarrow f(x) \\neq f(x')$. Surjective : $\\forall y \\in Y,\\ \\exists x \\in X,\\ f(x) = y$. Bijective : injective et surjective.",
+  "piege": {
+   "texte": "$f : X \\to Y$ est injective si $\\forall x, x' \\in X,\\ x = x' \\Rightarrow f(x) = f(x')$.",
+   "erreur": "Cette phrase est vraie pour toute fonction. Il faut l'inverse : $f(x) = f(x') \\Rightarrow x = x'$."
+  },
+  "etat_initial": "su",
+  "priorite": 1
+ },
+ {
+  "id": "an-03",
+  "matiere": "analyse",
+  "chapitre": 2,
+  "type": "definition",
+  "ref": "Déf. 2.10",
+  "question": "Supremum : $M = \\sup A$",
+  "reponse": "$M$ est un majorant de $A$ ($\\forall x \\in A,\\ x \\leq M$), et pour tout majorant $M'$ de $A$, $M \\leq M'$. C'est le plus petit majorant.",
+  "piege": {
+   "texte": "$M = \\sup A$ si $M$ est un majorant de $A$ et $M \\in A$.",
+   "erreur": "Ça, c'est le maximum. Le supremum est le plus petit majorant, il n'est pas forcément dans $A$."
+  },
+  "etat_initial": "su",
+  "priorite": 1
+ },
+ {
+  "id": "an-04",
+  "matiere": "analyse",
+  "chapitre": 2,
+  "type": "definition",
+  "ref": "Axiome (C)",
+  "question": "Axiome de complétude",
+  "reponse": "Toute partie non vide et majorée de $\\mathbb{R}$ a un supremum.",
+  "piege": {
+   "texte": "Toute partie majorée de $\\mathbb{R}$ a un supremum.",
+   "erreur": "Il manque \"non vide\" : l'ensemble vide est majoré mais n'a pas de supremum."
+  },
+  "etat_initial": "a_revoir",
+  "priorite": 1
+ },
+ {
+  "id": "an-05",
+  "matiere": "analyse",
+  "chapitre": 3,
+  "type": "definition",
+  "ref": "Déf. 3.2",
+  "question": "La suite $(u_n)$ converge vers $\\ell$",
+  "reponse": "$$\\forall \\varepsilon > 0,\\ \\exists N \\in \\mathbb{N},\\ \\forall n \\geq N,\\ |u_n - \\ell| < \\varepsilon$$",
+  "piege": {
+   "texte": "$$\\exists N \\in \\mathbb{N},\\ \\forall \\varepsilon > 0,\\ \\forall n \\geq N,\\ |u_n - \\ell| < \\varepsilon$$",
+   "erreur": "Quantificateurs inversés : $N$ doit dépendre de $\\varepsilon$. Ici la suite serait constante à partir de $N$."
+  },
+  "etat_initial": "su",
+  "priorite": 1
+ },
+ {
+  "id": "an-06",
+  "matiere": "analyse",
+  "chapitre": 3,
+  "type": "definition",
+  "ref": "Déf. 3.13",
+  "question": "La suite $(u_n)$ tend vers $+\\infty$",
+  "reponse": "$$\\forall M \\in \\mathbb{R},\\ \\exists N \\in \\mathbb{N},\\ \\forall n \\geq N,\\ u_n > M$$",
+  "piege": {
+   "texte": "$$\\forall M \\in \\mathbb{R},\\ \\exists n \\in \\mathbb{N},\\ u_n > M$$",
+   "erreur": "Ça dit seulement que la suite n'est pas majorée. Il faut $u_n > M$ pour tous les $n$ à partir d'un rang $N$."
+  },
+  "etat_initial": "nouveau",
+  "priorite": 1
+ },
+ {
+  "id": "an-07",
+  "matiere": "analyse",
+  "chapitre": 3,
+  "type": "definition",
+  "ref": "Déf. 3.21 et 3.24",
+  "question": "Valeur d'adhérence de $(u_n)$",
+  "reponse": "$a$ est une valeur d'adhérence de $(u_n)$ s'il existe une sous-suite $(u_{\\varphi(n)})$ qui converge vers $a$, avec $\\varphi : \\mathbb{N} \\to \\mathbb{N}$ strictement croissante.",
+  "piege": {
+   "texte": "$a$ est une valeur d'adhérence de $(u_n)$ s'il existe $\\varphi : \\mathbb{N} \\to \\mathbb{N}$ telle que $(u_{\\varphi(n)})$ converge vers $a$.",
+   "erreur": "Il manque \"strictement croissante\" : avec $\\varphi$ constante, chaque terme de la suite serait une valeur d'adhérence."
+  },
+  "etat_initial": "a_revoir",
+  "priorite": 1
+ },
+ {
+  "id": "an-08",
+  "matiere": "analyse",
+  "chapitre": 3,
+  "type": "definition",
+  "ref": "Déf. 3.27",
+  "question": "Limsup et liminf",
+  "reponse": "Soit $(u_n)$ bornée. $$\\limsup_{n \\to \\infty} u_n := \\lim_{n \\to \\infty} \\sup_{k \\geq n} u_k \\qquad \\liminf_{n \\to \\infty} u_n := \\lim_{n \\to \\infty} \\inf_{k \\geq n} u_k$$",
+  "piege": {
+   "texte": "Soit $(u_n)$ bornée. $\\limsup_{n \\to \\infty} u_n := \\sup_{n \\in \\mathbb{N}} u_n$.",
+   "erreur": "Il faut la limite des $\\sup_{k \\geq n} u_k$. Les premiers termes ne comptent pas."
+  },
+  "etat_initial": "nouveau",
+  "priorite": 1
+ },
+ {
+  "id": "an-09",
+  "matiere": "analyse",
+  "chapitre": 3,
+  "type": "definition",
+  "ref": "Déf. 3.30",
+  "question": "Suite de Cauchy",
+  "reponse": "$$\\forall \\varepsilon > 0,\\ \\exists N \\in \\mathbb{N},\\ \\forall n, m \\geq N,\\ |u_n - u_m| < \\varepsilon$$",
+  "piege": {
+   "texte": "$$\\forall \\varepsilon > 0,\\ \\exists N \\in \\mathbb{N},\\ \\forall n \\geq N,\\ |u_{n+1} - u_n| < \\varepsilon$$",
+   "erreur": "Il faut comparer tous les $n, m \\geq N$, pas seulement deux termes voisins. Contre-exemple : $u_n = 1 + \\frac12 + \\dots + \\frac1n$."
+  },
+  "etat_initial": "nouveau",
+  "priorite": 1
+ },
+ {
+  "id": "an-10",
+  "matiere": "analyse",
+  "chapitre": 4,
+  "type": "definition",
+  "ref": "Déf. 4.3",
+  "question": "$f$ tend vers $\\ell$ en $a$",
+  "reponse": "Soient $f : A \\to \\mathbb{R}$ et $a \\in \\overline{A}$. $$\\forall \\varepsilon > 0,\\ \\exists \\delta > 0,\\ \\forall x \\in A,\\ |x - a| < \\delta \\Rightarrow |f(x) - \\ell| < \\varepsilon$$",
+  "piege": {
+   "texte": "Soient $f : A \\to \\mathbb{R}$ et $a \\in \\overline{A}$. $$\\exists \\delta > 0,\\ \\forall \\varepsilon > 0,\\ \\forall x \\in A,\\ |x - a| < \\delta \\Rightarrow |f(x) - \\ell| < \\varepsilon$$",
+   "erreur": "Quantificateurs inversés : $\\delta$ doit dépendre de $\\varepsilon$."
+  },
+  "etat_initial": "nouveau",
+  "priorite": 1
+ },
+ {
+  "id": "an-11",
+  "matiere": "analyse",
+  "chapitre": 4,
+  "type": "definition",
+  "ref": "Déf. 4.11",
+  "question": "$f$ est continue en $a$",
+  "reponse": "Soient $f : A \\to \\mathbb{R}$ et $a \\in A$. $f$ est continue en $a$ si $\\lim_{x \\to a} f(x) = f(a)$, c'est-à-dire $$\\forall \\varepsilon > 0,\\ \\exists \\delta > 0,\\ \\forall x \\in A,\\ |x - a| < \\delta \\Rightarrow |f(x) - f(a)| < \\varepsilon$$",
+  "piege": {
+   "texte": "Soient $f : A \\to \\mathbb{R}$ et $a \\in A$. $f$ est continue en $a$ si $$\\forall \\varepsilon > 0,\\ \\exists \\delta > 0,\\ \\forall x \\in A,\\ |f(x) - f(a)| < \\delta \\Rightarrow |x - a| < \\varepsilon$$",
+   "erreur": "Les rôles sont échangés : on contrôle $x$ avec $\\delta$ pour obtenir $f(x)$ à $\\varepsilon$ près."
+  },
+  "etat_initial": "nouveau",
+  "priorite": 1
+ },
+ {
+  "id": "an-12",
+  "matiere": "analyse",
+  "chapitre": 4,
+  "type": "definition",
+  "ref": "Déf. 4.34",
+  "question": "$f : A \\to \\mathbb{R}$ est uniformément continue",
+  "reponse": "$$\\forall \\varepsilon > 0,\\ \\exists \\delta > 0,\\ \\forall x, y \\in A,\\ |x - y| < \\delta \\Rightarrow |f(x) - f(y)| < \\varepsilon$$",
+  "piege": {
+   "texte": "$$\\forall x \\in A,\\ \\forall \\varepsilon > 0,\\ \\exists \\delta > 0,\\ \\forall y \\in A,\\ |x - y| < \\delta \\Rightarrow |f(x) - f(y)| < \\varepsilon$$",
+   "erreur": "Ça, c'est la continuité simple : $\\delta$ dépend de $x$. Pour l'uniforme, le même $\\delta$ marche pour tous les $x$."
+  },
+  "etat_initial": "a_revoir",
+  "priorite": 1
+ },
+ {
+  "id": "an-13",
+  "matiere": "analyse",
+  "chapitre": 4,
+  "type": "definition",
+  "ref": "Déf. 4.40",
+  "question": "Petit o : $g = o(f)$ quand $x \\to a$",
+  "reponse": "$$\\lim_{x \\to a} \\frac{g(x)}{f(x)} = 0$$",
+  "piege": {
+   "texte": "$g = o(f)$ quand $x \\to a$ si $\\dfrac{g(x)}{f(x)}$ reste borné près de $a$.",
+   "erreur": "Borné, c'est le grand O. Pour le petit o, le quotient doit tendre vers $0$."
+  },
+  "etat_initial": "a_revoir",
+  "priorite": 1
+ },
+ {
+  "id": "an-14",
+  "matiere": "analyse",
+  "chapitre": 4,
+  "type": "definition",
+  "ref": "Déf. 4.44",
+  "question": "Grand O : $g = O(f)$ quand $x \\to a$",
+  "reponse": "Il existe $\\delta > 0$ et $C > 0$ tels que $$|x - a| < \\delta \\Rightarrow |g(x)| \\leq C\\,|f(x)|$$",
+  "piege": {
+   "texte": "Pour tout $C > 0$, il existe $\\delta > 0$ tel que $$|x - a| < \\delta \\Rightarrow |g(x)| \\leq C\\,|f(x)|$$",
+   "erreur": "Il suffit d'un seul $C$. Avec \"pour tout $C$\", c'est le petit o."
+  },
+  "etat_initial": "a_revoir",
+  "priorite": 1
+ },
+ {
+  "id": "an-15",
+  "matiere": "analyse",
+  "chapitre": 5,
+  "type": "definition",
+  "ref": "Déf. 5.1",
+  "question": "$f$ est dérivable en $a$",
+  "reponse": "La limite $$\\lim_{x \\to a} \\frac{f(x) - f(a)}{x - a}$$ existe (dans $\\mathbb{R}$). On la note $f'(a)$.",
+  "piege": {
+   "texte": "$f$ est dérivable en $a$ si $\\lim_{x \\to a} \\big(f(x) - f(a)\\big) = 0$.",
+   "erreur": "Ça, c'est la continuité. Il manque la division par $x - a$."
+  },
+  "etat_initial": "nouveau",
+  "priorite": 1
+ },
+ {
+  "id": "an-16",
+  "matiere": "analyse",
+  "chapitre": 5,
+  "type": "definition",
+  "ref": "Déf. 5.19",
+  "question": "Extremum local en $a$",
+  "reponse": "$\\exists \\delta > 0$ tel que $f$ restreinte à $(a - \\delta, a + \\delta)$ atteint un maximum ou un minimum en $a$.",
+  "piege": {
+   "texte": "$a$ est un extremum local de $f$ dérivable si $f'(a) = 0$.",
+   "erreur": "C'est une conséquence, pas la définition : $x^3$ a une dérivée nulle en $0$ sans extremum."
+  },
+  "etat_initial": "nouveau",
+  "priorite": 1
+ },
+ {
+  "id": "an-17",
+  "matiere": "analyse",
+  "chapitre": 6,
+  "type": "definition",
+  "ref": "Déf. 6.1 et 6.2",
+  "question": "Fonction en escalier sur $[a, b]$, et son intégrale",
+  "reponse": "$[a, b] = I_1 \\cup \\dots \\cup I_n$ en intervalles disjoints, et $f$ vaut une constante $c_i$ sur chaque $I_i$. $$\\int_a^b f := c_1 |I_1| + \\dots + c_n |I_n|$$",
+  "piege": {
+   "texte": "$f$ est en escalier si $[a, b]$ est une réunion disjointe d'intervalles, en nombre fini ou infini, sur chacun desquels $f$ est constante.",
+   "erreur": "Il faut un nombre fini d'intervalles. Sinon toute fonction serait en escalier, avec des intervalles réduits à un point."
+  },
+  "etat_initial": "nouveau",
+  "priorite": 1
+ },
+ {
+  "id": "an-18",
+  "matiere": "analyse",
+  "chapitre": 6,
+  "type": "definition",
+  "ref": "Déf. 6.5",
+  "question": "$f$ est Riemann-intégrable sur $[a, b]$",
+  "reponse": "Soit $f : [a, b] \\to \\mathbb{R}$ bornée. $f$ est intégrable si $$\\sup\\Big\\{\\int_a^b e : e \\leq f \\text{ en escalier}\\Big\\} = \\inf\\Big\\{\\int_a^b g : g \\geq f \\text{ en escalier}\\Big\\}$$ Cette valeur commune est $\\int_a^b f$.",
+  "piege": {
+   "texte": "Soit $f : [a, b] \\to \\mathbb{R}$ bornée. $f$ est intégrable si $$\\inf\\Big\\{\\int_a^b e : e \\leq f \\text{ en escalier}\\Big\\} = \\sup\\Big\\{\\int_a^b g : g \\geq f \\text{ en escalier}\\Big\\}$$",
+   "erreur": "Sup et inf échangés : on prend le sup par en dessous et l'inf par au-dessus."
+  },
+  "etat_initial": "nouveau",
+  "priorite": 1
+ },
+ {
+  "id": "an-19",
+  "matiere": "analyse",
+  "chapitre": 6,
+  "type": "definition",
+  "ref": "Déf. 6.20",
+  "question": "Primitive de $f$",
+  "reponse": "Soit $f$ continue sur $(a, b)$. $F$, de classe $C^1$ sur $(a, b)$, est une primitive de $f$ si $F' = f$.",
+  "piege": {
+   "texte": "$F$ est une primitive de $f$ si $f' = F$.",
+   "erreur": "C'est l'inverse : on dérive la primitive $F$ pour retrouver $f$."
+  },
+  "etat_initial": "nouveau",
+  "priorite": 1
+ },
+ {
+  "id": "an-20",
+  "matiere": "analyse",
+  "chapitre": 6,
+  "type": "definition",
+  "ref": "Déf. 6.31",
+  "question": "Intégrale impropre de $f$ sur $(a, b)$",
+  "reponse": "$f$ intégrable sur tout $[c, d] \\subset (a, b)$, avec $a, b$ pouvant être $\\pm\\infty$. $$\\int_a^b f := \\lim_{c \\downarrow a}\\ \\lim_{d \\uparrow b} \\int_c^d f$$ si la limite existe.",
+  "piege": {
+   "texte": "$$\\int_{-\\infty}^{+\\infty} f := \\lim_{c \\to \\infty} \\int_{-c}^{c} f$$",
+   "erreur": "Les deux bornes doivent varier séparément. Avec $f(x) = x$, cette limite vaut $0$ alors que l'intégrale n'existe pas."
+  },
+  "etat_initial": "nouveau",
+  "priorite": 1
+ },
+ {
+  "id": "an-21",
+  "matiere": "analyse",
+  "chapitre": 7,
+  "type": "definition",
+  "ref": "Déf. 7.10 et 7.14",
+  "question": "Définition de $\\log$ et de $\\exp$ dans le cours",
+  "reponse": "Pour $x > 0$ : $\\displaystyle \\log x := \\int_1^x \\frac{1}{y}\\,dy$. Et $\\exp := \\log^{-1} : \\mathbb{R} \\to (0, \\infty)$.",
+  "piege": {
+   "texte": "Pour $x > 0$ : $\\displaystyle \\log x := \\int_0^x \\frac{1}{y}\\,dy$.",
+   "erreur": "L'intégrale part de $1$. Depuis $0$ elle diverge, et on doit avoir $\\log 1 = 0$."
+  },
+  "etat_initial": "nouveau",
+  "priorite": 1
+ },
+ {
+  "id": "an-22",
+  "matiere": "analyse",
+  "chapitre": 8,
+  "type": "definition",
+  "ref": "Déf. 8.1",
+  "question": "$f : I \\to \\mathbb{R}$ est convexe",
+  "reponse": "Pour tous $x_0 \\neq x_1 \\in I$ et $t \\in (0, 1)$ : $$f\\big((1 - t)x_0 + t x_1\\big) \\leq (1 - t) f(x_0) + t f(x_1)$$",
+  "piege": {
+   "texte": "$f$ est convexe si pour tous $x_0 \\neq x_1 \\in I$ et $t \\in (0, 1)$ : $$f\\big((1 - t)x_0 + t x_1\\big) \\geq (1 - t) f(x_0) + t f(x_1)$$",
+   "erreur": "Avec $\\geq$, c'est concave. Convexe : la courbe est sous la corde."
+  },
+  "etat_initial": "nouveau",
+  "priorite": 1
+ },
+ {
+  "id": "an-23",
+  "matiere": "analyse",
+  "chapitre": 2,
+  "type": "enonce",
+  "ref": "Prop. 2.14",
+  "question": "Approcher le supremum à $\\varepsilon$ près",
+  "reponse": "Soit $A \\subset \\mathbb{R}$ non vide et majoré. $$\\forall \\varepsilon > 0,\\ \\exists a \\in A,\\ a \\geq \\sup A - \\varepsilon$$",
+  "piege": {
+   "texte": "Soit $A \\subset \\mathbb{R}$ non vide et majoré. $$\\exists a \\in A,\\ a \\geq \\sup A$$",
+   "erreur": "Ça voudrait dire que le maximum existe toujours. Il manque le $\\varepsilon$ : $A = (0, 1)$ n'a pas de maximum."
+  },
+  "etat_initial": "su",
+  "priorite": 1
+ },
+ {
+  "id": "an-24",
+  "matiere": "analyse",
+  "chapitre": 2,
+  "type": "enonce",
+  "ref": "Prop. 2.18",
+  "question": "Principe d'Archimède",
+  "reponse": "$$\\forall x \\in \\mathbb{R},\\ \\exists n \\in \\mathbb{N},\\ x \\leq n$$",
+  "piege": {
+   "texte": "$$\\exists n \\in \\mathbb{N},\\ \\forall x \\in \\mathbb{R},\\ x \\leq n$$",
+   "erreur": "Quantificateurs inversés : aucun entier ne majore tous les réels. $n$ dépend de $x$."
+  },
+  "etat_initial": "su",
+  "priorite": 1
+ },
+ {
+  "id": "an-25",
+  "matiere": "analyse",
+  "chapitre": 3,
+  "type": "enonce",
+  "ref": "Prop. 3.9 (v)",
+  "question": "Passage à la limite dans une inégalité",
+  "reponse": "Si $(u_n)$ et $(v_n)$ convergent et $u_n \\leq v_n$ pour tout $n$, alors $\\lim u_n \\leq \\lim v_n$.",
+  "piege": {
+   "texte": "Si $(u_n)$ et $(v_n)$ convergent et $u_n < v_n$ pour tout $n$, alors $\\lim u_n < \\lim v_n$.",
+   "erreur": "L'inégalité stricte devient large. Contre-exemple : $u_n = 0$ et $v_n = \\frac1n$."
+  },
+  "etat_initial": "nouveau",
+  "priorite": 1
+ },
+ {
+  "id": "an-26",
+  "matiere": "analyse",
+  "chapitre": 3,
+  "type": "enonce",
+  "ref": "Prop. 3.12",
+  "question": "Théorème des gendarmes",
+  "reponse": "Si $u_n \\leq v_n \\leq w_n$ pour $n$ assez grand et $\\lim u_n = \\lim w_n = \\ell$, alors $(v_n)$ converge vers $\\ell$.",
+  "piege": {
+   "texte": "Si $u_n \\leq v_n \\leq w_n$ pour $n$ assez grand et si $(u_n)$ et $(w_n)$ convergent, alors $(v_n)$ converge.",
+   "erreur": "Les deux limites doivent être égales. Contre-exemple : $-1 \\leq (-1)^n \\leq 1$."
+  },
+  "etat_initial": "nouveau",
+  "priorite": 1
+ },
+ {
+  "id": "an-27",
+  "matiere": "analyse",
+  "chapitre": 3,
+  "type": "enonce",
+  "ref": "Prop. 3.16",
+  "question": "Lien entre convergente et bornée",
+  "reponse": "Toute suite convergente est bornée. La réciproque est fausse.",
+  "piege": {
+   "texte": "Une suite est convergente si et seulement si elle est bornée.",
+   "erreur": "Un seul sens est vrai. $(-1)^n$ est bornée et diverge."
+  },
+  "etat_initial": "nouveau",
+  "priorite": 1
+ },
+ {
+  "id": "an-28",
+  "matiere": "analyse",
+  "chapitre": 3,
+  "type": "enonce",
+  "ref": "Prop. 3.17",
+  "question": "Convergence monotone",
+  "reponse": "Si $(u_n)$ est croissante et majorée, alors elle converge et $\\lim u_n = \\sup_n u_n$.",
+  "piege": {
+   "texte": "Si $(u_n)$ est croissante, alors elle converge et $\\lim u_n = \\sup_n u_n$.",
+   "erreur": "Il manque \"majorée\". Contre-exemple : $u_n = n$."
+  },
+  "etat_initial": "a_revoir",
+  "priorite": 1
+ },
+ {
+  "id": "an-29",
+  "matiere": "analyse",
+  "chapitre": 3,
+  "type": "enonce",
+  "ref": "Prop. 3.26",
+  "question": "Valeur d'adhérence, caractérisation avec $\\varepsilon$",
+  "reponse": "$a$ est une valeur d'adhérence de $(u_n)$ si et seulement si $$\\forall \\varepsilon > 0,\\ \\forall N \\in \\mathbb{N},\\ \\exists n \\geq N,\\ |u_n - a| < \\varepsilon$$",
+  "piege": {
+   "texte": "$a$ est une valeur d'adhérence de $(u_n)$ si et seulement si $$\\forall \\varepsilon > 0,\\ \\exists N \\in \\mathbb{N},\\ \\forall n \\geq N,\\ |u_n - a| < \\varepsilon$$",
+   "erreur": "Ça, c'est la convergence vers $a$. Pour une valeur d'adhérence, la suite revient près de $a$ sans forcément y rester."
+  },
+  "etat_initial": "nouveau",
+  "priorite": 1
+ },
+ {
+  "id": "an-30",
+  "matiere": "analyse",
+  "chapitre": 3,
+  "type": "enonce",
+  "ref": "Prop. 3.29",
+  "question": "Théorème de Bolzano-Weierstrass",
+  "reponse": "Toute suite bornée possède une valeur d'adhérence.",
+  "piege": {
+   "texte": "Toute suite bornée converge.",
+   "erreur": "Elle a seulement une sous-suite qui converge. Contre-exemple : $(-1)^n$."
+  },
+  "etat_initial": "a_revoir",
+  "priorite": 1
+ },
+ {
+  "id": "an-31",
+  "matiere": "analyse",
+  "chapitre": 3,
+  "type": "enonce",
+  "ref": "Prop. 3.31 et 3.32",
+  "question": "Lien entre suite de Cauchy et suite convergente",
+  "reponse": "Dans $\\mathbb{R}$, une suite converge si et seulement si elle est de Cauchy.",
+  "piege": {
+   "texte": "Dans $\\mathbb{R}$, toute suite bornée est de Cauchy.",
+   "erreur": "$(-1)^n$ est bornée et n'est pas de Cauchy. C'est l'inverse : toute suite de Cauchy est bornée."
+  },
+  "etat_initial": "a_revoir",
+  "priorite": 1
+ },
+ {
+  "id": "an-32",
+  "matiere": "analyse",
+  "chapitre": 4,
+  "type": "enonce",
+  "ref": "Prop. 4.14",
+  "question": "Continuité avec les suites",
+  "reponse": "$f : A \\to \\mathbb{R}$ est continue en $a \\in A$ si et seulement si, pour toute suite $(u_n)$ de $A$ qui converge vers $a$, $\\lim f(u_n) = f(a)$.",
+  "piege": {
+   "texte": "$f : A \\to \\mathbb{R}$ est continue en $a \\in A$ si et seulement s'il existe une suite $(u_n)$ de $A$ qui converge vers $a$ avec $\\lim f(u_n) = f(a)$.",
+   "erreur": "Il faut toutes les suites. La suite constante $u_n = a$ marcherait toujours."
+  },
+  "etat_initial": "nouveau",
+  "priorite": 1
+ },
+ {
+  "id": "an-33",
+  "matiere": "analyse",
+  "chapitre": 4,
+  "type": "enonce",
+  "ref": "Prop. 4.22",
+  "question": "Composée de fonctions continues",
+  "reponse": "Soient $f : A \\to B$ et $g : B \\to \\mathbb{R}$. Si $f$ est continue en $a$ et $g$ continue en $f(a)$, alors $g \\circ f$ est continue en $a$.",
+  "piege": {
+   "texte": "Soient $f, g : \\mathbb{R} \\to \\mathbb{R}$. Si $f$ et $g$ sont continues en $a$, alors $g \\circ f$ est continue en $a$.",
+   "erreur": "$g$ doit être continue en $f(a)$, pas en $a$."
+  },
+  "etat_initial": "nouveau",
+  "priorite": 1
+ },
+ {
+  "id": "an-34",
+  "matiere": "analyse",
+  "chapitre": 4,
+  "type": "enonce",
+  "ref": "Prop. 4.24",
+  "question": "Maximum d'une fonction continue",
+  "reponse": "Si $f : [a, b] \\to \\mathbb{R}$ est continue, alors $f$ atteint un maximum (et un minimum).",
+  "piege": {
+   "texte": "Si $f : (a, b) \\to \\mathbb{R}$ est continue, alors $f$ atteint un maximum.",
+   "erreur": "L'intervalle doit être fermé et borné. Contre-exemple : $f(x) = x$ sur $(0, 1)$."
+  },
+  "etat_initial": "nouveau",
+  "priorite": 1
+ },
+ {
+  "id": "an-35",
+  "matiere": "analyse",
+  "chapitre": 4,
+  "type": "enonce",
+  "ref": "Prop. 4.25 et Cor. 4.26",
+  "question": "Théorème des valeurs intermédiaires",
+  "reponse": "Soit $f$ continue sur $[a, b]$. Pour tout $\\lambda$ entre $f(a)$ et $f(b)$, $\\exists x \\in [a, b],\\ f(x) = \\lambda$. En particulier, si $f(a)$ et $f(b)$ sont de signes opposés, $f$ s'annule.",
+  "piege": {
+   "texte": "Soit $f : [a, b] \\to \\mathbb{R}$. Si $f(a)$ et $f(b)$ sont de signes opposés, alors $\\exists x \\in [a, b],\\ f(x) = 0$.",
+   "erreur": "Il manque \"continue\" : une fonction qui saute peut éviter $0$."
+  },
+  "etat_initial": "nouveau",
+  "priorite": 1
+ },
+ {
+  "id": "an-36",
+  "matiere": "analyse",
+  "chapitre": 4,
+  "type": "enonce",
+  "ref": "Prop. 4.30",
+  "question": "Inverse d'une fonction continue",
+  "reponse": "Soit $I$ un intervalle et $f : I \\to \\mathbb{R}$ continue et strictement monotone. Alors $f : I \\to f(I)$ est bijective et $f^{-1}$ est continue.",
+  "piege": {
+   "texte": "Soit $I$ un intervalle et $f : I \\to \\mathbb{R}$ continue et monotone. Alors $f : I \\to f(I)$ est bijective et $f^{-1}$ est continue.",
+   "erreur": "Il faut strictement monotone : une fonction constante est monotone mais pas injective."
+  },
+  "etat_initial": "nouveau",
+  "priorite": 1
+ },
+ {
+  "id": "an-37",
+  "matiere": "analyse",
+  "chapitre": 4,
+  "type": "enonce",
+  "ref": "Prop. 4.39",
+  "question": "Condition pour que continue implique uniformément continue",
+  "reponse": "Si $f$ est continue sur un intervalle fermé borné $[a, b]$, alors $f$ est uniformément continue.",
+  "piege": {
+   "texte": "Si $f$ est continue sur un intervalle $I$, alors $f$ est uniformément continue sur $I$.",
+   "erreur": "Il faut $I = [a, b]$ fermé et borné. Contre-exemple : $\\exp$ sur $[0, \\infty)$."
+  },
+  "etat_initial": "a_revoir",
+  "priorite": 1
+ },
+ {
+  "id": "an-38",
+  "matiere": "analyse",
+  "chapitre": 5,
+  "type": "enonce",
+  "ref": "Prop. 5.8",
+  "question": "Lien entre dérivable et continue",
+  "reponse": "Si $f$ est dérivable en $a$, alors $f$ est continue en $a$. La réciproque est fausse.",
+  "piege": {
+   "texte": "Si $f$ est continue en $a$, alors $f$ est dérivable en $a$.",
+   "erreur": "C'est l'autre sens qui est vrai. Contre-exemple : $|x|$ en $0$."
+  },
+  "etat_initial": "nouveau",
+  "priorite": 1
+ },
+ {
+  "id": "an-39",
+  "matiere": "analyse",
+  "chapitre": 5,
+  "type": "enonce",
+  "ref": "Prop. 5.14",
+  "question": "Dérivée d'une composée",
+  "reponse": "Si $f$ est dérivable en $a$ et $g$ dérivable en $f(a)$, alors $g \\circ f$ est dérivable en $a$ et $$(g \\circ f)'(a) = g'(f(a))\\, f'(a)$$",
+  "piege": {
+   "texte": "Si $f$ est dérivable en $a$ et $g$ dérivable en $f(a)$, alors $$(g \\circ f)'(a) = g'(f'(a))\\, f(a)$$",
+   "erreur": "On évalue $g'$ en $f(a)$, puis on multiplie par $f'(a)$."
+  },
+  "etat_initial": "a_revoir",
+  "priorite": 1
+ },
+ {
+  "id": "an-40",
+  "matiere": "analyse",
+  "chapitre": 5,
+  "type": "enonce",
+  "ref": "Prop. 5.17",
+  "question": "Dérivée de la fonction inverse",
+  "reponse": "Soit $f : I \\to J$ continue, bijective et dérivable en $a$, avec $f'(a) \\neq 0$. Alors $f^{-1}$ est dérivable en $b = f(a)$ et $$(f^{-1})'(b) = \\frac{1}{f'(a)}$$",
+  "piege": {
+   "texte": "Soit $f : I \\to J$ continue, bijective et dérivable en $a$. Alors $f^{-1}$ est dérivable en $b = f(a)$.",
+   "erreur": "Il manque $f'(a) \\neq 0$. Contre-exemple : $x^3$ en $0$."
+  },
+  "etat_initial": "nouveau",
+  "priorite": 1
+ },
+ {
+  "id": "an-41",
+  "matiere": "analyse",
+  "chapitre": 5,
+  "type": "enonce",
+  "ref": "Prop. 5.20",
+  "question": "Extremum local et dérivée",
+  "reponse": "Soit $f : I \\to \\mathbb{R}$ avec $I$ ouvert. Si $f$ est dérivable en $a$ et si $a$ est un extremum local, alors $f'(a) = 0$. La réciproque est fausse.",
+  "piege": {
+   "texte": "Si $f$ est dérivable en $a$ et $f'(a) = 0$, alors $a$ est un extremum local de $f$.",
+   "erreur": "C'est la réciproque, et elle est fausse : $x^3$ en $0$."
+  },
+  "etat_initial": "nouveau",
+  "priorite": 1
+ },
+ {
+  "id": "an-42",
+  "matiere": "analyse",
+  "chapitre": 5,
+  "type": "enonce",
+  "ref": "Prop. 5.21",
+  "question": "Théorème de Rolle",
+  "reponse": "Soit $f$ continue sur $[a, b]$ et dérivable sur $(a, b)$. Si $f(a) = f(b)$, alors $\\exists c \\in (a, b),\\ f'(c) = 0$.",
+  "piege": {
+   "texte": "Soit $f$ continue sur $[a, b]$ et dérivable sur $(a, b)$. Alors $\\exists c \\in (a, b),\\ f'(c) = 0$.",
+   "erreur": "Il manque $f(a) = f(b)$. Contre-exemple : $f(x) = x$."
+  },
+  "etat_initial": "nouveau",
+  "priorite": 1
+ },
+ {
+  "id": "an-43",
+  "matiere": "analyse",
+  "chapitre": 5,
+  "type": "enonce",
+  "ref": "Prop. 5.22",
+  "question": "Égalité des accroissements finis",
+  "reponse": "Soit $f$ continue sur $[a, b]$ et dérivable sur $(a, b)$. Alors $$\\exists c \\in (a, b),\\ f(b) - f(a) = f'(c)\\,(b - a)$$",
+  "piege": {
+   "texte": "Soit $f$ continue sur $[a, b]$ et dérivable sur $(a, b)$. Alors $$\\forall c \\in (a, b),\\ f(b) - f(a) = f'(c)\\,(b - a)$$",
+   "erreur": "Il existe un $c$, ce n'est pas vrai pour tous. Ce ne serait vrai que pour une fonction affine."
+  },
+  "etat_initial": "a_revoir",
+  "priorite": 1
+ },
+ {
+  "id": "an-44",
+  "matiere": "analyse",
+  "chapitre": 5,
+  "type": "enonce",
+  "ref": "Cor. 5.23 et 5.26",
+  "question": "Signe de la dérivée et variations",
+  "reponse": "Soit $f$ continue sur $[a, b]$ et dérivable sur $(a, b)$. $f$ croissante $\\Leftrightarrow f' \\geq 0$ sur $(a, b)$. $f$ constante $\\Leftrightarrow f' = 0$ sur $(a, b)$.",
+  "piege": {
+   "texte": "Soit $f$ continue sur $[a, b]$ et dérivable sur $(a, b)$. $f$ strictement croissante $\\Leftrightarrow f' > 0$ sur $(a, b)$.",
+   "erreur": "Avec du strict, seul $f' > 0 \\Rightarrow$ strictement croissante est vrai. $x^3$ est strictement croissante avec $f'(0) = 0$."
+  },
+  "etat_initial": "nouveau",
+  "priorite": 1
+ },
+ {
+  "id": "an-45",
+  "matiere": "analyse",
+  "chapitre": 5,
+  "type": "enonce",
+  "ref": "Cor. 5.27",
+  "question": "Inégalité des accroissements finis",
+  "reponse": "Soit $f$ continue sur $[a, b]$ et dérivable sur $(a, b)$. Si $|f'| \\leq M$ sur $(a, b)$, alors $$\\forall x, y \\in [a, b],\\ |f(x) - f(y)| \\leq M\\,|x - y|$$",
+  "piege": {
+   "texte": "Soit $f$ continue sur $[a, b]$ et dérivable sur $(a, b)$. Si $|f| \\leq M$ sur $[a, b]$, alors $$\\forall x, y \\in [a, b],\\ |f(x) - f(y)| \\leq M\\,|x - y|$$",
+   "erreur": "C'est la dérivée qu'il faut borner : $|f'| \\leq M$."
+  },
+  "etat_initial": "nouveau",
+  "priorite": 1
+ },
+ {
+  "id": "an-46",
+  "matiere": "analyse",
+  "chapitre": 5,
+  "type": "enonce",
+  "ref": "Prop. 5.32",
+  "question": "Théorème de Taylor-Lagrange",
+  "reponse": "Soit $f$ de classe $C^{n+1}$ sur $I$ et $a, b \\in I$. Il existe $c$ entre $a$ et $b$ tel que $$f(b) = \\sum_{k=0}^{n} \\frac{f^{(k)}(a)}{k!}(b - a)^k + \\frac{f^{(n+1)}(c)}{(n+1)!}(b - a)^{n+1}$$",
+  "piege": {
+   "texte": "Soit $f$ de classe $C^{n+1}$ sur $I$ et $a, b \\in I$. Alors $$f(b) = \\sum_{k=0}^{n} \\frac{f^{(k)}(a)}{k!}(b - a)^k + \\frac{f^{(n+1)}(a)}{(n+1)!}(b - a)^{n+1}$$",
+   "erreur": "Dans le reste, la dérivée est prise en un point $c$ entre $a$ et $b$, pas en $a$."
+  },
+  "etat_initial": "nouveau",
+  "priorite": 1
+ },
+ {
+  "id": "an-47",
+  "matiere": "analyse",
+  "chapitre": 6,
+  "type": "enonce",
+  "ref": "Prop. 6.7 et 6.8",
+  "question": "Deux conditions suffisantes pour être intégrable sur $[a, b]$",
+  "reponse": "Si $f : [a, b] \\to \\mathbb{R}$ est monotone, elle est intégrable. Si $f : [a, b] \\to \\mathbb{R}$ est continue, elle est intégrable.",
+  "piege": {
+   "texte": "Si $f : [a, b] \\to \\mathbb{R}$ est bornée, elle est intégrable.",
+   "erreur": "Bornée ne suffit pas : la fonction qui vaut $1$ sur $\\mathbb{Q}$ et $0$ ailleurs n'est pas intégrable."
+  },
+  "etat_initial": "nouveau",
+  "priorite": 1
+ },
+ {
+  "id": "an-48",
+  "matiere": "analyse",
+  "chapitre": 6,
+  "type": "enonce",
+  "ref": "Prop. 6.9",
+  "question": "Sommes de Riemann",
+  "reponse": "Soit $f$ continue sur $[a, b]$. On découpe $[a, b]$ en intervalles disjoints $I_1^k, \\dots, I_{n_k}^k$ avec $\\max_i |I_i^k| \\to 0$ quand $k \\to \\infty$. Pour tout choix de $x_i^k \\in I_i^k$ : $$\\sum_{i=1}^{n_k} f(x_i^k)\\,|I_i^k| \\longrightarrow \\int_a^b f$$",
+  "piege": {
+   "texte": "Soit $f$ continue sur $[a, b]$. On découpe $[a, b]$ en $n_k$ intervalles disjoints $I_i^k$ avec $n_k \\to \\infty$. Pour tout choix de $x_i^k \\in I_i^k$ : $$\\sum_{i=1}^{n_k} f(x_i^k)\\,|I_i^k| \\longrightarrow \\int_a^b f$$",
+   "erreur": "Avoir beaucoup d'intervalles ne suffit pas : il faut que le plus long tende vers $0$."
+  },
+  "etat_initial": "nouveau",
+  "priorite": 1
+ },
+ {
+  "id": "an-49",
+  "matiere": "analyse",
+  "chapitre": 6,
+  "type": "enonce",
+  "ref": "Cor. 6.16",
+  "question": "Majorer une intégrale en valeur absolue",
+  "reponse": "Soit $f : [a, b] \\to \\mathbb{R}$ bornée et intégrable. $$\\Big|\\int_a^b f\\Big| \\leq \\int_a^b |f| \\leq \\|f\\|_\\infty\\,(b - a)$$",
+  "piege": {
+   "texte": "Soit $f : [a, b] \\to \\mathbb{R}$ bornée et intégrable. $$\\int_a^b |f| \\leq \\Big|\\int_a^b f\\Big|$$",
+   "erreur": "Inégalité à l'envers. Avec $f(x) = x$ sur $[-1, 1]$ : à gauche $1$, à droite $0$."
+  },
+  "etat_initial": "nouveau",
+  "priorite": 1
+ },
+ {
+  "id": "an-50",
+  "matiere": "analyse",
+  "chapitre": 6,
+  "type": "enonce",
+  "ref": "Prop. 6.19",
+  "question": "Théorème fondamental du calcul différentiel et intégral",
+  "reponse": "Soit $f$ continue sur $[a, b]$ et $F(x) := \\int_a^x f$. Alors $F$ est de classe $C^1$ sur $(a, b)$ et $F' = f$.",
+  "piege": {
+   "texte": "Soit $f$ bornée et intégrable sur $[a, b]$ et $F(x) := \\int_a^x f$. Alors $F$ est de classe $C^1$ sur $(a, b)$ et $F' = f$.",
+   "erreur": "Il faut $f$ continue. Si $f$ a un saut, $F$ n'est pas dérivable à cet endroit."
+  },
+  "etat_initial": "a_revoir",
+  "priorite": 1
+ },
+ {
+  "id": "an-51",
+  "matiere": "analyse",
+  "chapitre": 6,
+  "type": "enonce",
+  "ref": "Cor. 6.23",
+  "question": "Calculer une intégrale avec une primitive",
+  "reponse": "Soit $f$ continue sur un intervalle ouvert $I$, et $F$ une primitive de $f$. Pour $a, b \\in I$ : $$\\int_a^b f = F(b) - F(a)$$",
+  "piege": {
+   "texte": "Soit $f$ continue sur un intervalle ouvert $I$, et $F$ une primitive de $f$. Pour $a, b \\in I$ : $$\\int_a^b f = F(a) - F(b)$$",
+   "erreur": "Borne du haut moins borne du bas : $F(b) - F(a)$."
+  },
+  "etat_initial": "nouveau",
+  "priorite": 1
+ },
+ {
+  "id": "an-52",
+  "matiere": "analyse",
+  "chapitre": 6,
+  "type": "enonce",
+  "ref": "Prop. 6.26",
+  "question": "Intégration par parties",
+  "reponse": "Soient $f, g$ de classe $C^1$ sur $I$ et $a, b \\in I$. $$\\int_a^b f'g = \\big[fg\\big]_a^b - \\int_a^b f g'$$",
+  "piege": {
+   "texte": "Soient $f, g$ de classe $C^1$ sur $I$ et $a, b \\in I$. $$\\int_a^b f'g = \\big[fg\\big]_a^b + \\int_a^b f g'$$",
+   "erreur": "C'est un signe moins : ça vient de $(fg)' = f'g + fg'$."
+  },
+  "etat_initial": "nouveau",
+  "priorite": 1
+ },
+ {
+  "id": "an-53",
+  "matiere": "analyse",
+  "chapitre": 6,
+  "type": "enonce",
+  "ref": "Prop. 6.28",
+  "question": "Changement de variable",
+  "reponse": "Soient $f$ continue sur $J$ et $\\varphi : I \\to J$ de classe $C^1$, avec $I, J$ ouverts. Pour $a, b \\in I$ : $$\\int_a^b f(\\varphi(x))\\,\\varphi'(x)\\,dx = \\int_{\\varphi(a)}^{\\varphi(b)} f(y)\\,dy$$",
+  "piege": {
+   "texte": "Soient $f$ continue sur $J$ et $\\varphi : I \\to J$ de classe $C^1$, avec $I, J$ ouverts. Pour $a, b \\in I$ : $$\\int_a^b f(\\varphi(x))\\,\\varphi'(x)\\,dx = \\int_a^b f(y)\\,dy$$",
+   "erreur": "Il faut changer les bornes : $\\varphi(a)$ et $\\varphi(b)$."
+  },
+  "etat_initial": "nouveau",
+  "priorite": 1
+ },
+ {
+  "id": "an-54",
+  "matiere": "analyse",
+  "chapitre": 7,
+  "type": "enonce",
+  "ref": "Prop. 7.12 et 7.16",
+  "question": "Règles de $\\log$ et $\\exp$",
+  "reponse": "Pour $x, y > 0$ : $\\log(xy) = \\log x + \\log y$. Pour $x, y \\in \\mathbb{R}$ : $\\exp(x + y) = \\exp(x)\\exp(y)$.",
+  "piege": {
+   "texte": "Pour $x, y > 0$ : $\\log(x + y) = \\log x + \\log y$.",
+   "erreur": "C'est le log du produit qui donne une somme."
+  },
+  "etat_initial": "nouveau",
+  "priorite": 1
+ },
+ {
+  "id": "an-55",
+  "matiere": "analyse",
+  "chapitre": 7,
+  "type": "enonce",
+  "ref": "Prop. 7.22",
+  "question": "Croissance comparée de $e^x$ et $x^n$",
+  "reponse": "Pour tout $n \\in \\mathbb{N}$ : $$\\lim_{x \\to \\infty} \\frac{e^x}{x^n} = \\infty$$",
+  "piege": {
+   "texte": "Pour $n$ assez grand : $$\\lim_{x \\to \\infty} \\frac{e^x}{x^n} = 0$$",
+   "erreur": "L'exponentielle gagne toujours, quel que soit $n$."
+  },
+  "etat_initial": "nouveau",
+  "priorite": 1
+ },
+ {
+  "id": "an-56",
+  "matiere": "analyse",
+  "chapitre": 8,
+  "type": "enonce",
+  "ref": "Prop. 8.8",
+  "question": "Convexité et dérivée seconde",
+  "reponse": "Soit $f$ de classe $C^2$ sur $I$. Si $f'' \\geq 0$ sur $I$, alors $f$ est convexe. Si $f'' > 0$ sur $I$, alors $f$ est strictement convexe.",
+  "piege": {
+   "texte": "Soit $f$ de classe $C^2$ sur $I$. Si $f$ est strictement convexe, alors $f'' > 0$ sur $I$.",
+   "erreur": "La réciproque est fausse avec du strict : $x^4$ est strictement convexe et $f''(0) = 0$."
+  },
+  "etat_initial": "nouveau",
+  "priorite": 1
+ },
+ {
+  "id": "an-57",
+  "matiere": "analyse",
+  "chapitre": 8,
+  "type": "enonce",
+  "ref": "Prop. 8.13",
+  "question": "Inégalité de Jensen",
+  "reponse": "Soit $f : I \\to \\mathbb{R}$ convexe, $x_1, \\dots, x_n \\in I$ et $t_1, \\dots, t_n \\in [0, 1]$ avec $t_1 + \\dots + t_n = 1$. $$f(t_1 x_1 + \\dots + t_n x_n) \\leq t_1 f(x_1) + \\dots + t_n f(x_n)$$",
+  "piege": {
+   "texte": "Soit $f : \\mathbb{R} \\to \\mathbb{R}$ convexe, $x_1, \\dots, x_n \\in \\mathbb{R}$ et $t_1, \\dots, t_n \\in [0, 1]$. $$f(t_1 x_1 + \\dots + t_n x_n) \\leq t_1 f(x_1) + \\dots + t_n f(x_n)$$",
+   "erreur": "Il manque $t_1 + \\dots + t_n = 1$. Contre-exemple : $f = 1$ avec tous les $t_i = 0$ donne $1 \\leq 0$."
+  },
+  "etat_initial": "nouveau",
+  "priorite": 1
+ },
+ {
+  "id": "al-01",
+  "matiere": "algebre",
+  "chapitre": 1,
+  "type": "definition",
+  "ref": "Déf. 1.11",
+  "question": "Matrice échelonnée",
+  "reponse": "Il existe des pivots non nuls $p_{1,j_1}, \\dots, p_{k,j_k}$ avec $j_1 < j_2 < \\dots < j_k$, tels que tous les coefficients à gauche d'un pivot sur sa ligne sont nuls, et toutes les lignes après la $k$-ième sont nulles.",
+  "piege": {
+   "texte": "Une matrice est échelonnée s'il existe des pivots non nuls $p_{1,j_1}, \\dots, p_{k,j_k}$ avec $j_1 \\leq j_2 \\leq \\dots \\leq j_k$, avec des zéros à gauche de chaque pivot et des lignes nulles après la $k$-ième.",
+   "erreur": "Il faut $j_1 < j_2 < \\dots < j_k$ strictement : chaque pivot est strictement à droite du précédent."
+  },
+  "etat_initial": "a_revoir",
+  "priorite": 1
+ },
+ {
+  "id": "al-02",
+  "matiere": "algebre",
+  "chapitre": 2,
+  "type": "definition",
+  "ref": "Déf. 2.5",
+  "question": "Sous-espace vectoriel $W \\subset V$",
+  "reponse": "$0_V \\in W$ ; pour tous $w_1, w_2 \\in W$, $w_1 + w_2 \\in W$ ; pour tous $\\lambda \\in \\mathbb{K}$ et $w \\in W$, $\\lambda w \\in W$.",
+  "piege": {
+   "texte": "$W \\subset V$ est un sous-espace vectoriel si $0_V \\in W$ et si pour tous $w_1, w_2 \\in W$, $w_1 + w_2 \\in W$.",
+   "erreur": "Il manque la stabilité par multiplication par un scalaire. Contre-exemple : $\\mathbb{N} \\subset \\mathbb{R}$."
+  },
+  "etat_initial": "nouveau",
+  "priorite": 1
+ },
+ {
+  "id": "al-03",
+  "matiere": "algebre",
+  "chapitre": 2,
+  "type": "definition",
+  "ref": "Déf. 2.8",
+  "question": "Sous-espace engendré $\\langle v_1, \\dots, v_n \\rangle$",
+  "reponse": "L'ensemble de toutes les combinaisons linéaires : $$\\langle v_1, \\dots, v_n \\rangle = \\{\\lambda_1 v_1 + \\dots + \\lambda_n v_n : \\lambda_i \\in \\mathbb{K}\\}$$",
+  "piege": {
+   "texte": "$\\langle v_1, \\dots, v_n \\rangle$ est l'ensemble des multiples $\\lambda v_i$, avec $\\lambda \\in \\mathbb{K}$ et $1 \\leq i \\leq n$.",
+   "erreur": "Il manque les sommes. $\\langle e_1, e_2 \\rangle$ contient aussi $e_1 + e_2$."
+  },
+  "etat_initial": "nouveau",
+  "priorite": 1
+ },
+ {
+  "id": "al-04",
+  "matiere": "algebre",
+  "chapitre": 2,
+  "type": "definition",
+  "ref": "Déf. 2.12",
+  "question": "Famille libre (linéairement indépendante)",
+  "reponse": "$(v_1, \\dots, v_n)$ est libre si pour tous $\\lambda_1, \\dots, \\lambda_n \\in \\mathbb{K}$ : $$\\lambda_1 v_1 + \\dots + \\lambda_n v_n = 0_V \\Rightarrow \\lambda_1 = \\dots = \\lambda_n = 0$$",
+  "piege": {
+   "texte": "$(v_1, \\dots, v_n)$ est libre si pour tous $\\lambda_1, \\dots, \\lambda_n \\in \\mathbb{K}$ : $$\\lambda_1 = \\dots = \\lambda_n = 0 \\Rightarrow \\lambda_1 v_1 + \\dots + \\lambda_n v_n = 0_V$$",
+   "erreur": "Implication à l'envers : celle-ci est vraie pour toutes les familles."
+  },
+  "etat_initial": "nouveau",
+  "priorite": 1
+ },
+ {
+  "id": "al-05",
+  "matiere": "algebre",
+  "chapitre": 2,
+  "type": "definition",
+  "ref": "Déf. 2.15",
+  "question": "Famille génératrice de $V$",
+  "reponse": "Tout $v \\in V$ s'écrit comme combinaison linéaire des vecteurs de la famille.",
+  "piege": {
+   "texte": "$(v_1, \\dots, v_n)$ est génératrice de $V$ si toute combinaison linéaire des $v_i$ appartient à $V$.",
+   "erreur": "Ça, c'est toujours vrai. Il faut l'inverse : tout vecteur de $V$ est une combinaison linéaire des $v_i$."
+  },
+  "etat_initial": "nouveau",
+  "priorite": 1
+ },
+ {
+  "id": "al-06",
+  "matiere": "algebre",
+  "chapitre": 2,
+  "type": "definition",
+  "ref": "Déf. 2.16",
+  "question": "Base de $V$",
+  "reponse": "Une famille libre et génératrice de $V$.",
+  "piege": {
+   "texte": "Une base de $V$ est une famille génératrice de $V$.",
+   "erreur": "Il manque \"libre\". $\\big((1,0), (0,1), (1,1)\\big)$ est génératrice de $\\mathbb{R}^2$ sans être une base."
+  },
+  "etat_initial": "nouveau",
+  "priorite": 1
+ },
+ {
+  "id": "al-07",
+  "matiere": "algebre",
+  "chapitre": 2,
+  "type": "definition",
+  "ref": "Déf. 2.29",
+  "question": "Dimension de $V$",
+  "reponse": "Le nombre de vecteurs d'une base de $V$ (le même pour toutes les bases). Si $V$ n'est pas de dimension finie, $\\dim V = \\infty$.",
+  "piege": {
+   "texte": "La dimension de $V$ est le nombre de vecteurs d'une famille génératrice de $V$.",
+   "erreur": "Il faut une base. Une famille génératrice peut avoir trop de vecteurs."
+  },
+  "etat_initial": "nouveau",
+  "priorite": 1
+ },
+ {
+  "id": "al-08",
+  "matiere": "algebre",
+  "chapitre": 2,
+  "type": "definition",
+  "ref": "Déf. 2.33",
+  "question": "Somme directe $V = W_1 \\oplus W_2$",
+  "reponse": "$V = W_1 + W_2$ et $W_1 \\cap W_2 = \\{0_V\\}$.",
+  "piege": {
+   "texte": "$V = W_1 \\oplus W_2$ si $V = W_1 + W_2$ et $W_1 \\cap W_2 = \\emptyset$.",
+   "erreur": "L'intersection contient toujours $0_V$ : c'est $\\{0_V\\}$, pas l'ensemble vide."
+  },
+  "etat_initial": "nouveau",
+  "priorite": 1
+ },
+ {
+  "id": "al-09",
+  "matiere": "algebre",
+  "chapitre": 3,
+  "type": "definition",
+  "ref": "Déf. 3.1",
+  "question": "Application linéaire $f : V \\to W$",
+  "reponse": "$f(v_1 + v_2) = f(v_1) + f(v_2)$ pour tous $v_1, v_2 \\in V$, et $f(\\lambda v) = \\lambda f(v)$ pour tous $\\lambda \\in \\mathbb{K}$, $v \\in V$.",
+  "piege": {
+   "texte": "$f : V \\to W$ est linéaire si $f(0_V) = 0_W$.",
+   "erreur": "C'est une conséquence, pas la définition. $x \\mapsto x^2$ envoie $0$ sur $0$ sans être linéaire."
+  },
+  "etat_initial": "nouveau",
+  "priorite": 1
+ },
+ {
+  "id": "al-10",
+  "matiere": "algebre",
+  "chapitre": 3,
+  "type": "definition",
+  "ref": "Chapitre 3",
+  "question": "Noyau et image de $f : V \\to W$",
+  "reponse": "$\\operatorname{Ker}(f) = \\{v \\in V : f(v) = 0_W\\} \\subset V$ et $\\operatorname{Im}(f) = \\{f(v) : v \\in V\\} \\subset W$.",
+  "piege": {
+   "texte": "Pour $f : V \\to W$ linéaire, $\\operatorname{Ker}(f)$ et $\\operatorname{Im}(f)$ sont des sous-espaces de $W$.",
+   "erreur": "Le noyau est dans l'espace de départ $V$. L'image est dans $W$."
+  },
+  "etat_initial": "nouveau",
+  "priorite": 1
+ },
+ {
+  "id": "al-11",
+  "matiere": "algebre",
+  "chapitre": 3,
+  "type": "definition",
+  "ref": "Déf. 3.7 et 4.11",
+  "question": "Rang d'une application linéaire et d'une matrice",
+  "reponse": "$\\operatorname{rang}(f) := \\dim(\\operatorname{Im} f)$. Pour une matrice $A$ : dimension du sous-espace engendré par ses colonnes.",
+  "piege": {
+   "texte": "Pour $f : V \\to W$ linéaire, $\\operatorname{rang}(f) := \\dim(\\operatorname{Ker} f)$.",
+   "erreur": "C'est la dimension de l'image, pas du noyau."
+  },
+  "etat_initial": "nouveau",
+  "priorite": 1
+ },
+ {
+  "id": "al-12",
+  "matiere": "algebre",
+  "chapitre": 3,
+  "type": "definition",
+  "ref": "Déf. 3.10",
+  "question": "Isomorphisme",
+  "reponse": "Une application linéaire bijective $f : V \\to W$.",
+  "piege": {
+   "texte": "Un isomorphisme est une application linéaire injective $f : V \\to W$.",
+   "erreur": "Il faut bijective : $\\mathbb{R} \\to \\mathbb{R}^2,\\ x \\mapsto (x, 0)$ est linéaire et injective sans être un isomorphisme."
+  },
+  "etat_initial": "nouveau",
+  "priorite": 1
+ },
+ {
+  "id": "al-13",
+  "matiere": "algebre",
+  "chapitre": 4,
+  "type": "definition",
+  "ref": "Déf. 4.3",
+  "question": "Matrice de $f$ dans des bases : que contient la $j$-ième colonne ?",
+  "reponse": "Les coordonnées de l'image du $j$-ième vecteur de la base de départ, écrites dans la base d'arrivée.",
+  "piege": {
+   "texte": "La $j$-ième ligne de la matrice de $f$ contient les coordonnées de l'image du $j$-ième vecteur de la base de départ.",
+   "erreur": "Ce sont les colonnes, pas les lignes."
+  },
+  "etat_initial": "nouveau",
+  "priorite": 1
+ },
+ {
+  "id": "al-14",
+  "matiere": "algebre",
+  "chapitre": 4,
+  "type": "definition",
+  "ref": "Déf. 4.6 et Lemme 4.9",
+  "question": "Matrice de changement de base $P_{C,B}$ (de $B$ à $C$)",
+  "reponse": "Sa $j$-ième colonne contient les coordonnées de $b_j$ dans la base $C$. Elle est inversible, d'inverse $P_{B,C}$.",
+  "piege": {
+   "texte": "La $j$-ième colonne de $P_{C,B}$ contient les coordonnées de $c_j$ dans la base $B$.",
+   "erreur": "C'est $P_{B,C}$. Pour $P_{C,B}$, on écrit les $b_j$ dans la base $C$."
+  },
+  "etat_initial": "nouveau",
+  "priorite": 1
+ },
+ {
+  "id": "al-15",
+  "matiere": "algebre",
+  "chapitre": 6,
+  "type": "definition",
+  "ref": "Déf. 6.4",
+  "question": "Valeur propre, vecteur propre, espace propre",
+  "reponse": "$\\lambda \\in \\mathbb{K}$ est valeur propre de $f$ s'il existe $v \\neq 0_V$ avec $f(v) = \\lambda v$. Ce $v$ est un vecteur propre, et $E_\\lambda = \\{v \\in V : f(v) = \\lambda v\\}$.",
+  "piege": {
+   "texte": "$\\lambda \\in \\mathbb{K}$ est valeur propre de $f$ s'il existe $v \\in V$ avec $f(v) = \\lambda v$.",
+   "erreur": "Il manque $v \\neq 0_V$ : avec $v = 0_V$, tout $\\lambda$ marcherait."
+  },
+  "etat_initial": "nouveau",
+  "priorite": 1
+ },
+ {
+  "id": "al-16",
+  "matiere": "algebre",
+  "chapitre": 6,
+  "type": "definition",
+  "ref": "Déf. 6.6 et Lemme 6.7",
+  "question": "Polynôme caractéristique, et son lien avec les valeurs propres",
+  "reponse": "$\\chi_A(\\lambda) = \\det(A - \\lambda\\,\\mathrm{Id}_n)$. $\\lambda$ est valeur propre de $A$ si et seulement si $\\chi_A(\\lambda) = 0$.",
+  "piege": {
+   "texte": "$\\chi_A(\\lambda) = \\det(A) - \\lambda$, et les valeurs propres de $A$ sont ses racines.",
+   "erreur": "On soustrait $\\lambda$ sur la diagonale avant de prendre le déterminant : $\\det(A - \\lambda\\,\\mathrm{Id}_n)$."
+  },
+  "etat_initial": "nouveau",
+  "priorite": 1
+ },
+ {
+  "id": "al-17",
+  "matiere": "algebre",
+  "chapitre": 6,
+  "type": "definition",
+  "ref": "Déf. 6.16 et 6.17",
+  "question": "Matrice ou endomorphisme diagonalisable",
+  "reponse": "$A$ est diagonalisable s'il existe $D$ diagonale et $P$ inversible avec $A = P D P^{-1}$. Pour $f$ : il existe une base dans laquelle sa matrice est diagonale, donc une base de vecteurs propres.",
+  "piege": {
+   "texte": "$A$ est diagonalisable s'il existe $D$ diagonale et une matrice $P$ avec $A P = P D$.",
+   "erreur": "Il manque \"$P$ inversible\" : avec $P = 0$, l'égalité est toujours vraie."
+  },
+  "etat_initial": "nouveau",
+  "priorite": 1
+ },
+ {
+  "id": "al-18",
+  "matiere": "algebre",
+  "chapitre": 7,
+  "type": "definition",
+  "ref": "Déf. 7.1",
+  "question": "Produit scalaire sur $V$ réel",
+  "reponse": "Une application $\\langle\\ ,\\ \\rangle : V \\times V \\to \\mathbb{R}$ bilinéaire, symétrique et définie positive ($\\langle v, v \\rangle \\geq 0$, avec égalité si et seulement si $v = 0$).",
+  "piege": {
+   "texte": "Un produit scalaire est une application $V \\times V \\to \\mathbb{R}$ bilinéaire et symétrique.",
+   "erreur": "Il manque \"définie positive\". Contre-exemple : l'application nulle."
+  },
+  "etat_initial": "nouveau",
+  "priorite": 1
+ },
+ {
+  "id": "al-19",
+  "matiere": "algebre",
+  "chapitre": 7,
+  "type": "definition",
+  "ref": "Déf. 7.9",
+  "question": "Famille orthonormale",
+  "reponse": "$\\langle v_i, v_j \\rangle = 0$ pour tous $i \\neq j$, et $\\|v_i\\| = 1$ pour tout $i$.",
+  "piege": {
+   "texte": "Une famille est orthonormale si $\\langle v_i, v_j \\rangle = 0$ pour tous $i \\neq j$.",
+   "erreur": "Il manque $\\|v_i\\| = 1$. Sans ça, elle est seulement orthogonale."
+  },
+  "etat_initial": "nouveau",
+  "priorite": 1
+ },
+ {
+  "id": "al-20",
+  "matiere": "algebre",
+  "chapitre": 7,
+  "type": "definition",
+  "ref": "Déf. 7.14",
+  "question": "Complément orthogonal $X^\\perp$",
+  "reponse": "$X^\\perp := \\{v \\in V : \\langle v, x \\rangle = 0,\\ \\forall x \\in X\\}$",
+  "piege": {
+   "texte": "$X^\\perp$ est l'ensemble des $v \\in V$ orthogonaux à au moins un $x \\in X$.",
+   "erreur": "Il faut être orthogonal à tous les $x \\in X$."
+  },
+  "etat_initial": "nouveau",
+  "priorite": 1
+ },
+ {
+  "id": "al-21",
+  "matiere": "algebre",
+  "chapitre": 2,
+  "type": "enonce",
+  "ref": "Prop. 2.4",
+  "question": "Quand a-t-on $\\lambda v = 0_V$ ?",
+  "reponse": "$\\lambda v = 0_V$ si et seulement si $\\lambda = 0$ ou $v = 0_V$.",
+  "piege": {
+   "texte": "$\\lambda v = 0_V$ si et seulement si $\\lambda = 0$ et $v = 0_V$.",
+   "erreur": "Un seul des deux suffit : c'est \"ou\"."
+  },
+  "etat_initial": "nouveau",
+  "priorite": 1
+ },
+ {
+  "id": "al-22",
+  "matiere": "algebre",
+  "chapitre": 2,
+  "type": "enonce",
+  "ref": "Prop. 2.19",
+  "question": "Base et écriture unique",
+  "reponse": "$(v_1, \\dots, v_n)$ est une base de $V$ si et seulement si tout $v \\in V$ s'écrit de façon unique $v = \\lambda_1 v_1 + \\dots + \\lambda_n v_n$.",
+  "piege": {
+   "texte": "$(v_1, \\dots, v_n)$ est une base de $V$ si et seulement si tout $v \\in V$ s'écrit $v = \\lambda_1 v_1 + \\dots + \\lambda_n v_n$.",
+   "erreur": "Il manque \"de façon unique\". Sans ça, la famille est seulement génératrice."
+  },
+  "etat_initial": "nouveau",
+  "priorite": 1
+ },
+ {
+  "id": "al-23",
+  "matiere": "algebre",
+  "chapitre": 2,
+  "type": "enonce",
+  "ref": "Thm 2.23",
+  "question": "Base entre une famille libre et une famille génératrice",
+  "reponse": "Soient $B_- \\subset B_+$ deux familles finies de $V$. Si $B_-$ est libre et $B_+$ génératrice, il existe une base $B$ avec $B_- \\subset B \\subset B_+$.",
+  "piege": {
+   "texte": "Soient $B_- \\subset B_+$ deux familles finies de $V$. Si $B_-$ est libre, il existe une base $B$ de $V$ avec $B_- \\subset B \\subset B_+$.",
+   "erreur": "Il manque \"$B_+$ génératrice\". Sinon il n'y a peut-être pas assez de vecteurs dans $B_+$."
+  },
+  "etat_initial": "a_revoir",
+  "priorite": 1
+ },
+ {
+  "id": "al-24",
+  "matiere": "algebre",
+  "chapitre": 2,
+  "type": "enonce",
+  "ref": "Cor. 2.24 et 2.26",
+  "question": "Base extraite et base incomplète",
+  "reponse": "En dimension finie : toute famille génératrice finie contient une base, et toute famille libre finie peut être complétée en une base.",
+  "piege": {
+   "texte": "En dimension finie, toute famille finie de vecteurs peut être complétée en une base.",
+   "erreur": "Il faut que la famille soit libre. $\\big((1,0), (2,0)\\big)$ ne peut pas être complétée."
+  },
+  "etat_initial": "nouveau",
+  "priorite": 1
+ },
+ {
+  "id": "al-25",
+  "matiere": "algebre",
+  "chapitre": 2,
+  "type": "enonce",
+  "ref": "Thm 2.27",
+  "question": "Lemme d'échange",
+  "reponse": "Soient $(v_1, \\dots, v_n)$ génératrice et $(w_1, \\dots, w_m)$ libre. Alors $m \\leq n$, et on peut remplacer $m$ des vecteurs $v_i$ par $w_1, \\dots, w_m$ en gardant une famille génératrice.",
+  "piege": {
+   "texte": "Soient $(v_1, \\dots, v_n)$ génératrice et $(w_1, \\dots, w_m)$ libre. Alors $m \\geq n$.",
+   "erreur": "À l'envers : une famille libre n'a jamais plus de vecteurs qu'une famille génératrice, donc $m \\leq n$."
+  },
+  "etat_initial": "nouveau",
+  "priorite": 1
+ },
+ {
+  "id": "al-26",
+  "matiere": "algebre",
+  "chapitre": 2,
+  "type": "enonce",
+  "ref": "Cor. 2.28",
+  "question": "Nombre de vecteurs d'une base",
+  "reponse": "Dans un espace de dimension finie, toutes les bases ont le même nombre fini de vecteurs.",
+  "piege": {
+   "texte": "Dans un espace de dimension finie, toutes les familles génératrices finies ont le même nombre de vecteurs.",
+   "erreur": "C'est vrai pour les bases seulement. On peut toujours ajouter un vecteur à une famille génératrice."
+  },
+  "etat_initial": "nouveau",
+  "priorite": 1
+ },
+ {
+  "id": "al-27",
+  "matiere": "algebre",
+  "chapitre": 2,
+  "type": "enonce",
+  "ref": "Cor. 2.31",
+  "question": "$n$ vecteurs dans un espace de dimension $n$",
+  "reponse": "Si $\\dim V = n$ : toute famille libre de $n$ vecteurs est une base, et toute famille génératrice de $n$ vecteurs est une base.",
+  "piege": {
+   "texte": "Si $\\dim V = n$, toute famille de $n$ vecteurs de $V$ est une base.",
+   "erreur": "Il faut en plus libre ou génératrice. $\\big((1,0), (2,0)\\big)$ n'est pas une base de $\\mathbb{R}^2$."
+  },
+  "etat_initial": "nouveau",
+  "priorite": 1
+ },
+ {
+  "id": "al-28",
+  "matiere": "algebre",
+  "chapitre": 2,
+  "type": "enonce",
+  "ref": "Thm 2.32",
+  "question": "Formule de la dimension d'une somme",
+  "reponse": "$$\\dim(W_1 + W_2) = \\dim W_1 + \\dim W_2 - \\dim(W_1 \\cap W_2)$$",
+  "piege": {
+   "texte": "$$\\dim(W_1 + W_2) = \\dim W_1 + \\dim W_2$$",
+   "erreur": "Il manque $-\\dim(W_1 \\cap W_2)$. Sans ce terme, la partie commune est comptée deux fois."
+  },
+  "etat_initial": "nouveau",
+  "priorite": 1
+ },
+ {
+  "id": "al-29",
+  "matiere": "algebre",
+  "chapitre": 2,
+  "type": "enonce",
+  "ref": "Prop. 2.34",
+  "question": "Somme directe et écriture unique",
+  "reponse": "$V = W_1 \\oplus W_2$ si et seulement si tout $v \\in V$ s'écrit de façon unique $v = w_1 + w_2$ avec $w_1 \\in W_1$ et $w_2 \\in W_2$.",
+  "piege": {
+   "texte": "$V = W_1 \\oplus W_2$ si et seulement si $\\dim V = \\dim W_1 + \\dim W_2$.",
+   "erreur": "Les dimensions seules ne suffisent pas : dans $\\mathbb{R}^2$, prendre $W_1 = W_2 = \\langle e_1 \\rangle$."
+  },
+  "etat_initial": "nouveau",
+  "priorite": 1
+ },
+ {
+  "id": "al-30",
+  "matiere": "algebre",
+  "chapitre": 3,
+  "type": "enonce",
+  "ref": "Lemme 3.6",
+  "question": "Injectivité et noyau",
+  "reponse": "$f$ linéaire est injective si et seulement si $\\operatorname{Ker}(f) = \\{0_V\\}$.",
+  "piege": {
+   "texte": "$f : V \\to W$ linéaire est injective si et seulement si $\\operatorname{Im}(f) = W$.",
+   "erreur": "Ça, c'est surjective. Injective : $\\operatorname{Ker}(f) = \\{0_V\\}$."
+  },
+  "etat_initial": "nouveau",
+  "priorite": 1
+ },
+ {
+  "id": "al-31",
+  "matiere": "algebre",
+  "chapitre": 3,
+  "type": "enonce",
+  "ref": "Thm 3.8",
+  "question": "Théorème du rang",
+  "reponse": "Soit $f : V \\to W$ linéaire, avec $V$ de dimension finie. $$\\dim V = \\dim(\\operatorname{Ker} f) + \\operatorname{rang}(f)$$",
+  "piege": {
+   "texte": "Soit $f : V \\to W$ linéaire, avec $V$ et $W$ de dimension finie. $$\\dim W = \\dim(\\operatorname{Ker} f) + \\operatorname{rang}(f)$$",
+   "erreur": "C'est la dimension de l'espace de départ $V$."
+  },
+  "etat_initial": "nouveau",
+  "priorite": 1
+ },
+ {
+  "id": "al-32",
+  "matiere": "algebre",
+  "chapitre": 3,
+  "type": "enonce",
+  "ref": "Cor. 3.9",
+  "question": "Injective, surjective, bijective quand $\\dim V = \\dim W$",
+  "reponse": "Si $\\dim V = \\dim W$ (finies) et $f : V \\to W$ est linéaire, alors injective, surjective et bijective sont équivalentes.",
+  "piege": {
+   "texte": "Si $V$ et $W$ sont de dimension finie et $f : V \\to W$ est linéaire, alors injective, surjective et bijective sont équivalentes.",
+   "erreur": "Il faut $\\dim V = \\dim W$. Contre-exemple : $\\mathbb{R} \\to \\mathbb{R}^2,\\ x \\mapsto (x, 0)$."
+  },
+  "etat_initial": "nouveau",
+  "priorite": 1
+ },
+ {
+  "id": "al-33",
+  "matiere": "algebre",
+  "chapitre": 3,
+  "type": "enonce",
+  "ref": "Thm 3.12",
+  "question": "Espaces de dimension $n$ et $\\mathbb{K}^n$",
+  "reponse": "Tout espace vectoriel de dimension finie $n$ sur $\\mathbb{K}$ est isomorphe à $\\mathbb{K}^n$.",
+  "piege": {
+   "texte": "$\\mathbb{R}_n[x]$, l'espace des polynômes de degré au plus $n$, est isomorphe à $\\mathbb{R}^n$.",
+   "erreur": "$\\dim \\mathbb{R}_n[x] = n + 1$, donc il est isomorphe à $\\mathbb{R}^{n+1}$."
+  },
+  "etat_initial": "nouveau",
+  "priorite": 1
+ },
+ {
+  "id": "al-34",
+  "matiere": "algebre",
+  "chapitre": 5,
+  "type": "enonce",
+  "ref": "Prop. 5.9",
+  "question": "Développement du déterminant par la $i$-ième ligne",
+  "reponse": "$$\\operatorname{Det}(A) = a_{i,1} C_{i,1} + \\dots + a_{i,n} C_{i,n} \\quad \\text{avec } C_{i,j} = (-1)^{i+j} \\operatorname{Det}(A_{i,j})$$ où $A_{i,j}$ est $A$ sans la ligne $i$ ni la colonne $j$.",
+  "piege": {
+   "texte": "$$\\operatorname{Det}(A) = a_{i,1} \\operatorname{Det}(A_{i,1}) + \\dots + a_{i,n} \\operatorname{Det}(A_{i,n})$$",
+   "erreur": "Il manque les signes $(-1)^{i+j}$."
+  },
+  "etat_initial": "nouveau",
+  "priorite": 1
+ },
+ {
+  "id": "al-35",
+  "matiere": "algebre",
+  "chapitre": 5,
+  "type": "enonce",
+  "ref": "Cor. 5.11, 5.12 et Thm 5.15",
+  "question": "Propriétés du déterminant : produit, transposée, échange de colonnes",
+  "reponse": "$\\operatorname{Det}(AB) = \\operatorname{Det}(A)\\operatorname{Det}(B)$. $\\operatorname{Det}(A^t) = \\operatorname{Det}(A)$. Échanger deux colonnes change le signe. Deux colonnes égales donnent $0$.",
+  "piege": {
+   "texte": "Pour $A, B \\in M_n(\\mathbb{K})$ : $\\operatorname{Det}(A + B) = \\operatorname{Det}(A) + \\operatorname{Det}(B)$.",
+   "erreur": "Faux en général : ça marche pour le produit, pas pour la somme."
+  },
+  "etat_initial": "nouveau",
+  "priorite": 1
+ },
+ {
+  "id": "al-36",
+  "matiere": "algebre",
+  "chapitre": 5,
+  "type": "enonce",
+  "ref": "Cor. 5.19",
+  "question": "Inversibilité et déterminant",
+  "reponse": "$A \\in M_n(\\mathbb{K})$ est inversible si et seulement si $\\operatorname{Det}(A) \\neq 0$. Alors $A^{-1} = \\frac{1}{\\operatorname{Det}(A)} \\operatorname{Adj}(A)$.",
+  "piege": {
+   "texte": "$A \\in M_n(\\mathbb{R})$ est inversible si et seulement si $\\operatorname{Det}(A) > 0$.",
+   "erreur": "Non nul suffit, le signe ne compte pas."
+  },
+  "etat_initial": "nouveau",
+  "priorite": 1
+ },
+ {
+  "id": "al-37",
+  "matiere": "algebre",
+  "chapitre": 6,
+  "type": "enonce",
+  "ref": "Cor. 6.20",
+  "question": "Condition suffisante pour être diagonalisable",
+  "reponse": "Si $\\dim V = n$ et si $f : V \\to V$ a $n$ valeurs propres distinctes, alors $f$ est diagonalisable.",
+  "piege": {
+   "texte": "Si $\\dim V = n$ : $f : V \\to V$ est diagonalisable si et seulement si elle a $n$ valeurs propres distinctes.",
+   "erreur": "Un seul sens est vrai : l'identité est diagonalisable avec une seule valeur propre."
+  },
+  "etat_initial": "nouveau",
+  "priorite": 1
+ },
+ {
+  "id": "al-38",
+  "matiere": "algebre",
+  "chapitre": 6,
+  "type": "enonce",
+  "ref": "Thm 6.19",
+  "question": "Critère de diagonalisabilité avec les espaces propres",
+  "reponse": "Soient $\\dim V = n$ et $\\lambda_1, \\dots, \\lambda_k$ les valeurs propres distinctes de $f$. $f$ est diagonalisable $\\Leftrightarrow V = E_{\\lambda_1} \\oplus \\dots \\oplus E_{\\lambda_k} \\Leftrightarrow n = \\dim E_{\\lambda_1} + \\dots + \\dim E_{\\lambda_k}$.",
+  "piege": {
+   "texte": "Soit $\\dim V = n$. $f$ est diagonalisable si et seulement si son polynôme caractéristique est un produit de $n$ facteurs de degré $1$.",
+   "erreur": "Ça ne suffit pas : $\\begin{pmatrix} 1 & 1 \\\\ 0 & 1 \\end{pmatrix}$ a $\\chi(\\lambda) = (1 - \\lambda)^2$ mais n'est pas diagonalisable."
+  },
+  "etat_initial": "nouveau",
+  "priorite": 1
+ },
+ {
+  "id": "al-39",
+  "matiere": "algebre",
+  "chapitre": 6,
+  "type": "enonce",
+  "ref": "Thm 6.22",
+  "question": "Critère de diagonalisabilité avec les multiplicités",
+  "reponse": "$f$ est diagonalisable si et seulement si $\\chi_f(\\lambda) = (\\lambda_1 - \\lambda)^{n_1} \\cdots (\\lambda_k - \\lambda)^{n_k}$ avec $n_1 + \\dots + n_k = n$, et $\\dim E_{\\lambda_i} = n_i$ pour tout $i$.",
+  "piege": {
+   "texte": "$f$ est diagonalisable si et seulement si $\\chi_f(\\lambda) = (\\lambda_1 - \\lambda)^{n_1} \\cdots (\\lambda_k - \\lambda)^{n_k}$ avec $n_1 + \\dots + n_k = n$, et $\\dim E_{\\lambda_i} \\geq 1$ pour tout $i$.",
+   "erreur": "Il faut $\\dim E_{\\lambda_i} = n_i$. $\\dim E_{\\lambda_i} \\geq 1$ est toujours vrai pour une valeur propre."
+  },
+  "etat_initial": "nouveau",
+  "priorite": 1
+ },
+ {
+  "id": "al-40",
+  "matiere": "algebre",
+  "chapitre": 7,
+  "type": "enonce",
+  "ref": "Thm 7.6",
+  "question": "Inégalité de Cauchy-Schwarz",
+  "reponse": "$|\\langle v, w \\rangle| \\leq \\|v\\| \\cdot \\|w\\|$, avec égalité si et seulement si $v$ et $w$ sont linéairement dépendants.",
+  "piege": {
+   "texte": "$|\\langle v, w \\rangle| \\leq \\|v\\| \\cdot \\|w\\|$, avec égalité si et seulement si $v$ et $w$ sont orthogonaux.",
+   "erreur": "S'ils sont orthogonaux, le membre de gauche vaut $0$. L'égalité, c'est quand ils sont colinéaires."
+  },
+  "etat_initial": "nouveau",
+  "priorite": 1
+ },
+ {
+  "id": "al-41",
+  "matiere": "algebre",
+  "chapitre": 7,
+  "type": "enonce",
+  "ref": "Lemme 7.10",
+  "question": "Orthogonale et libre",
+  "reponse": "Une famille orthogonale (de vecteurs non nuls) est libre.",
+  "piege": {
+   "texte": "Une famille libre est orthogonale.",
+   "erreur": "C'est l'autre sens : $\\big((1,0), (1,1)\\big)$ est libre et pas orthogonale."
+  },
+  "etat_initial": "nouveau",
+  "priorite": 1
+ },
+ {
+  "id": "al-42",
+  "matiere": "algebre",
+  "chapitre": 7,
+  "type": "enonce",
+  "ref": "Thm 7.11",
+  "question": "Orthonormalisation de Gram-Schmidt",
+  "reponse": "Pour toute famille libre $(v_1, \\dots, v_k)$, il existe une famille orthonormale $(u_1, \\dots, u_k)$ avec $\\langle v_1, \\dots, v_j \\rangle = \\langle u_1, \\dots, u_j \\rangle$ pour tout $1 \\leq j \\leq k$.",
+  "piege": {
+   "texte": "Pour toute famille libre $(v_1, \\dots, v_k)$, il existe une famille orthonormale $(u_1, \\dots, u_k)$ avec $u_j$ colinéaire à $v_j$ pour tout $j$.",
+   "erreur": "On garde les mêmes sous-espaces engendrés $\\langle v_1, \\dots, v_j \\rangle$, pas les mêmes directions."
+  },
+  "etat_initial": "nouveau",
+  "priorite": 1
+ },
+ {
+  "id": "al-43",
+  "matiere": "algebre",
+  "chapitre": 7,
+  "type": "enonce",
+  "ref": "Prop. 7.17",
+  "question": "Un sous-espace et son complément orthogonal",
+  "reponse": "Soit $V$ euclidien de dimension finie et $U \\subset V$ un sous-espace. Alors $V = U \\oplus U^\\perp$.",
+  "piege": {
+   "texte": "Soit $V$ euclidien de dimension finie et $U \\subset V$ un sous-espace. Si $V = U \\oplus U'$, alors $U' = U^\\perp$.",
+   "erreur": "$U^\\perp$ est un complémentaire parmi d'autres. Dans $\\mathbb{R}^2$, $\\langle e_1 \\rangle \\oplus \\langle (1,1) \\rangle$ marche aussi."
+  },
+  "etat_initial": "nouveau",
+  "priorite": 1
+ },
+ {
+  "id": "al-44",
+  "matiere": "algebre",
+  "chapitre": 7,
+  "type": "enonce",
+  "ref": "Prop. 7.20",
+  "question": "Matrice orthogonale et colonnes",
+  "reponse": "$A \\in O(n)$ si et seulement si les colonnes de $A$ forment une base orthonormée de $\\mathbb{R}^n$ (de même pour les lignes).",
+  "piege": {
+   "texte": "$A \\in O(n)$ si et seulement si les colonnes de $A$ sont non nulles et orthogonales deux à deux.",
+   "erreur": "Il faut aussi des colonnes de norme $1$ : $2\\,\\mathrm{Id}$ n'est pas dans $O(n)$."
+  },
+  "etat_initial": "nouveau",
+  "priorite": 1
+ },
+ {
+  "id": "al-45",
+  "matiere": "algebre",
+  "chapitre": 7,
+  "type": "enonce",
+  "ref": "Thm 7.27",
+  "question": "Théorème spectral",
+  "reponse": "$A \\in M_n(\\mathbb{R})$ est symétrique si et seulement s'il existe $P \\in O(n)$ telle que $P^t A P$ est diagonale.",
+  "piege": {
+   "texte": "$A \\in M_n(\\mathbb{R})$ est symétrique si et seulement si elle est diagonalisable.",
+   "erreur": "Symétrique implique diagonalisable, pas l'inverse : $\\begin{pmatrix} 2 & 1 \\\\ 0 & 1 \\end{pmatrix}$ est diagonalisable et pas symétrique."
+  },
+  "etat_initial": "nouveau",
+  "priorite": 1
+ },
+ {
+  "id": "an-58",
+  "matiere": "analyse",
+  "chapitre": 1,
+  "type": "definition",
+  "ref": "Déf. 1.8",
+  "question": "Inclusion, union, intersection, complémentaire, ensemble des parties",
+  "reponse": "$X \\subset Y$ : tout $x \\in X$ est dans $Y$. $X \\cup Y$ : éléments de $X$ ou de $Y$. $X \\cap Y$ : éléments de $X$ et de $Y$. $X \\setminus Y = \\{x \\in X : x \\notin Y\\}$. $\\mathcal{P}(X)$ : ensemble des parties de $X$.",
+  "piege": {
+   "texte": "$X \\setminus Y = \\{y \\in Y : y \\notin X\\}$.",
+   "erreur": "C'est $Y \\setminus X$. Pour $X \\setminus Y$, on part de $X$ et on enlève ce qui est dans $Y$."
+  },
+  "etat_initial": "nouveau",
+  "priorite": 2
+ },
+ {
+  "id": "an-59",
+  "matiere": "analyse",
+  "chapitre": 1,
+  "type": "definition",
+  "ref": "Déf. 1.11 et Rem. 1.13",
+  "question": "Quantificateurs et leur négation",
+  "reponse": "$\\neg(\\forall x \\in X,\\ A(x)) \\Leftrightarrow \\exists x \\in X,\\ \\neg A(x)$. $\\neg(\\exists x \\in X,\\ A(x)) \\Leftrightarrow \\forall x \\in X,\\ \\neg A(x)$. Et $\\exists!$ veut dire : il existe un unique.",
+  "piege": {
+   "texte": "$\\neg(\\forall x \\in X,\\ A(x)) \\Leftrightarrow \\forall x \\in X,\\ \\neg A(x)$.",
+   "erreur": "Le $\\forall$ devient $\\exists$ : un seul contre-exemple suffit."
+  },
+  "etat_initial": "nouveau",
+  "priorite": 2
+ },
+ {
+  "id": "an-60",
+  "matiere": "analyse",
+  "chapitre": 1,
+  "type": "definition",
+  "ref": "Déf. 1.15",
+  "question": "Union et intersection d'une famille $(X_i)_{i \\in I}$",
+  "reponse": "$$\\bigcup_{i \\in I} X_i = \\{x \\in X : \\exists i \\in I,\\ x \\in X_i\\} \\qquad \\bigcap_{i \\in I} X_i = \\{x \\in X : \\forall i \\in I,\\ x \\in X_i\\}$$",
+  "piege": {
+   "texte": "$$\\bigcup_{i \\in I} X_i = \\{x \\in X : \\forall i \\in I,\\ x \\in X_i\\}$$",
+   "erreur": "Avec $\\forall$, c'est l'intersection. L'union, c'est $\\exists i$."
+  },
+  "etat_initial": "nouveau",
+  "priorite": 2
+ },
+ {
+  "id": "an-61",
+  "matiere": "analyse",
+  "chapitre": 1,
+  "type": "enonce",
+  "ref": "Prop. 1.16",
+  "question": "Lois de De Morgan pour les ensembles",
+  "reponse": "$$\\Big(\\bigcup_{i \\in I} X_i\\Big)^c = \\bigcap_{i \\in I} X_i^c \\qquad \\Big(\\bigcap_{i \\in I} X_i\\Big)^c = \\bigcup_{i \\in I} X_i^c$$",
+  "piege": {
+   "texte": "$$\\Big(\\bigcup_{i \\in I} X_i\\Big)^c = \\bigcup_{i \\in I} X_i^c$$",
+   "erreur": "Le complémentaire échange union et intersection."
+  },
+  "etat_initial": "nouveau",
+  "priorite": 2
+ },
+ {
+  "id": "an-62",
+  "matiere": "analyse",
+  "chapitre": 1,
+  "type": "definition",
+  "ref": "Déf. 1.17",
+  "question": "Couple et produit cartésien",
+  "reponse": "$(x, y) = (a, b) \\Leftrightarrow x = a$ et $y = b$. $X \\times Y := \\{(x, y) : x \\in X,\\ y \\in Y\\}$.",
+  "piege": {
+   "texte": "$(x, y) = (a, b) \\Leftrightarrow \\{x, y\\} = \\{a, b\\}$.",
+   "erreur": "L'ordre compte dans un couple : $(1, 2) \\neq (2, 1)$ alors que $\\{1, 2\\} = \\{2, 1\\}$."
+  },
+  "etat_initial": "nouveau",
+  "priorite": 2
+ },
+ {
+  "id": "an-63",
+  "matiere": "analyse",
+  "chapitre": 1,
+  "type": "definition",
+  "ref": "Déf. 1.18",
+  "question": "Fonction $f : X \\to Y$",
+  "reponse": "Deux ensembles $X$ et $Y$, et une règle qui associe à chaque $x \\in X$ un unique $y = f(x) \\in Y$.",
+  "piege": {
+   "texte": "Une fonction $f : X \\to Y$ associe à chaque $y \\in Y$ un unique $x \\in X$ avec $y = f(x)$.",
+   "erreur": "C'est chaque $x \\in X$ qui a une unique image. Un $y$ peut avoir zéro ou plusieurs antécédents."
+  },
+  "etat_initial": "nouveau",
+  "priorite": 2
+ },
+ {
+  "id": "an-64",
+  "matiere": "analyse",
+  "chapitre": 1,
+  "type": "definition",
+  "ref": "Déf. 1.20 (image directe, graphe)",
+  "question": "Image directe $f(A)$ et graphe de $f$",
+  "reponse": "Pour $f : X \\to Y$ et $A \\subset X$ : $f(A) := \\{f(x) : x \\in A\\} \\subset Y$. Le graphe est $\\{(x, f(x)) : x \\in X\\} \\subset X \\times Y$.",
+  "piege": {
+   "texte": "Pour $f : X \\to Y$ et $A \\subset X$ : $f(A) := \\{x \\in X : f(x) \\in A\\}$.",
+   "erreur": "Ça ressemble à une image réciproque. L'image directe est l'ensemble des $f(x)$ avec $x \\in A$."
+  },
+  "etat_initial": "nouveau",
+  "priorite": 2
+ },
+ {
+  "id": "an-65",
+  "matiere": "analyse",
+  "chapitre": 1,
+  "type": "definition",
+  "ref": "Déf. 1.21",
+  "question": "Restriction et prolongement",
+  "reponse": "Pour $f : X \\to Y$ et $A \\subset X$, la restriction $g = f|_A$ est $g : A \\to Y,\\ x \\mapsto f(x)$. On dit que $f$ est un prolongement de $g$.",
+  "piege": {
+   "texte": "Si $g = f|_A$, on dit que $g$ est un prolongement de $f$.",
+   "erreur": "C'est l'inverse : $f$, définie sur le plus grand ensemble, prolonge $g$."
+  },
+  "etat_initial": "nouveau",
+  "priorite": 2
+ },
+ {
+  "id": "an-66",
+  "matiere": "analyse",
+  "chapitre": 1,
+  "type": "definition",
+  "ref": "Déf. 1.22",
+  "question": "Composée $g \\circ f$",
+  "reponse": "Pour $f : X \\to Y$ et $g : Y \\to Z$ : $g \\circ f : X \\to Z,\\ x \\mapsto g(f(x))$.",
+  "piege": {
+   "texte": "Pour $f, g : X \\to X$ : $(g \\circ f)(x) = f(g(x))$.",
+   "erreur": "On applique d'abord $f$, puis $g$ : $(g \\circ f)(x) = g(f(x))$."
+  },
+  "etat_initial": "nouveau",
+  "priorite": 2
+ },
+ {
+  "id": "an-67",
+  "matiere": "analyse",
+  "chapitre": 1,
+  "type": "enonce",
+  "ref": "Prop. 1.23",
+  "question": "Associativité de la composition",
+  "reponse": "$h \\circ (g \\circ f) = (h \\circ g) \\circ f$ pour $f : X \\to Y$, $g : Y \\to Z$, $h : Z \\to W$.",
+  "piege": {
+   "texte": "Pour toutes $f, g : X \\to X$ : $g \\circ f = f \\circ g$.",
+   "erreur": "La composition est associative, pas commutative. Exemple : $x + 1$ et $x^2$."
+  },
+  "etat_initial": "nouveau",
+  "priorite": 2
+ },
+ {
+  "id": "an-68",
+  "matiere": "analyse",
+  "chapitre": 1,
+  "type": "definition",
+  "ref": "Déf. 1.26",
+  "question": "Fonction inverse $f^{-1}$",
+  "reponse": "Pour $f : X \\to Y$ bijective, $f^{-1} : Y \\to X$ associe à $y$ l'unique $x \\in X$ tel que $f(x) = y$.",
+  "piege": {
+   "texte": "Pour $f$ bijective, $f^{-1}(y) = \\dfrac{1}{f(y)}$.",
+   "erreur": "À ne pas confondre avec l'inverse multiplicatif. $f^{-1}(y)$ est l'antécédent de $y$."
+  },
+  "etat_initial": "nouveau",
+  "priorite": 2
+ },
+ {
+  "id": "an-69",
+  "matiere": "analyse",
+  "chapitre": 1,
+  "type": "enonce",
+  "ref": "Prop. 1.27",
+  "question": "Propriétés de la fonction inverse",
+  "reponse": "Soit $f : X \\to Y$ bijective. $f^{-1}$ est bijective, $(f^{-1})^{-1} = f$, $f^{-1} \\circ f = I_X$ et $f \\circ f^{-1} = I_Y$. Si $g : Y \\to X$ vérifie $g \\circ f = I_X$ et $f \\circ g = I_Y$, alors $g = f^{-1}$. Si $g$ est bijective, $(g \\circ f)^{-1} = f^{-1} \\circ g^{-1}$.",
+  "piege": {
+   "texte": "Si $f$ et $g$ sont bijectives, $(g \\circ f)^{-1} = g^{-1} \\circ f^{-1}$.",
+   "erreur": "L'ordre s'inverse : $(g \\circ f)^{-1} = f^{-1} \\circ g^{-1}$."
+  },
+  "etat_initial": "nouveau",
+  "priorite": 2
+ },
+ {
+  "id": "an-70",
+  "matiere": "analyse",
+  "chapitre": 2,
+  "type": "definition",
+  "ref": "Déf. 2.1",
+  "question": "Les axiomes de $\\mathbb{R}$ : que contiennent (A), (M), (D), (R), (O), (C) ?",
+  "reponse": "(A) addition et (M) multiplication : associativité, neutre, inverse, commutativité. (D) distributivité. (R) relation d'ordre total : réflexive, transitive, antisymétrique, totale. (O) compatibilité de l'ordre avec $+$ et $\\cdot$. (C) complétude.",
+  "piege": {
+   "texte": "$\\mathbb{Q}$ vérifie tous les axiomes de $\\mathbb{R}$, y compris (C).",
+   "erreur": "$\\mathbb{Q}$ vérifie tout sauf (C) : $\\{r \\in \\mathbb{Q} : r^2 < 2\\}$ n'a pas de supremum dans $\\mathbb{Q}$."
+  },
+  "etat_initial": "nouveau",
+  "priorite": 2
+ },
+ {
+  "id": "an-71",
+  "matiere": "analyse",
+  "chapitre": 2,
+  "type": "definition",
+  "ref": "Déf. 2.3",
+  "question": "Fonction croissante, strictement croissante, monotone",
+  "reponse": "Croissante : $x \\leq y \\Rightarrow f(x) \\leq f(y)$. Strictement croissante : $x < y \\Rightarrow f(x) < f(y)$. Décroissante : $x \\leq y \\Rightarrow f(x) \\geq f(y)$. Monotone : croissante ou décroissante.",
+  "piege": {
+   "texte": "$f$ est strictement croissante si $\\forall x, y,\\ x \\leq y \\Rightarrow f(x) < f(y)$.",
+   "erreur": "Avec $x = y$ on aurait $f(x) < f(x)$. Il faut $x < y$."
+  },
+  "etat_initial": "nouveau",
+  "priorite": 2
+ },
+ {
+  "id": "an-72",
+  "matiere": "analyse",
+  "chapitre": 2,
+  "type": "definition",
+  "ref": "Déf. 2.4",
+  "question": "Valeur absolue",
+  "reponse": "$|x| := x$ si $x \\geq 0$, et $|x| := -x$ si $x < 0$.",
+  "piege": {
+   "texte": "$|x| := x$ si $x \\geq 0$, et $|x| := 0$ si $x < 0$.",
+   "erreur": "Pour $x < 0$, $|x| = -x$."
+  },
+  "etat_initial": "nouveau",
+  "priorite": 2
+ },
+ {
+  "id": "an-73",
+  "matiere": "analyse",
+  "chapitre": 2,
+  "type": "enonce",
+  "ref": "Prop. 2.5",
+  "question": "Propriétés de la valeur absolue, dont l'inégalité triangulaire",
+  "reponse": "$|x| = 0 \\Leftrightarrow x = 0$. $|xy| = |x||y|$. $$\\big||x| - |y|\\big| \\leq |x + y| \\leq |x| + |y|$$",
+  "piege": {
+   "texte": "Pour tous $x, y \\in \\mathbb{R}$ : $|x + y| \\leq \\big||x| - |y|\\big|$.",
+   "erreur": "À l'envers : $\\big||x| - |y|\\big|$ est un minorant de $|x + y|$. Avec $x = y = 1$ : $2 \\leq 0$ est faux."
+  },
+  "etat_initial": "nouveau",
+  "priorite": 2
+ },
+ {
+  "id": "an-74",
+  "matiere": "analyse",
+  "chapitre": 2,
+  "type": "enonce",
+  "ref": "Prop. 2.6",
+  "question": "Conséquences des axiomes : signes, carrés, puissances",
+  "reponse": "$(-1)x = -x$, $(-1)(-1) = 1$, $x^2 \\geq 0$, $0 < 1$, $x > 0 \\Rightarrow x^{-1} > 0$. Pour $n \\in \\mathbb{N}^*$ et $x, y \\geq 0$ : $x < y \\Leftrightarrow x^n < y^n$.",
+  "piege": {
+   "texte": "Pour $n \\in \\mathbb{N}^*$ et $x, y \\in \\mathbb{R}$ : $x < y \\Leftrightarrow x^n < y^n$.",
+   "erreur": "Il faut $x, y \\geq 0$. Contre-exemple : $-2 < 1$ mais $4 > 1$."
+  },
+  "etat_initial": "nouveau",
+  "priorite": 2
+ },
+ {
+  "id": "an-75",
+  "matiere": "analyse",
+  "chapitre": 2,
+  "type": "definition",
+  "ref": "Déf. 2.8",
+  "question": "$\\mathbb{N}$, $\\mathbb{Z}$, $\\mathbb{Q}$ et fraction irréductible",
+  "reponse": "$\\mathbb{N} = \\{0, 1, 2, \\dots\\}$, $\\mathbb{Z} = \\{n \\in \\mathbb{R} : n \\in \\mathbb{N} \\text{ ou } -n \\in \\mathbb{N}\\}$, $\\mathbb{Q} = \\{\\frac{p}{q} : p \\in \\mathbb{Z},\\ q \\in \\mathbb{N}^*\\}$. $\\frac{p}{q}$ est irréductible si toute autre écriture $\\frac{p'}{q'}$ a $q' \\geq q$.",
+  "piege": {
+   "texte": "$\\mathbb{Q} = \\{\\frac{p}{q} : p \\in \\mathbb{Z},\\ q \\in \\mathbb{N}\\}$.",
+   "erreur": "Il faut $q \\in \\mathbb{N}^*$ : on ne divise pas par $0$."
+  },
+  "etat_initial": "nouveau",
+  "priorite": 2
+ },
+ {
+  "id": "an-76",
+  "matiere": "analyse",
+  "chapitre": 2,
+  "type": "enonce",
+  "ref": "Prop. 2.9",
+  "question": "$\\sqrt{2}$ et les rationnels",
+  "reponse": "Il n'existe pas de $r \\in \\mathbb{Q}$ tel que $r^2 = 2$.",
+  "piege": {
+   "texte": "Il n'existe pas de $r \\in \\mathbb{R}$ tel que $r^2 = 2$.",
+   "erreur": "C'est dans $\\mathbb{Q}$ qu'il n'y en a pas. Dans $\\mathbb{R}$, $\\sqrt{2}$ existe grâce à (C)."
+  },
+  "etat_initial": "su",
+  "priorite": 2
+ },
+ {
+  "id": "an-77",
+  "matiere": "analyse",
+  "chapitre": 2,
+  "type": "definition",
+  "ref": "Déf. 2.10 (min, inf, max)",
+  "question": "Infimum, maximum, minimum, ensemble borné",
+  "reponse": "$M = \\inf A$ : plus grand minorant de $A$. $M = \\max A$ si $M = \\sup A$ et $M \\in A$. $M = \\min A$ si $M = \\inf A$ et $M \\in A$. $A$ est borné s'il est majoré et minoré.",
+  "piege": {
+   "texte": "$\\inf A$ est le plus petit des minorants de $A$.",
+   "erreur": "C'est le plus grand des minorants."
+  },
+  "etat_initial": "nouveau",
+  "priorite": 2
+ },
+ {
+  "id": "an-78",
+  "matiere": "analyse",
+  "chapitre": 2,
+  "type": "enonce",
+  "ref": "Prop. 2.15",
+  "question": "Supremum de $tf$ et de $f + g$",
+  "reponse": "Pour $f, g : X \\to \\mathbb{R}$ et $t \\geq 0$ : $\\sup(tf) = t \\sup f$ et $\\sup(f + g) \\leq \\sup f + \\sup g$.",
+  "piege": {
+   "texte": "Pour $f, g : X \\to \\mathbb{R}$ : $\\sup(f + g) = \\sup f + \\sup g$.",
+   "erreur": "Seulement $\\leq$ : $f$ et $g$ n'atteignent pas forcément leur sup au même endroit."
+  },
+  "etat_initial": "nouveau",
+  "priorite": 2
+ },
+ {
+  "id": "an-79",
+  "matiere": "analyse",
+  "chapitre": 2,
+  "type": "enonce",
+  "ref": "Cor. 2.19",
+  "question": "Conséquence d'Archimède sur $1/n$",
+  "reponse": "$$\\forall \\varepsilon > 0,\\ \\exists n \\in \\mathbb{N},\\ 0 < \\frac{1}{n} < \\varepsilon$$",
+  "piege": {
+   "texte": "$$\\exists n \\in \\mathbb{N},\\ \\forall \\varepsilon > 0,\\ 0 < \\frac{1}{n} < \\varepsilon$$",
+   "erreur": "Quantificateurs inversés : $n$ dépend de $\\varepsilon$."
+  },
+  "etat_initial": "nouveau",
+  "priorite": 2
+ },
+ {
+  "id": "an-80",
+  "matiere": "analyse",
+  "chapitre": 2,
+  "type": "enonce",
+  "ref": "Prop. 2.22",
+  "question": "Existence de la racine carrée",
+  "reponse": "Pour tout $u > 0$, il existe un unique $v > 0$ tel que $v^2 = u$.",
+  "piege": {
+   "texte": "Pour tout $u > 0$, il existe un unique $v \\in \\mathbb{R}$ tel que $v^2 = u$.",
+   "erreur": "Dans $\\mathbb{R}$ il y en a deux : $v$ et $-v$. L'unicité demande $v > 0$."
+  },
+  "etat_initial": "nouveau",
+  "priorite": 2
+ },
+ {
+  "id": "an-81",
+  "matiere": "analyse",
+  "chapitre": 3,
+  "type": "enonce",
+  "ref": "Rem. 3.3 (iii)",
+  "question": "Unicité de la limite",
+  "reponse": "Si $(u_n)$ converge vers $\\ell_1$ et vers $\\ell_2$, alors $\\ell_1 = \\ell_2$.",
+  "piege": {
+   "texte": "Toute suite réelle a une unique limite réelle.",
+   "erreur": "L'unicité ne dit pas que la limite existe. $(-1)^n$ n'en a pas."
+  },
+  "etat_initial": "a_revoir",
+  "priorite": 1
+ },
+ {
+  "id": "an-82",
+  "matiere": "analyse",
+  "chapitre": 3,
+  "type": "enonce",
+  "ref": "Prop. 3.9 (i) à (iv)",
+  "question": "Opérations sur les limites de suites",
+  "reponse": "Si $(u_n)$ et $(v_n)$ convergent : $\\lim(u_n + v_n) = \\lim u_n + \\lim v_n$, $\\lim(u_n v_n) = \\lim u_n \\cdot \\lim v_n$, $\\lim |u_n| = |\\lim u_n|$. Si $\\lim v_n \\neq 0$ et $v_n \\neq 0$ pour tout $n$ : $\\lim \\frac{u_n}{v_n} = \\frac{\\lim u_n}{\\lim v_n}$.",
+  "piege": {
+   "texte": "Si $(u_n + v_n)$ converge, alors $(u_n)$ et $(v_n)$ convergent.",
+   "erreur": "C'est l'autre sens. Contre-exemple : $u_n = n$ et $v_n = -n$."
+  },
+  "etat_initial": "nouveau",
+  "priorite": 2
+ },
+ {
+  "id": "an-83",
+  "matiere": "analyse",
+  "chapitre": 3,
+  "type": "definition",
+  "ref": "Déf. 3.15",
+  "question": "Suite majorée, minorée, bornée",
+  "reponse": "$(u_n)$ est majorée si $\\exists M \\in \\mathbb{R},\\ \\forall n \\in \\mathbb{N},\\ u_n \\leq M$. Minorée si $(-u_n)$ est majorée. Bornée si elle est majorée et minorée.",
+  "piege": {
+   "texte": "$(u_n)$ est majorée si $\\forall n \\in \\mathbb{N},\\ \\exists M \\in \\mathbb{R},\\ u_n \\leq M$.",
+   "erreur": "Quantificateurs inversés : toute suite vérifie ça. Le même $M$ doit marcher pour tous les $n$."
+  },
+  "etat_initial": "nouveau",
+  "priorite": 2
+ },
+ {
+  "id": "an-84",
+  "matiere": "analyse",
+  "chapitre": 3,
+  "type": "enonce",
+  "ref": "Prop. 3.23",
+  "question": "Sous-suite d'une suite convergente",
+  "reponse": "Toute sous-suite d'une suite convergente converge vers la même limite.",
+  "piege": {
+   "texte": "Si une sous-suite de $(u_n)$ converge vers $\\ell$, alors $(u_n)$ converge vers $\\ell$.",
+   "erreur": "C'est la réciproque, fausse : pour $(-1)^n$, la sous-suite $u_{2n}$ converge vers $1$."
+  },
+  "etat_initial": "nouveau",
+  "priorite": 2
+ },
+ {
+  "id": "an-85",
+  "matiere": "analyse",
+  "chapitre": 3,
+  "type": "enonce",
+  "ref": "Prop. 3.28",
+  "question": "Limsup, liminf et valeurs d'adhérence",
+  "reponse": "Pour $(u_n)$ bornée, $\\limsup u_n$ et $\\liminf u_n$ sont des valeurs d'adhérence. $\\limsup$ est la plus grande, $\\liminf$ la plus petite.",
+  "piege": {
+   "texte": "Pour $(u_n)$ bornée, $\\limsup u_n$ majore la suite : $u_n \\leq \\limsup u_n$ pour tout $n$.",
+   "erreur": "C'est la plus grande valeur d'adhérence, pas un majorant. Contre-exemple : $u_n = \\frac{1}{n+1}$, de limsup $0$."
+  },
+  "etat_initial": "nouveau",
+  "priorite": 2
+ },
+ {
+  "id": "an-86",
+  "matiere": "analyse",
+  "chapitre": 4,
+  "type": "definition",
+  "ref": "Déf. 4.1",
+  "question": "Fermeture (adhérence) $\\overline{A}$",
+  "reponse": "$\\overline{A}$ est l'ensemble des limites de toutes les suites convergentes à valeurs dans $A$.",
+  "piege": {
+   "texte": "La fermeture de $(0, 1)$ est $(0, 1)$.",
+   "erreur": "C'est $[0, 1]$ : $\\frac{1}{n+2} \\in (0, 1)$ converge vers $0$."
+  },
+  "etat_initial": "nouveau",
+  "priorite": 2
+ },
+ {
+  "id": "an-87",
+  "matiere": "analyse",
+  "chapitre": 4,
+  "type": "enonce",
+  "ref": "Prop. 4.7",
+  "question": "Opérations sur les limites de fonctions",
+  "reponse": "Si $\\lim_{x \\to a} f = \\ell$ et $\\lim_{x \\to a} g = k$, alors $f + g \\to \\ell + k$, $fg \\to \\ell k$, et $\\frac{f}{g} \\to \\frac{\\ell}{k}$ si $k \\neq 0$.",
+  "piege": {
+   "texte": "Si $\\lim_{x \\to a} f = \\ell$ et $\\lim_{x \\to a} g = k$, alors $\\frac{f}{g} \\to \\frac{\\ell}{k}$.",
+   "erreur": "Il manque $k \\neq 0$."
+  },
+  "etat_initial": "nouveau",
+  "priorite": 2
+ },
+ {
+  "id": "an-88",
+  "matiere": "analyse",
+  "chapitre": 4,
+  "type": "definition",
+  "ref": "Déf. 4.8",
+  "question": "$\\lim_{x \\to +\\infty} f(x) = \\ell$",
+  "reponse": "Pour $f : (m, \\infty) \\to \\mathbb{R}$ : $$\\forall \\varepsilon > 0,\\ \\exists M \\in \\mathbb{R},\\ \\forall x \\in (m, \\infty),\\ x > M \\Rightarrow |f(x) - \\ell| < \\varepsilon$$",
+  "piege": {
+   "texte": "Pour $f : (m, \\infty) \\to \\mathbb{R}$ : $$\\exists M \\in \\mathbb{R},\\ \\forall \\varepsilon > 0,\\ \\forall x \\in (m, \\infty),\\ x > M \\Rightarrow |f(x) - \\ell| < \\varepsilon$$",
+   "erreur": "Quantificateurs inversés : $M$ dépend de $\\varepsilon$."
+  },
+  "etat_initial": "nouveau",
+  "priorite": 2
+ },
+ {
+  "id": "an-89",
+  "matiere": "analyse",
+  "chapitre": 4,
+  "type": "definition",
+  "ref": "Déf. 4.9",
+  "question": "$\\lim_{x \\to a} f(x) = +\\infty$",
+  "reponse": "Pour $f : A \\to \\mathbb{R}$ et $a \\in \\overline{A}$ : $$\\forall M \\in \\mathbb{R},\\ \\exists \\delta > 0,\\ \\forall x \\in A,\\ |x - a| < \\delta \\Rightarrow f(x) > M$$",
+  "piege": {
+   "texte": "Pour $f : A \\to \\mathbb{R}$ et $a \\in \\overline{A}$ : $$\\forall \\delta > 0,\\ \\exists M \\in \\mathbb{R},\\ \\forall x \\in A,\\ |x - a| < \\delta \\Rightarrow f(x) > M$$",
+   "erreur": "C'est $M$ qui est donné en premier, et $\\delta$ qui en dépend. Ici, toute fonction minorée marcherait."
+  },
+  "etat_initial": "nouveau",
+  "priorite": 2
+ },
+ {
+  "id": "an-90",
+  "matiere": "analyse",
+  "chapitre": 4,
+  "type": "definition",
+  "ref": "Déf. 4.13",
+  "question": "Fonction discontinue en $a$, continue sur $A$, ensemble $C(A, B)$",
+  "reponse": "$f$ est discontinue en $a$ si elle n'est pas continue en $a$. $f$ est continue sur $A$ si elle est continue en tout $a \\in A$. $C(A, B)$ : ensemble des fonctions $A \\to B$ continues sur $A$.",
+  "piege": {
+   "texte": "$f$ est continue sur $A$ si elle est continue en au moins un $a \\in A$.",
+   "erreur": "Il faut la continuité en tout $a \\in A$."
+  },
+  "etat_initial": "nouveau",
+  "priorite": 2
+ },
+ {
+  "id": "an-91",
+  "matiere": "analyse",
+  "chapitre": 4,
+  "type": "enonce",
+  "ref": "Prop. 4.19",
+  "question": "Somme, produit, quotient de fonctions continues",
+  "reponse": "Si $f$ et $g$ sont continues en $a$, alors $f + g$ et $fg$ aussi. Si $g(a) \\neq 0$, alors $\\frac{f}{g}$ aussi.",
+  "piege": {
+   "texte": "Si $f + g$ est continue en $a$, alors $f$ et $g$ sont continues en $a$.",
+   "erreur": "C'est l'autre sens. Avec $g = -f$, la somme est nulle, donc continue, quelle que soit $f$."
+  },
+  "etat_initial": "nouveau",
+  "priorite": 2
+ },
+ {
+  "id": "an-92",
+  "matiere": "analyse",
+  "chapitre": 4,
+  "type": "definition",
+  "ref": "Déf. 4.23",
+  "question": "$f$ atteint un maximum en $x$",
+  "reponse": "$f : A \\to \\mathbb{R}$ atteint un maximum en $x \\in A$ si $\\forall y \\in A,\\ f(y) \\leq f(x)$.",
+  "piege": {
+   "texte": "$f : A \\to \\mathbb{R}$ atteint un maximum si $\\exists M \\in \\mathbb{R},\\ \\forall y \\in A,\\ f(y) \\leq M$.",
+   "erreur": "Ça dit seulement que $f$ est majorée. La valeur maximale doit être atteinte en un $x \\in A$."
+  },
+  "etat_initial": "nouveau",
+  "priorite": 2
+ },
+ {
+  "id": "an-93",
+  "matiere": "analyse",
+  "chapitre": 4,
+  "type": "enonce",
+  "ref": "Cor. 4.27",
+  "question": "Image de $[a, b]$ par une fonction continue",
+  "reponse": "Si $f$ est continue sur $[a, b]$, alors $f([a, b])$ est un intervalle fermé : $[m, M]$ avec $m = \\min f$ et $M = \\max f$.",
+  "piege": {
+   "texte": "Si $f$ est continue sur $[a, b]$, alors $f([a, b])$ est l'intervalle d'extrémités $f(a)$ et $f(b)$.",
+   "erreur": "Les extrémités sont le min et le max. Contre-exemple : $x^2$ sur $[-1, 1]$."
+  },
+  "etat_initial": "nouveau",
+  "priorite": 2
+ },
+ {
+  "id": "an-94",
+  "matiere": "analyse",
+  "chapitre": 4,
+  "type": "enonce",
+  "ref": "Prop. 4.28",
+  "question": "Caractérisation d'un intervalle",
+  "reponse": "$I \\subset \\mathbb{R}$ est un intervalle si et seulement si $\\forall \\alpha, \\beta \\in I,\\ [\\alpha, \\beta] \\subset I$.",
+  "piege": {
+   "texte": "$I \\subset \\mathbb{R}$ est un intervalle si et seulement s'il existe $\\alpha < \\beta$ dans $I$ avec $[\\alpha, \\beta] \\subset I$.",
+   "erreur": "Il faut tous les $\\alpha, \\beta \\in I$. Contre-exemple : $[0, 1] \\cup [2, 3]$."
+  },
+  "etat_initial": "nouveau",
+  "priorite": 2
+ },
+ {
+  "id": "an-95",
+  "matiere": "analyse",
+  "chapitre": 4,
+  "type": "enonce",
+  "ref": "Prop. 4.29",
+  "question": "Continuité d'une fonction monotone",
+  "reponse": "Soit $f : I \\to \\mathbb{R}$ monotone sur un intervalle $I$. $f$ est continue si et seulement si $f(I)$ est un intervalle.",
+  "piege": {
+   "texte": "Soit $f : I \\to \\mathbb{R}$ sur un intervalle $I$. $f$ est continue si et seulement si $f(I)$ est un intervalle.",
+   "erreur": "Il manque \"monotone\". Sans ça, une fonction discontinue peut avoir un intervalle pour image."
+  },
+  "etat_initial": "nouveau",
+  "priorite": 2
+ },
+ {
+  "id": "an-96",
+  "matiere": "analyse",
+  "chapitre": 4,
+  "type": "definition",
+  "ref": "Déf. 4.32",
+  "question": "Homéomorphisme",
+  "reponse": "$f : A \\to B$ est un homéomorphisme si $f$ est bijective, $f$ est continue et $f^{-1}$ est continue.",
+  "piege": {
+   "texte": "$f : A \\to B$ est un homéomorphisme si $f$ est bijective et continue.",
+   "erreur": "Il faut aussi $f^{-1}$ continue."
+  },
+  "etat_initial": "nouveau",
+  "priorite": 2
+ },
+ {
+  "id": "an-97",
+  "matiere": "analyse",
+  "chapitre": 5,
+  "type": "enonce",
+  "ref": "Prop. 5.9",
+  "question": "Dérivée d'une somme, d'un produit, d'un quotient",
+  "reponse": "Si $f$ et $g$ sont dérivables en $a$ : $(f + g)' = f' + g'$, $(fg)' = f'g + fg'$, et si $g(a) \\neq 0$ : $$\\Big(\\frac{f}{g}\\Big)'(a) = \\frac{f'(a)g(a) - f(a)g'(a)}{g(a)^2}$$",
+  "piege": {
+   "texte": "Si $f$ et $g$ sont dérivables en $a$ et $g(a) \\neq 0$ : $$\\Big(\\frac{f}{g}\\Big)'(a) = \\frac{f(a)g'(a) - f'(a)g(a)}{g(a)^2}$$",
+   "erreur": "Signe inversé : c'est $f'g - fg'$."
+  },
+  "etat_initial": "nouveau",
+  "priorite": 2
+ },
+ {
+  "id": "an-98",
+  "matiere": "analyse",
+  "chapitre": 5,
+  "type": "definition",
+  "ref": "Déf. 5.28",
+  "question": "Fonction $n$ fois dérivable, $C^n$, $C^\\infty$",
+  "reponse": "$f$ est $n$ fois dérivable si $f'$ est $n - 1$ fois dérivable. $C^n(I, \\mathbb{R})$ : fonctions $n$ fois dérivables avec $f^{(n)}$ continue. $C^\\infty$ : intersection de tous les $C^n$.",
+  "piege": {
+   "texte": "$C^n(I, \\mathbb{R})$ est l'ensemble des fonctions $n$ fois dérivables.",
+   "erreur": "Il faut en plus $f^{(n)}$ continue."
+  },
+  "etat_initial": "nouveau",
+  "priorite": 2
+ },
+ {
+  "id": "an-99",
+  "matiere": "analyse",
+  "chapitre": 5,
+  "type": "enonce",
+  "ref": "Prop. 5.30",
+  "question": "Opérations sur les fonctions $C^n$",
+  "reponse": "Si $f$ et $g$ sont $C^n$, alors $f + g$, $fg$, $\\frac{f}{g}$, $g \\circ f$ et $f^{-1}$ sont $C^n$ là où elles sont définies (pour $f^{-1}$, là où $f' \\neq 0$).",
+  "piege": {
+   "texte": "Si $f : \\mathbb{R} \\to \\mathbb{R}$ est $C^n$ et bijective, alors $f^{-1}$ est $C^n$ sur $\\mathbb{R}$ dans tous les cas.",
+   "erreur": "Il faut $f' \\neq 0$, comme pour la dérivée de l'inverse. Contre-exemple : $x^3$, dont l'inverse n'est pas dérivable en $0$."
+  },
+  "etat_initial": "nouveau",
+  "priorite": 2
+ },
+ {
+  "id": "an-100",
+  "matiere": "analyse",
+  "chapitre": 5,
+  "type": "enonce",
+  "ref": "Prop. 5.35",
+  "question": "Dérivées d'ordre supérieur et minimum local",
+  "reponse": "Soit $f$ de classe $C^n$ avec $f'(a) = \\dots = f^{(n-1)}(a) = 0$. Si $n$ est impair et $a$ est un minimum local, alors $f^{(n)}(a) = 0$. Si $n$ est pair et $f^{(n)}(a) > 0$, alors $a$ est un minimum local strict.",
+  "piege": {
+   "texte": "Soit $f$ de classe $C^n$ avec $f'(a) = \\dots = f^{(n-1)}(a) = 0$. Si $f^{(n)}(a) > 0$, alors $a$ est un minimum local strict.",
+   "erreur": "Il manque \"$n$ pair\". Contre-exemple : $x^3$ en $0$, avec $n = 3$."
+  },
+  "etat_initial": "nouveau",
+  "priorite": 2
+ },
+ {
+  "id": "an-101",
+  "matiere": "analyse",
+  "chapitre": 6,
+  "type": "enonce",
+  "ref": "Prop. 6.4 et 6.13",
+  "question": "Monotonie de l'intégrale",
+  "reponse": "Si $f$ et $g$ sont bornées et intégrables sur $[a, b]$ (en particulier en escalier) avec $f \\leq g$, alors $\\int_a^b f \\leq \\int_a^b g$.",
+  "piege": {
+   "texte": "Si $\\int_a^b f \\leq \\int_a^b g$, alors $f \\leq g$ sur $[a, b]$.",
+   "erreur": "C'est la réciproque, fausse. Contre-exemple : $f(x) = x$ et $g = 0$ sur $[-1, 1]$."
+  },
+  "etat_initial": "a_revoir",
+  "priorite": 2
+ },
+ {
+  "id": "an-102",
+  "matiere": "analyse",
+  "chapitre": 6,
+  "type": "enonce",
+  "ref": "Prop. 6.14 et 6.25",
+  "question": "Linéarité de l'intégrale",
+  "reponse": "$$\\int_a^b (\\alpha f + \\beta g) = \\alpha \\int_a^b f + \\beta \\int_a^b g$$",
+  "piege": {
+   "texte": "$$\\int_a^b fg = \\int_a^b f \\cdot \\int_a^b g$$",
+   "erreur": "L'intégrale est linéaire, pas multiplicative. Contre-exemple : $f = g = x$ sur $[0, 1]$."
+  },
+  "etat_initial": "nouveau",
+  "priorite": 2
+ },
+ {
+  "id": "an-103",
+  "matiere": "analyse",
+  "chapitre": 6,
+  "type": "definition",
+  "ref": "Déf. 6.15",
+  "question": "Norme infinie $\\|f\\|_\\infty$",
+  "reponse": "Pour $f : [a, b] \\to \\mathbb{R}$ bornée : $\\|f\\|_\\infty := \\sup\\{|f(x)| : x \\in [a, b]\\}$.",
+  "piege": {
+   "texte": "Pour $f : [a, b] \\to \\mathbb{R}$ bornée : $\\|f\\|_\\infty := \\sup\\{f(x) : x \\in [a, b]\\}$.",
+   "erreur": "Il manque la valeur absolue. Avec $f = -3$, on trouverait $-3$ au lieu de $3$."
+  },
+  "etat_initial": "nouveau",
+  "priorite": 2
+ },
+ {
+  "id": "an-104",
+  "matiere": "analyse",
+  "chapitre": 6,
+  "type": "enonce",
+  "ref": "Prop. 6.17 et Déf. 6.18",
+  "question": "Relation de Chasles et bornes inversées",
+  "reponse": "$\\int_a^c f = \\int_a^b f + \\int_b^c f$. Par définition, pour $a < b$ : $\\int_b^a f := -\\int_a^b f$.",
+  "piege": {
+   "texte": "Pour $a < b$ : $\\int_b^a f := \\int_a^b f$.",
+   "erreur": "Inverser les bornes change le signe."
+  },
+  "etat_initial": "nouveau",
+  "priorite": 2
+ },
+ {
+  "id": "an-105",
+  "matiere": "analyse",
+  "chapitre": 6,
+  "type": "enonce",
+  "ref": "Prop. 6.22",
+  "question": "Deux primitives de la même fonction",
+  "reponse": "Si $F_1$ et $F_2$ sont des primitives de $f$ (sur un intervalle), alors $F_1 - F_2$ est constante.",
+  "piege": {
+   "texte": "Si $F_1$ et $F_2$ sont des primitives de $f$, alors $F_1 = F_2$.",
+   "erreur": "Elles sont égales à une constante près."
+  },
+  "etat_initial": "nouveau",
+  "priorite": 2
+ },
+ {
+  "id": "an-106",
+  "matiere": "analyse",
+  "chapitre": 7,
+  "type": "definition",
+  "ref": "Déf. 7.1",
+  "question": "Définition de $\\pi$ dans le cours",
+  "reponse": "$$\\pi := 2 \\int_{-1}^{1} \\sqrt{1 - x^2}\\,dx$$",
+  "piege": {
+   "texte": "$$\\pi := \\int_{-1}^{1} \\sqrt{1 - x^2}\\,dx$$",
+   "erreur": "Il manque le $2$ : cette intégrale est l'aire du demi-disque, donc $\\frac{\\pi}{2}$."
+  },
+  "etat_initial": "nouveau",
+  "priorite": 2
+ },
+ {
+  "id": "an-107",
+  "matiere": "analyse",
+  "chapitre": 7,
+  "type": "definition",
+  "ref": "Déf. 7.2 et 7.3",
+  "question": "Définition de $\\cos$ et $\\sin$ sur $[0, \\pi]$ dans le cours",
+  "reponse": "Avec l'aire du secteur $A(x) := \\frac{x\\sqrt{1 - x^2}}{2} + \\int_x^1 \\sqrt{1 - y^2}\\,dy$ : $\\cos\\theta := A^{-1}(\\theta/2)$ et $\\sin\\theta := \\sqrt{1 - (\\cos\\theta)^2}$.",
+  "piege": {
+   "texte": "Avec $A(x)$ l'aire du secteur : $\\cos\\theta := A^{-1}(\\theta)$ pour $\\theta \\in [0, \\pi]$.",
+   "erreur": "C'est $A^{-1}(\\theta/2)$ : un secteur d'angle $\\theta$ a pour aire $\\theta/2$."
+  },
+  "etat_initial": "nouveau",
+  "priorite": 2
+ },
+ {
+  "id": "an-108",
+  "matiere": "analyse",
+  "chapitre": 7,
+  "type": "definition",
+  "ref": "Déf. 7.5",
+  "question": "Prolongement de $\\cos$ et $\\sin$ à $\\mathbb{R}$",
+  "reponse": "Pour $x \\in [\\pi, 2\\pi]$ : $\\cos x := \\cos(2\\pi - x)$ et $\\sin x := -\\sin(2\\pi - x)$. Puis on prolonge par périodicité de période $2\\pi$.",
+  "piege": {
+   "texte": "Pour $x \\in [\\pi, 2\\pi]$ : $\\cos x := -\\cos(2\\pi - x)$ et $\\sin x := \\sin(2\\pi - x)$.",
+   "erreur": "C'est le sinus qui change de signe, pas le cosinus."
+  },
+  "etat_initial": "nouveau",
+  "priorite": 2
+ },
+ {
+  "id": "an-109",
+  "matiere": "analyse",
+  "chapitre": 7,
+  "type": "enonce",
+  "ref": "Prop. 7.4 et 7.6",
+  "question": "Dérivées de $\\cos$ et $\\sin$, et relation entre eux",
+  "reponse": "$\\cos$ et $\\sin$ sont $C^\\infty$ sur $\\mathbb{R}$, $\\cos' = -\\sin$, $\\sin' = \\cos$, $\\cos^2 + \\sin^2 = 1$.",
+  "piege": {
+   "texte": "$\\cos' = \\sin$ et $\\sin' = -\\cos$.",
+   "erreur": "Le signe moins est sur la dérivée du cosinus : $\\cos' = -\\sin$."
+  },
+  "etat_initial": "nouveau",
+  "priorite": 2
+ },
+ {
+  "id": "an-110",
+  "matiere": "analyse",
+  "chapitre": 7,
+  "type": "definition",
+  "ref": "Déf. 7.7",
+  "question": "$\\tan$, $\\cot$, $\\sec$, $\\csc$, et les fonctions arc",
+  "reponse": "$\\tan = \\frac{\\sin}{\\cos}$, $\\cot = \\frac{\\cos}{\\sin}$, $\\sec = \\frac{1}{\\cos}$, $\\csc = \\frac{1}{\\sin}$. $\\arcsin : [-1, 1] \\to [-\\frac{\\pi}{2}, \\frac{\\pi}{2}]$, $\\arccos : [-1, 1] \\to [0, \\pi]$, $\\arctan : \\mathbb{R} \\to (-\\frac{\\pi}{2}, \\frac{\\pi}{2})$.",
+  "piege": {
+   "texte": "$\\arccos : [-1, 1] \\to [-\\frac{\\pi}{2}, \\frac{\\pi}{2}]$.",
+   "erreur": "$\\arccos$ arrive dans $[0, \\pi]$. C'est $\\arcsin$ qui arrive dans $[-\\frac{\\pi}{2}, \\frac{\\pi}{2}]$."
+  },
+  "etat_initial": "nouveau",
+  "priorite": 2
+ },
+ {
+  "id": "an-111",
+  "matiere": "analyse",
+  "chapitre": 7,
+  "type": "enonce",
+  "ref": "Prop. 7.8",
+  "question": "Dérivées de $\\arcsin$, $\\arccos$, $\\arctan$",
+  "reponse": "Sur $(-1, 1)$ : $\\arcsin'(x) = \\frac{1}{\\sqrt{1 - x^2}}$ et $\\arccos'(x) = -\\frac{1}{\\sqrt{1 - x^2}}$. Sur $\\mathbb{R}$ : $\\arctan'(x) = \\frac{1}{1 + x^2}$.",
+  "piege": {
+   "texte": "Sur $\\mathbb{R}$ : $\\arctan'(x) = \\frac{1}{\\sqrt{1 + x^2}}$.",
+   "erreur": "Pas de racine : $\\arctan'(x) = \\frac{1}{1 + x^2}$."
+  },
+  "etat_initial": "nouveau",
+  "priorite": 2
+ },
+ {
+  "id": "an-112",
+  "matiere": "analyse",
+  "chapitre": 7,
+  "type": "enonce",
+  "ref": "Prop. 7.9",
+  "question": "Formules d'addition",
+  "reponse": "$\\sin(x + y) = \\sin x \\cos y + \\cos x \\sin y$ et $\\cos(x + y) = \\cos x \\cos y - \\sin x \\sin y$.",
+  "piege": {
+   "texte": "$\\cos(x + y) = \\cos x \\cos y + \\sin x \\sin y$.",
+   "erreur": "C'est un moins. Avec le plus, c'est $\\cos(x - y)$."
+  },
+  "etat_initial": "a_revoir",
+  "priorite": 2
+ },
+ {
+  "id": "an-113",
+  "matiere": "analyse",
+  "chapitre": 7,
+  "type": "enonce",
+  "ref": "Prop. 7.15, Déf. 7.17 et 7.18",
+  "question": "Dérivée de $\\exp$, nombre $e$, notation $e^x$",
+  "reponse": "$\\exp' = \\exp$. $e := \\exp 1$, donc $\\int_1^e \\frac{1}{x}\\,dx = 1$. Et $e^x := \\exp x$ pour $x \\in \\mathbb{R}$.",
+  "piege": {
+   "texte": "$\\frac{d}{dx} e^x = x\\,e^{x-1}$.",
+   "erreur": "Ça, c'est la règle pour $x^n$. $\\exp' = \\exp$."
+  },
+  "etat_initial": "nouveau",
+  "priorite": 2
+ },
+ {
+  "id": "an-114",
+  "matiere": "analyse",
+  "chapitre": 7,
+  "type": "enonce",
+  "ref": "Déf. 7.19 et Prop. 7.20",
+  "question": "Définition de $a^x$ et règles de calcul",
+  "reponse": "Pour $a > 0$ : $a^x := e^{x \\log a}$. $(a^x)^y = a^{xy}$, $a^1 = a$, $a^{x+y} = a^x a^y$.",
+  "piege": {
+   "texte": "Pour $a > 0$ : $(a^x)^y = a^{x + y}$.",
+   "erreur": "$(a^x)^y = a^{xy}$. La somme en exposant correspond au produit $a^x a^y$."
+  },
+  "etat_initial": "nouveau",
+  "priorite": 2
+ },
+ {
+  "id": "an-115",
+  "matiere": "analyse",
+  "chapitre": 8,
+  "type": "enonce",
+  "ref": "Prop. 8.4",
+  "question": "Pentes et droites d'appui d'une fonction convexe",
+  "reponse": "Soit $f$ convexe sur $I$ ouvert et $x \\in I$. Les pentes $s_\\pm(x) := \\lim_{t \\downarrow 0} \\frac{f(x \\pm t) - f(x)}{\\pm t}$ existent et $s_-(x) \\leq s_+(x)$. Pour tout $s \\in [s_-(x), s_+(x)]$ et tout $y \\in I$ : $f(y) \\geq f(x) + s(y - x)$.",
+  "piege": {
+   "texte": "Soit $f$ convexe sur $I$ ouvert, $x \\in I$ et $s \\in [s_-(x), s_+(x)]$. Pour tout $y \\in I$ : $f(y) \\leq f(x) + s(y - x)$.",
+   "erreur": "À l'envers : une fonction convexe est au-dessus de ses droites d'appui."
+  },
+  "etat_initial": "nouveau",
+  "priorite": 2
+ },
+ {
+  "id": "an-116",
+  "matiere": "analyse",
+  "chapitre": 8,
+  "type": "enonce",
+  "ref": "Cor. 8.6",
+  "question": "Convexe et continue",
+  "reponse": "Toute fonction convexe sur un intervalle ouvert est continue.",
+  "piege": {
+   "texte": "Toute fonction convexe sur un intervalle ouvert est dérivable.",
+   "erreur": "Continue seulement. Contre-exemple : $|x|$ en $0$."
+  },
+  "etat_initial": "nouveau",
+  "priorite": 2
+ },
+ {
+  "id": "an-117",
+  "matiere": "analyse",
+  "chapitre": 8,
+  "type": "definition",
+  "ref": "Déf. 8.15",
+  "question": "Conjuguée convexe (transformée de Legendre-Fenchel)",
+  "reponse": "Pour $f : I \\to \\mathbb{R}$ convexe : $$f^*(y) := \\sup_{x \\in I}\\big(xy - f(x)\\big)$$ définie sur $I^* = \\{y \\in \\mathbb{R} : f^*(y) < +\\infty\\}$.",
+  "piege": {
+   "texte": "Pour $f : I \\to \\mathbb{R}$ convexe : $$f^*(y) := \\sup_{x \\in I}\\big(f(x) - xy\\big)$$",
+   "erreur": "C'est $xy - f(x)$, pas l'inverse."
+  },
+  "etat_initial": "nouveau",
+  "priorite": 2
+ },
+ {
+  "id": "an-118",
+  "matiere": "analyse",
+  "chapitre": 8,
+  "type": "enonce",
+  "ref": "Prop. 8.19",
+  "question": "Inégalité de Young",
+  "reponse": "Soient $p, q > 1$ avec $\\frac1p + \\frac1q = 1$. Pour tous $x, y > 0$ : $$xy \\leq \\frac{x^p}{p} + \\frac{y^q}{q}$$",
+  "piege": {
+   "texte": "Soient $p, q > 1$. Pour tous $x, y > 0$ : $$xy \\leq \\frac{x^p}{p} + \\frac{y^q}{q}$$",
+   "erreur": "Il manque la condition $\\frac1p + \\frac1q = 1$. Avec $p = q = 4$ et $x = y = 1$ : $1 \\leq \\frac12$ est faux."
+  },
+  "etat_initial": "nouveau",
+  "priorite": 2
+ },
+ {
+  "id": "an-119",
+  "matiere": "analyse",
+  "chapitre": 8,
+  "type": "definition",
+  "ref": "Déf. 8.20",
+  "question": "Norme $\\ell^p$ sur $\\mathbb{R}^n$",
+  "reponse": "Pour $1 \\leq p < \\infty$ : $\\|x\\|_p := \\big(|x_1|^p + \\dots + |x_n|^p\\big)^{1/p}$. Et $\\|x\\|_\\infty := \\max_i |x_i|$.",
+  "piege": {
+   "texte": "Pour $1 \\leq p < \\infty$ : $\\|x\\|_p := |x_1|^p + \\dots + |x_n|^p$.",
+   "erreur": "Il manque la puissance $\\frac1p$."
+  },
+  "etat_initial": "nouveau",
+  "priorite": 2
+ },
+ {
+  "id": "an-120",
+  "matiere": "analyse",
+  "chapitre": 8,
+  "type": "enonce",
+  "ref": "Prop. 8.21",
+  "question": "Inégalité de Hölder",
+  "reponse": "Soient $1 \\leq p, q \\leq \\infty$ avec $\\frac1p + \\frac1q = 1$. Pour $x, y \\in \\mathbb{R}^n$ : $\\langle x, y \\rangle \\leq \\|x\\|_p\\,\\|y\\|_q$.",
+  "piege": {
+   "texte": "Soient $1 \\leq p, q \\leq \\infty$. Pour $x, y \\in \\mathbb{R}^n$ : $\\langle x, y \\rangle \\leq \\|x\\|_p\\,\\|y\\|_q$.",
+   "erreur": "Il manque $\\frac1p + \\frac1q = 1$. Contre-exemple : $p = q = \\infty$ et $x = y = (1, 1)$ donne $2 \\leq 1$."
+  },
+  "etat_initial": "nouveau",
+  "priorite": 2
+ },
+ {
+  "id": "an-121",
+  "matiere": "analyse",
+  "chapitre": 8,
+  "type": "enonce",
+  "ref": "Prop. 8.22",
+  "question": "Inégalité de Minkowski",
+  "reponse": "Pour $1 \\leq p \\leq \\infty$ et $x, y \\in \\mathbb{R}^n$ : $\\|x + y\\|_p \\leq \\|x\\|_p + \\|y\\|_p$.",
+  "piege": {
+   "texte": "Pour $1 \\leq p \\leq \\infty$ et $x, y \\in \\mathbb{R}^n$ : $\\|x + y\\|_p \\geq \\|x\\|_p + \\|y\\|_p$.",
+   "erreur": "À l'envers : c'est l'inégalité triangulaire pour la norme $\\ell^p$, donc $\\leq$."
+  },
+  "etat_initial": "nouveau",
+  "priorite": 2
+ },
+ {
+  "id": "an-122",
+  "matiere": "analyse",
+  "chapitre": 1,
+  "type": "enonce",
+  "ref": "Examen d'entraînement, ex. 2",
+  "question": "Identité de Pascal",
+  "reponse": "Pour $1 \\leq k \\leq n$ : $$\\binom{n+1}{k} = \\binom{n}{k} + \\binom{n}{k-1}$$",
+  "piege": {
+   "texte": "Pour $1 \\leq k \\leq n$ : $$\\binom{n+1}{k} = \\binom{n}{k} + \\binom{n}{k+1}$$",
+   "erreur": "Le second terme est $\\binom{n}{k-1}$."
+  },
+  "etat_initial": "nouveau",
+  "priorite": 1
+ },
+ {
+  "id": "al-46",
+  "matiere": "algebre",
+  "chapitre": 1,
+  "type": "definition",
+  "ref": "Déf. 1.1",
+  "question": "Corps",
+  "reponse": "Un ensemble $\\mathbb{K}$ avec $+$ et $\\cdot$ tels que : les deux lois sont commutatives et associatives, elles ont des neutres distincts $0 \\neq 1$, tout $a$ a un inverse pour $+$, tout $a \\neq 0$ a un inverse pour $\\cdot$, et $\\cdot$ est distributive sur $+$.",
+  "piege": {
+   "texte": "$\\mathbb{Z}$, avec l'addition et la multiplication usuelles, est un corps.",
+   "erreur": "$2$ n'a pas d'inverse multiplicatif dans $\\mathbb{Z}$."
+  },
+  "etat_initial": "nouveau",
+  "priorite": 2
+ },
+ {
+  "id": "al-47",
+  "matiere": "algebre",
+  "chapitre": 1,
+  "type": "enonce",
+  "ref": "Prop. 1.3 et Lemme 1.4",
+  "question": "Unicités et calculs dans un corps",
+  "reponse": "Les neutres $0$ et $1$ sont uniques, l'inverse additif de tout $a \\in \\mathbb{K}$ est unique, l'inverse multiplicatif de tout $a \\neq 0$ est unique. De plus $a \\cdot 0 = 0$ et $-a = (-1) \\cdot a$.",
+  "piege": {
+   "texte": "Dans un corps $\\mathbb{K}$, tout $a \\in \\mathbb{K}$ a un unique inverse multiplicatif.",
+   "erreur": "Sauf $0$ : $0 \\cdot a = 0 \\neq 1$ pour tout $a$."
+  },
+  "etat_initial": "nouveau",
+  "priorite": 2
+ },
+ {
+  "id": "al-48",
+  "matiere": "algebre",
+  "chapitre": 1,
+  "type": "definition",
+  "ref": "Déf. 1.5",
+  "question": "Nombres complexes, partie réelle et imaginaire",
+  "reponse": "Les paires $a + ib$ avec $a, b \\in \\mathbb{R}$. $(a + ib) + (c + id) = (a + c) + i(b + d)$ et $(a + ib)(c + id) = (ac - bd) + i(ad + bc)$. $\\operatorname{Re}(a + ib) = a$ et $\\operatorname{Im}(a + ib) = b$.",
+  "piege": {
+   "texte": "$\\operatorname{Im}(a + ib) = ib$.",
+   "erreur": "La partie imaginaire est le réel $b$, sans le $i$."
+  },
+  "etat_initial": "nouveau",
+  "priorite": 2
+ },
+ {
+  "id": "al-49",
+  "matiere": "algebre",
+  "chapitre": 1,
+  "type": "enonce",
+  "ref": "Thm 1.6",
+  "question": "$\\mathbb{C}$ est un corps : inverse de $a + ib$",
+  "reponse": "$\\mathbb{C}$ est un corps. Pour $a + ib \\neq 0$ : $$(a + ib)^{-1} = \\frac{a}{a^2 + b^2} - i\\,\\frac{b}{a^2 + b^2}$$",
+  "piege": {
+   "texte": "Pour $a + ib \\neq 0$ : $$(a + ib)^{-1} = \\frac{a}{a^2 + b^2} + i\\,\\frac{b}{a^2 + b^2}$$",
+   "erreur": "C'est un moins : on multiplie en haut et en bas par le conjugué $a - ib$."
+  },
+  "etat_initial": "nouveau",
+  "priorite": 2
+ },
+ {
+  "id": "al-50",
+  "matiere": "algebre",
+  "chapitre": 1,
+  "type": "definition",
+  "ref": "Déf. 1.7 et Lemme 1.8",
+  "question": "Conjugué et ses propriétés",
+  "reponse": "$\\overline{a + ib} := a - ib$. $\\overline{z + w} = \\bar z + \\bar w$, $\\overline{zw} = \\bar z\\,\\bar w$, $\\overline{1/z} = 1/\\bar z$, $\\bar{\\bar z} = z$. $z = \\bar z \\Leftrightarrow \\operatorname{Im} z = 0$. $\\operatorname{Re} z = \\frac{z + \\bar z}{2}$ et $\\operatorname{Im} z = \\frac{z - \\bar z}{2i}$.",
+  "piege": {
+   "texte": "$\\operatorname{Im} z = \\dfrac{z - \\bar z}{2}$.",
+   "erreur": "Il manque le $i$ : $z - \\bar z = 2ib$, donc on divise par $2i$."
+  },
+  "etat_initial": "nouveau",
+  "priorite": 2
+ },
+ {
+  "id": "al-51",
+  "matiere": "algebre",
+  "chapitre": 1,
+  "type": "definition",
+  "ref": "Déf. 1.9 et Lemme 1.10",
+  "question": "Module et ses propriétés",
+  "reponse": "$|a + ib| := \\sqrt{a^2 + b^2}$. $|zw| = |z||w|$, $|1/z| = 1/|z|$ si $z \\neq 0$, $|\\bar z| = |z|$ et $|z|^2 = z\\bar z$.",
+  "piege": {
+   "texte": "Pour tout $z \\in \\mathbb{C}$ : $|z|^2 = z^2$.",
+   "erreur": "C'est $|z|^2 = z\\bar z$. Avec $z = i$ : $|i|^2 = 1$ mais $i^2 = -1$."
+  },
+  "etat_initial": "nouveau",
+  "priorite": 2
+ },
+ {
+  "id": "al-52",
+  "matiere": "algebre",
+  "chapitre": 2,
+  "type": "definition",
+  "ref": "Déf. 2.1",
+  "question": "Espace vectoriel sur $\\mathbb{K}$",
+  "reponse": "Un ensemble $V$ avec une addition (commutative, associative, avec neutre $0_V$ et inverses) et une multiplication scalaire $\\mathbb{K} \\times V \\to V$ telles que $\\lambda(\\mu v) = (\\lambda\\mu)v$, $1v = v$, $\\lambda(v + w) = \\lambda v + \\lambda w$ et $(\\lambda + \\mu)v = \\lambda v + \\mu v$.",
+  "piege": {
+   "texte": "$[0, \\infty)$, avec l'addition et la multiplication usuelles, est un espace vectoriel sur $\\mathbb{R}$.",
+   "erreur": "$1$ n'a pas d'inverse additif dans $[0, \\infty)$, et $(-1) \\cdot 1$ n'y est pas."
+  },
+  "etat_initial": "nouveau",
+  "priorite": 2
+ },
+ {
+  "id": "al-53",
+  "matiere": "algebre",
+  "chapitre": 2,
+  "type": "enonce",
+  "ref": "Lemme 2.3",
+  "question": "Unicité du neutre et des inverses dans $V$",
+  "reponse": "Le neutre $0_V$ est unique, et chaque $v \\in V$ a un unique inverse additif, noté $-v$.",
+  "piege": {
+   "texte": "Dans un espace vectoriel, un vecteur $v$ peut avoir plusieurs inverses additifs.",
+   "erreur": "Il est unique : si $v + v' = 0_V = v + v''$, alors $v' = v''$."
+  },
+  "etat_initial": "nouveau",
+  "priorite": 2
+ },
+ {
+  "id": "al-54",
+  "matiere": "algebre",
+  "chapitre": 2,
+  "type": "definition",
+  "ref": "Déf. 2.7",
+  "question": "Somme $W_1 + W_2$ de sous-espaces",
+  "reponse": "$W_1 + W_2 := \\{w_1 + w_2 : w_1 \\in W_1,\\ w_2 \\in W_2\\}$.",
+  "piege": {
+   "texte": "$W_1 + W_2 := W_1 \\cup W_2$.",
+   "erreur": "L'union n'est en général pas un sous-espace. Il faut toutes les sommes $w_1 + w_2$."
+  },
+  "etat_initial": "nouveau",
+  "priorite": 2
+ },
+ {
+  "id": "al-55",
+  "matiere": "algebre",
+  "chapitre": 2,
+  "type": "enonce",
+  "ref": "Lemme 2.9",
+  "question": "$\\langle X \\rangle$ comme plus petit sous-espace",
+  "reponse": "$\\langle X \\rangle$ est le plus petit sous-espace vectoriel contenant $X$.",
+  "piege": {
+   "texte": "$\\langle X \\rangle$ est le plus grand sous-espace vectoriel contenant $X$.",
+   "erreur": "Le plus grand, ce serait toujours $V$. C'est le plus petit."
+  },
+  "etat_initial": "nouveau",
+  "priorite": 2
+ },
+ {
+  "id": "al-56",
+  "matiere": "algebre",
+  "chapitre": 2,
+  "type": "definition",
+  "ref": "Déf. 2.11",
+  "question": "Famille de vecteurs, sous-famille",
+  "reponse": "Une famille $(v_i)_{i \\in I}$ de $V$ est une application $I \\to V,\\ i \\mapsto v_i$. L'ordre et les répétitions comptent. Une sous-famille est sa restriction à $J \\subset I$.",
+  "piege": {
+   "texte": "Les familles $(v, w)$ et $(w, v)$ sont égales, comme les ensembles $\\{v, w\\}$ et $\\{w, v\\}$.",
+   "erreur": "Une famille est ordonnée : $(v, w) \\neq (w, v)$ si $v \\neq w$."
+  },
+  "etat_initial": "nouveau",
+  "priorite": 2
+ },
+ {
+  "id": "al-57",
+  "matiere": "algebre",
+  "chapitre": 2,
+  "type": "enonce",
+  "ref": "Lemme 2.14",
+  "question": "Famille liée et combinaison linéaire",
+  "reponse": "$(v_1, \\dots, v_n)$ est liée si et seulement s'il existe un $v_k$ combinaison linéaire des autres. Pour ce $k$, retirer $v_k$ ne change pas l'espace engendré.",
+  "piege": {
+   "texte": "$(v_1, \\dots, v_n)$ est liée si et seulement si chaque $v_k$ est combinaison linéaire des autres.",
+   "erreur": "Un seul suffit. $\\big((1,0), (2,0), (0,1)\\big)$ est liée, mais $(0,1)$ n'est pas combinaison des autres."
+  },
+  "etat_initial": "nouveau",
+  "priorite": 2
+ },
+ {
+  "id": "al-58",
+  "matiere": "algebre",
+  "chapitre": 2,
+  "type": "enonce",
+  "ref": "Prop. 2.18",
+  "question": "Base : libre maximale, génératrice minimale",
+  "reponse": "Sont équivalents : $B$ est une base ; $B$ est libre maximale (ajouter un vecteur la rend liée) ; $B$ est génératrice minimale (enlever un vecteur et elle n'engendre plus $V$).",
+  "piege": {
+   "texte": "$B$ est une base si et seulement si $B$ est libre minimale (enlever un vecteur et elle n'est plus libre).",
+   "erreur": "Enlever un vecteur à une famille libre la laisse toujours libre. C'est libre maximale."
+  },
+  "etat_initial": "nouveau",
+  "priorite": 2
+ },
+ {
+  "id": "al-59",
+  "matiere": "algebre",
+  "chapitre": 2,
+  "type": "enonce",
+  "ref": "Cor. 2.20 et Déf. 2.21",
+  "question": "Coordonnées dans une base, application $\\varphi_B$",
+  "reponse": "Pour $B = (v_1, \\dots, v_n)$ une base et $v = \\lambda_1 v_1 + \\dots + \\lambda_n v_n$, les coordonnées de $v$ sont $(\\lambda_1, \\dots, \\lambda_n) \\in \\mathbb{K}^n$. L'application $\\varphi_B : V \\to \\mathbb{K}^n$ qui les donne est bien définie et bijective.",
+  "piege": {
+   "texte": "Les coordonnées de $v$ dans une base ne dépendent pas de l'ordre des vecteurs de la base.",
+   "erreur": "Changer l'ordre de la base échange les coordonnées. C'est pour ça qu'une base est une famille."
+  },
+  "etat_initial": "nouveau",
+  "priorite": 2
+ },
+ {
+  "id": "al-60",
+  "matiere": "algebre",
+  "chapitre": 2,
+  "type": "definition",
+  "ref": "Déf. 2.22 et Cor. 2.25",
+  "question": "Dimension finie, et existence d'une base",
+  "reponse": "$V$ est de dimension finie s'il existe une famille finie $X$ avec $V = \\langle X \\rangle$. Alors $V$ admet une base finie.",
+  "piege": {
+   "texte": "$V$ est de dimension finie si $V$ contient un nombre fini de vecteurs.",
+   "erreur": "C'est la famille génératrice qui est finie. $\\mathbb{R}^2$ est infini et de dimension $2$."
+  },
+  "etat_initial": "nouveau",
+  "priorite": 2
+ },
+ {
+  "id": "al-61",
+  "matiere": "algebre",
+  "chapitre": 2,
+  "type": "definition",
+  "ref": "Déf. 2.35 et Lemme 2.36",
+  "question": "Complémentaire d'un sous-espace",
+  "reponse": "$W'$ est un complémentaire de $W$ si $V = W \\oplus W'$. En dimension finie, tout sous-espace en admet un, presque jamais unique.",
+  "piege": {
+   "texte": "En dimension finie, tout sous-espace $W$ de $V$ admet un unique complémentaire.",
+   "erreur": "Il existe, mais il n'est presque jamais unique : $\\langle e_1 \\rangle$ a pour complémentaires $\\langle e_2 \\rangle$ et $\\langle 2e_1 + e_2 \\rangle$."
+  },
+  "etat_initial": "nouveau",
+  "priorite": 2
+ },
+ {
+  "id": "al-62",
+  "matiere": "algebre",
+  "chapitre": 3,
+  "type": "enonce",
+  "ref": "Lemme 3.3",
+  "question": "Image de $0$ et de $-v$ par une application linéaire",
+  "reponse": "Si $f$ est linéaire : $f(0_V) = 0_W$ et $f(-v) = -f(v)$.",
+  "piege": {
+   "texte": "$f : \\mathbb{R} \\to \\mathbb{R},\\ x \\mapsto 2x + 1$ est linéaire.",
+   "erreur": "$f(0) = 1 \\neq 0$, donc elle ne peut pas être linéaire."
+  },
+  "etat_initial": "nouveau",
+  "priorite": 2
+ },
+ {
+  "id": "al-63",
+  "matiere": "algebre",
+  "chapitre": 3,
+  "type": "enonce",
+  "ref": "Lemme 3.4 et 3.5",
+  "question": "Composée d'applications linéaires",
+  "reponse": "Si $f : U \\to V$ et $g : V \\to W$ sont linéaires, $g \\circ f$ l'est aussi. $g \\circ (f_1 + f_2) = g \\circ f_1 + g \\circ f_2$, $(g_1 + g_2) \\circ f = g_1 \\circ f + g_2 \\circ f$, $\\lambda(g \\circ f) = (\\lambda g) \\circ f = g \\circ (\\lambda f)$.",
+  "piege": {
+   "texte": "Pour $f, g : V \\to V$ linéaires : $g \\circ f = f \\circ g$.",
+   "erreur": "La composition n'est pas commutative, comme le produit de matrices."
+  },
+  "etat_initial": "nouveau",
+  "priorite": 2
+ },
+ {
+  "id": "al-64",
+  "matiere": "algebre",
+  "chapitre": 3,
+  "type": "enonce",
+  "ref": "Prop. 3.11",
+  "question": "Inverse d'un isomorphisme",
+  "reponse": "Si $f : V \\to W$ est un isomorphisme, alors $f^{-1} : W \\to V$ est linéaire.",
+  "piege": {
+   "texte": "Si $f : V \\to W$ est linéaire et bijective, $f^{-1}$ n'est pas forcément linéaire.",
+   "erreur": "Elle l'est toujours : c'est automatique."
+  },
+  "etat_initial": "nouveau",
+  "priorite": 2
+ },
+ {
+  "id": "al-65",
+  "matiere": "algebre",
+  "chapitre": 3,
+  "type": "enonce",
+  "ref": "Cor. 3.13",
+  "question": "Quand deux espaces de dimension finie sont-ils isomorphes ?",
+  "reponse": "Deux espaces de dimension finie sur un même corps $\\mathbb{K}$ sont isomorphes si et seulement s'ils ont la même dimension.",
+  "piege": {
+   "texte": "$M_{2,3}(\\mathbb{R})$ et $\\mathbb{R}^5$ sont isomorphes.",
+   "erreur": "$\\dim M_{2,3}(\\mathbb{R}) = 2 \\cdot 3 = 6$. Il est isomorphe à $\\mathbb{R}^6$."
+  },
+  "etat_initial": "nouveau",
+  "priorite": 2
+ },
+ {
+  "id": "al-66",
+  "matiere": "algebre",
+  "chapitre": 3,
+  "type": "enonce",
+  "ref": "Lemme 3.14",
+  "question": "Rang et composition par un isomorphisme",
+  "reponse": "Si $\\varphi : V' \\to V$ et $\\psi : W \\to W'$ sont des isomorphismes : $\\operatorname{rang}(f \\circ \\varphi) = \\operatorname{rang}(f) = \\operatorname{rang}(\\psi \\circ f)$.",
+  "piege": {
+   "texte": "Pour toute application linéaire $\\varphi : V' \\to V$ : $\\operatorname{rang}(f \\circ \\varphi) = \\operatorname{rang}(f)$.",
+   "erreur": "Il faut que $\\varphi$ soit un isomorphisme. Avec $\\varphi = 0$, le rang tombe à $0$."
+  },
+  "etat_initial": "nouveau",
+  "priorite": 2
+ },
+ {
+  "id": "al-67",
+  "matiere": "algebre",
+  "chapitre": 4,
+  "type": "enonce",
+  "ref": "Lemme 4.2",
+  "question": "Application linéaire $\\mathbb{K}^n \\to \\mathbb{K}^m$ et matrice",
+  "reponse": "Pour toute $f : \\mathbb{K}^n \\to \\mathbb{K}^m$ linéaire, il existe $A \\in M_{m,n}(\\mathbb{K})$ telle que $f(x) = A \\cdot x$ pour tout $x \\in \\mathbb{K}^n$.",
+  "piege": {
+   "texte": "La matrice de $f : \\mathbb{R}^3 \\to \\mathbb{R}^2$ linéaire a $3$ lignes et $2$ colonnes.",
+   "erreur": "Elle est dans $M_{2,3}$ : $2$ lignes (arrivée) et $3$ colonnes (départ)."
+  },
+  "etat_initial": "nouveau",
+  "priorite": 2
+ },
+ {
+  "id": "al-68",
+  "matiere": "algebre",
+  "chapitre": 4,
+  "type": "enonce",
+  "ref": "Lemme 4.4",
+  "question": "Colonnes de $M(f)_{B_W, B_V}$",
+  "reponse": "Avec $B_V = (v_1, \\dots, v_n)$ et $B_W = (w_1, \\dots, w_m)$ : la $j$-ième colonne contient les coordonnées de $f(v_j)$ dans la base $B_W$.",
+  "piege": {
+   "texte": "La $j$-ième colonne de $M(f)_{B_W, B_V}$ contient les coordonnées de $v_j$ dans la base $B_W$.",
+   "erreur": "Ce sont celles de $f(v_j)$, l'image."
+  },
+  "etat_initial": "nouveau",
+  "priorite": 2
+ },
+ {
+  "id": "al-69",
+  "matiere": "algebre",
+  "chapitre": 4,
+  "type": "definition",
+  "ref": "Déf. 4.7",
+  "question": "Matrice identité et matrice inversible",
+  "reponse": "$\\mathrm{Id}_n$ a des $1$ sur la diagonale et des $0$ ailleurs. $A \\in M_n(\\mathbb{K})$ est inversible s'il existe $B \\in M_n(\\mathbb{K})$ avec $AB = \\mathrm{Id}_n$ et $BA = \\mathrm{Id}_n$. On note $B = A^{-1}$.",
+  "piege": {
+   "texte": "$A \\in M_n(\\mathbb{K})$ est inversible s'il existe $B \\in M_n(\\mathbb{K})$ avec $AB = BA$.",
+   "erreur": "Il faut $AB = BA = \\mathrm{Id}_n$. $B = 0$ commute avec toutes les matrices."
+  },
+  "etat_initial": "nouveau",
+  "priorite": 2
+ },
+ {
+  "id": "al-70",
+  "matiere": "algebre",
+  "chapitre": 4,
+  "type": "enonce",
+  "ref": "Lemme 4.8",
+  "question": "Inverse d'une matrice de changement de base",
+  "reponse": "$P_{C,B}$ est inversible, d'inverse $P_{B,C}$.",
+  "piege": {
+   "texte": "$P_{B,C}$ est la transposée de $P_{C,B}$ pour toutes bases $B$ et $C$ de $\\mathbb{R}^n$.",
+   "erreur": "C'est l'inverse. Les deux coïncident seulement dans des cas comme celui de deux bases orthonormées."
+  },
+  "etat_initial": "nouveau",
+  "priorite": 2
+ },
+ {
+  "id": "al-71",
+  "matiere": "algebre",
+  "chapitre": 4,
+  "type": "enonce",
+  "ref": "Prop. 4.12",
+  "question": "Rang de $f$ et rang de sa matrice",
+  "reponse": "Pour $B_V$ et $B_W$ des bases quelconques : $\\operatorname{rang}(f) = \\operatorname{rang}(M(f)_{B_W, B_V})$.",
+  "piege": {
+   "texte": "Le rang de la matrice de $f$ dépend des bases choisies.",
+   "erreur": "La matrice en dépend, pas son rang : il vaut toujours $\\operatorname{rang}(f)$."
+  },
+  "etat_initial": "nouveau",
+  "priorite": 2
+ },
+ {
+  "id": "al-72",
+  "matiere": "algebre",
+  "chapitre": 4,
+  "type": "enonce",
+  "ref": "Thm 4.13",
+  "question": "Forme normale d'une matrice de rang $r$",
+  "reponse": "Pour $A \\in M_{m,n}(\\mathbb{K})$ de rang $r$, il existe $P \\in M_m(\\mathbb{K})$ et $Q \\in M_n(\\mathbb{K})$ inversibles telles que $$A = P \\begin{pmatrix} \\mathrm{Id}_r & 0 \\\\ 0 & 0 \\end{pmatrix} Q$$",
+  "piege": {
+   "texte": "Pour $A \\in M_n(\\mathbb{K})$ de rang $r$, il existe $P \\in M_n(\\mathbb{K})$ inversible telle que $$A = P \\begin{pmatrix} \\mathrm{Id}_r & 0 \\\\ 0 & 0 \\end{pmatrix} P^{-1}$$",
+   "erreur": "Il faut deux matrices $P$ et $Q$ en général différentes. Contre-exemple : $A = 2\\,\\mathrm{Id}_n$."
+  },
+  "etat_initial": "nouveau",
+  "priorite": 2
+ },
+ {
+  "id": "al-73",
+  "matiere": "algebre",
+  "chapitre": 4,
+  "type": "enonce",
+  "ref": "Cor. 4.14",
+  "question": "Factorisation par le rang",
+  "reponse": "Pour $A \\in M_{m,n}(\\mathbb{K})$ de rang $r$, il existe $B \\in M_{m,r}(\\mathbb{K})$ et $C \\in M_{r,n}(\\mathbb{K})$ telles que $A = BC$.",
+  "piege": {
+   "texte": "Si $A = BC$ avec $B \\in M_{m,r}(\\mathbb{K})$ et $C \\in M_{r,n}(\\mathbb{K})$, alors $\\operatorname{rang}(A) = r$.",
+   "erreur": "On sait seulement $\\operatorname{rang}(A) \\leq r$. Avec $B = 0$, le rang est $0$."
+  },
+  "etat_initial": "nouveau",
+  "priorite": 2
+ },
+ {
+  "id": "al-74",
+  "matiere": "algebre",
+  "chapitre": 4,
+  "type": "definition",
+  "ref": "Déf. 4.15",
+  "question": "Transposée $A^t$",
+  "reponse": "$A^t \\in M_{n,m}(\\mathbb{K})$ avec $a^t_{i,j} = a_{j,i}$. $(A + B)^t = A^t + B^t$ et $(AB)^t = B^t A^t$.",
+  "piege": {
+   "texte": "$(AB)^t = A^t B^t$.",
+   "erreur": "L'ordre s'inverse : $(AB)^t = B^t A^t$."
+  },
+  "etat_initial": "nouveau",
+  "priorite": 2
+ },
+ {
+  "id": "al-75",
+  "matiere": "algebre",
+  "chapitre": 4,
+  "type": "enonce",
+  "ref": "Cor. 4.16",
+  "question": "Rang de $A$ et de sa transposée",
+  "reponse": "$\\operatorname{rang}(A) = \\operatorname{rang}(A^t)$ : les colonnes et les lignes engendrent des espaces de même dimension.",
+  "piege": {
+   "texte": "Pour $A \\in M_{m,n}(\\mathbb{K})$ avec $m < n$, $\\operatorname{rang}(A) < \\operatorname{rang}(A^t)$.",
+   "erreur": "Ils sont toujours égaux, même si $A$ n'est pas carrée."
+  },
+  "etat_initial": "nouveau",
+  "priorite": 1
+ },
+ {
+  "id": "al-76",
+  "matiere": "algebre",
+  "chapitre": 5,
+  "type": "enonce",
+  "ref": "Thm 5.1",
+  "question": "Inverse d'une matrice $2 \\times 2$",
+  "reponse": "$A = \\begin{pmatrix} a & b \\\\ c & d \\end{pmatrix}$ est inversible si et seulement si $ad - bc \\neq 0$, et alors $$A^{-1} = \\frac{1}{ad - bc} \\begin{pmatrix} d & -b \\\\ -c & a \\end{pmatrix}$$",
+  "piege": {
+   "texte": "Si $ad - bc \\neq 0$ : $$\\begin{pmatrix} a & b \\\\ c & d \\end{pmatrix}^{-1} = \\frac{1}{ad - bc} \\begin{pmatrix} a & -b \\\\ -c & d \\end{pmatrix}$$",
+   "erreur": "Il faut aussi échanger $a$ et $d$."
+  },
+  "etat_initial": "nouveau",
+  "priorite": 2
+ },
+ {
+  "id": "al-77",
+  "matiere": "algebre",
+  "chapitre": 5,
+  "type": "definition",
+  "ref": "Déf. 5.2",
+  "question": "Définition du déterminant dans le cours",
+  "reponse": "$\\operatorname{Det}((a)) = a$, puis par récurrence, en développant par la première ligne : $$\\operatorname{Det}(A) = a_{1,1} C_{1,1} + \\dots + a_{1,n} C_{1,n}, \\quad C_{i,j} = (-1)^{i+j} \\operatorname{Det}(A_{i,j})$$",
+  "piege": {
+   "texte": "$\\operatorname{Det}\\begin{pmatrix} a & b \\\\ c & d \\end{pmatrix} = ad + bc$.",
+   "erreur": "C'est $ad - bc$ : le signe $(-1)^{1+2} = -1$ s'applique au second terme."
+  },
+  "etat_initial": "nouveau",
+  "priorite": 2
+ },
+ {
+  "id": "al-78",
+  "matiere": "algebre",
+  "chapitre": 5,
+  "type": "enonce",
+  "ref": "Prop. 5.4 et 5.5",
+  "question": "Linéarité du déterminant",
+  "reponse": "Le déterminant est linéaire en chaque colonne (les autres étant fixées), et aussi en chaque ligne. En particulier, multiplier une seule colonne par $\\lambda$ multiplie le déterminant par $\\lambda$.",
+  "piege": {
+   "texte": "Pour $A \\in M_n(\\mathbb{K})$ : $\\operatorname{Det}(\\lambda A) = \\lambda \\operatorname{Det}(A)$.",
+   "erreur": "On multiplie les $n$ colonnes, donc $\\operatorname{Det}(\\lambda A) = \\lambda^n \\operatorname{Det}(A)$."
+  },
+  "etat_initial": "nouveau",
+  "priorite": 2
+ },
+ {
+  "id": "al-79",
+  "matiere": "algebre",
+  "chapitre": 5,
+  "type": "enonce",
+  "ref": "Lemme 5.6 et Thm 5.7",
+  "question": "Lignes égales, échange de lignes",
+  "reponse": "Si deux lignes de $A$ sont égales, $\\operatorname{Det}(A) = 0$. Échanger deux lignes change le signe du déterminant.",
+  "piege": {
+   "texte": "Échanger deux lignes de $A$ ne change pas son déterminant.",
+   "erreur": "Ça change le signe."
+  },
+  "etat_initial": "nouveau",
+  "priorite": 2
+ },
+ {
+  "id": "al-80",
+  "matiere": "algebre",
+  "chapitre": 5,
+  "type": "enonce",
+  "ref": "Thm 5.10 et Cor. 5.13",
+  "question": "Développement par la $j$-ième colonne",
+  "reponse": "Pour tout $1 \\leq j \\leq n$ : $$\\operatorname{Det}(A) = a_{1,j} C_{1,j} + \\dots + a_{n,j} C_{n,j}$$ avec $C_{i,j} = (-1)^{i+j} \\operatorname{Det}(A_{i,j})$.",
+  "piege": {
+   "texte": "On ne peut développer un déterminant que par la première ligne ou la première colonne.",
+   "erreur": "N'importe quelle ligne ou colonne marche. On choisit celle qui a le plus de zéros."
+  },
+  "etat_initial": "nouveau",
+  "priorite": 2
+ },
+ {
+  "id": "al-81",
+  "matiere": "algebre",
+  "chapitre": 5,
+  "type": "definition",
+  "ref": "Déf. 5.16 et Lemme 5.17",
+  "question": "Application multi-linéaire alternée, et lien avec $\\operatorname{Det}$",
+  "reponse": "$\\varphi : (\\mathbb{K}^n)^n \\to \\mathbb{K}$ est multi-linéaire si elle est linéaire en chaque variable, alternée si $\\varphi(v_1, \\dots, v_n) = 0$ dès que $v_i = v_j$ avec $i \\neq j$. Alors $\\varphi(v_1, \\dots, v_n) = \\lambda \\operatorname{Det}(v_1 | \\dots | v_n)$ avec $\\lambda = \\varphi(e_1, \\dots, e_n)$.",
+  "piege": {
+   "texte": "Une application multi-linéaire $\\varphi$ est alternée si $\\varphi(v_1, \\dots, v_n) = 0$ dès que l'un des $v_i$ est nul.",
+   "erreur": "Ça, c'est vrai pour toute application multi-linéaire. Alternée : elle s'annule dès que deux variables sont égales."
+  },
+  "etat_initial": "nouveau",
+  "priorite": 2
+ },
+ {
+  "id": "al-82",
+  "matiere": "algebre",
+  "chapitre": 5,
+  "type": "enonce",
+  "ref": "Thm 5.18",
+  "question": "Matrice adjointe",
+  "reponse": "$\\operatorname{Adj}(A) := C^t$ avec $C = (C_{i,j})$ la matrice des cofacteurs. $$A \\cdot \\operatorname{Adj}(A) = \\operatorname{Adj}(A) \\cdot A = \\operatorname{Det}(A)\\,\\mathrm{Id}_n$$",
+  "piege": {
+   "texte": "$A \\cdot \\operatorname{Adj}(A) = \\mathrm{Id}_n$ pour toute $A \\in M_n(\\mathbb{K})$.",
+   "erreur": "Il manque $\\operatorname{Det}(A)$ devant $\\mathrm{Id}_n$."
+  },
+  "etat_initial": "nouveau",
+  "priorite": 2
+ },
+ {
+  "id": "al-83",
+  "matiere": "algebre",
+  "chapitre": 6,
+  "type": "definition",
+  "ref": "Déf. 6.1",
+  "question": "Espace invariant pour $f$",
+  "reponse": "Un sous-espace $U \\subset V$ tel que $f(U) \\subset U$.",
+  "piege": {
+   "texte": "$U \\subset V$ est invariant pour $f$ si $f(u) = u$ pour tout $u \\in U$.",
+   "erreur": "Les vecteurs peuvent bouger, à condition de rester dans $U$ : $f(U) \\subset U$."
+  },
+  "etat_initial": "nouveau",
+  "priorite": 2
+ },
+ {
+  "id": "al-84",
+  "matiere": "algebre",
+  "chapitre": 6,
+  "type": "enonce",
+  "ref": "Lemme 6.9",
+  "question": "Valeurs propres de $f$ et de sa matrice",
+  "reponse": "Avec $A = M(f)_B$ : $\\lambda$ est valeur propre de $f$ pour le vecteur propre $v$ si et seulement si $\\lambda$ est valeur propre de $A$ pour le vecteur propre $\\varphi_B(v)$.",
+  "piege": {
+   "texte": "Les valeurs propres de $M(f)_B$ sont celles de $f$ seulement si $B$ est la base canonique.",
+   "erreur": "C'est vrai pour toute base $B$."
+  },
+  "etat_initial": "nouveau",
+  "priorite": 2
+ },
+ {
+  "id": "al-85",
+  "matiere": "algebre",
+  "chapitre": 6,
+  "type": "enonce",
+  "ref": "Lemme 6.10",
+  "question": "Valeurs propres de $A$ et de $PAP^{-1}$",
+  "reponse": "Pour $P$ inversible, $\\operatorname{Spec}(A) = \\operatorname{Spec}(PAP^{-1})$, et $x$ est vecteur propre de $A$ si et seulement si $Px$ est vecteur propre de $PAP^{-1}$ (même valeur propre).",
+  "piege": {
+   "texte": "Pour $P$ inversible, $A$ et $PAP^{-1}$ ont les mêmes vecteurs propres.",
+   "erreur": "Les mêmes valeurs propres, mais $x$ devient $Px$."
+  },
+  "etat_initial": "nouveau",
+  "priorite": 2
+ },
+ {
+  "id": "al-86",
+  "matiere": "algebre",
+  "chapitre": 6,
+  "type": "definition",
+  "ref": "Déf. 6.11 et Lemme 6.12",
+  "question": "Polynôme caractéristique d'une application linéaire",
+  "reponse": "$\\chi_f := \\chi_A$ avec $A = M(f)_B$ pour n'importe quelle base $B$. Il ne dépend pas du choix de $B$.",
+  "piege": {
+   "texte": "Le polynôme caractéristique de $f$ change si on change de base.",
+   "erreur": "La matrice change, pas le polynôme caractéristique."
+  },
+  "etat_initial": "nouveau",
+  "priorite": 2
+ },
+ {
+  "id": "al-87",
+  "matiere": "algebre",
+  "chapitre": 6,
+  "type": "enonce",
+  "ref": "Thm 6.13",
+  "question": "Racine d'un polynôme et factorisation",
+  "reponse": "Soit $p \\in \\mathbb{K}[x]$ de degré $n$. $\\alpha$ est racine de $p$ si et seulement s'il existe $q$ de degré $n - 1$ tel que $p(x) = (x - \\alpha)\\,q(x)$.",
+  "piege": {
+   "texte": "Soit $p \\in \\mathbb{K}[x]$ de degré $n$. $\\alpha$ est racine de $p$ si et seulement s'il existe $q$ de degré $n - 1$ tel que $p(x) = (x + \\alpha)\\,q(x)$.",
+   "erreur": "C'est $(x - \\alpha)$, qui s'annule en $x = \\alpha$."
+  },
+  "etat_initial": "nouveau",
+  "priorite": 2
+ },
+ {
+  "id": "al-88",
+  "matiere": "algebre",
+  "chapitre": 6,
+  "type": "enonce",
+  "ref": "Lemme 6.14",
+  "question": "Racines de $ax^2 + bx + c$",
+  "reponse": "Avec $a \\neq 0$ : $\\dfrac{-b \\pm \\sqrt{b^2 - 4ac}}{2a}$. Si $a, b, c \\in \\mathbb{R}$, elles sont réelles si et seulement si $b^2 - 4ac \\geq 0$.",
+  "piege": {
+   "texte": "Si $a, b, c \\in \\mathbb{R}$ et $a \\neq 0$, les racines de $ax^2 + bx + c$ sont réelles si et seulement si $b^2 - 4ac > 0$.",
+   "erreur": "Avec $b^2 - 4ac = 0$, la racine (double) est aussi réelle : il faut $\\geq 0$."
+  },
+  "etat_initial": "nouveau",
+  "priorite": 2
+ },
+ {
+  "id": "al-89",
+  "matiere": "algebre",
+  "chapitre": 6,
+  "type": "enonce",
+  "ref": "Thm 6.15",
+  "question": "Graphe bipartite et spectre",
+  "reponse": "Un graphe fini est bipartite (sommets séparés en deux groupes, sans arête à l'intérieur d'un groupe) si et seulement si le spectre de sa matrice d'adjacence $A$ vérifie $\\operatorname{Spec}(A) = -\\operatorname{Spec}(A)$.",
+  "piege": {
+   "texte": "Un graphe fini est bipartite si et seulement si toutes les valeurs propres de sa matrice d'adjacence sont positives.",
+   "erreur": "Le spectre doit être symétrique : $\\operatorname{Spec}(A) = -\\operatorname{Spec}(A)$."
+  },
+  "etat_initial": "nouveau",
+  "priorite": 2
+ },
+ {
+  "id": "al-90",
+  "matiere": "algebre",
+  "chapitre": 6,
+  "type": "enonce",
+  "ref": "Prop. 6.18",
+  "question": "Somme des espaces propres",
+  "reponse": "Pour $\\lambda_1, \\dots, \\lambda_k$ des valeurs propres distinctes de $f$, la somme des espaces propres est directe : $E_{\\lambda_1} + \\dots + E_{\\lambda_k} = E_{\\lambda_1} \\oplus \\dots \\oplus E_{\\lambda_k}$.",
+  "piege": {
+   "texte": "Pour $\\lambda_1, \\dots, \\lambda_k$ les valeurs propres distinctes de $f : V \\to V$, on a toujours $V = E_{\\lambda_1} \\oplus \\dots \\oplus E_{\\lambda_k}$.",
+   "erreur": "La somme est toujours directe, mais elle ne donne $V$ que si $f$ est diagonalisable."
+  },
+  "etat_initial": "nouveau",
+  "priorite": 2
+ },
+ {
+  "id": "al-91",
+  "matiere": "algebre",
+  "chapitre": 6,
+  "type": "enonce",
+  "ref": "Cor. 6.21",
+  "question": "Nombre de valeurs propres",
+  "reponse": "Si $\\dim V = n$, un endomorphisme de $V$ a au plus $n$ valeurs propres.",
+  "piege": {
+   "texte": "Si $\\dim V = n$, un endomorphisme de $V$ a exactement $n$ valeurs propres distinctes.",
+   "erreur": "Au plus $n$. L'identité n'en a qu'une, et une rotation de $\\mathbb{R}^2$ peut n'en avoir aucune réelle."
+  },
+  "etat_initial": "nouveau",
+  "priorite": 2
+ },
+ {
+  "id": "al-92",
+  "matiere": "algebre",
+  "chapitre": 7,
+  "type": "definition",
+  "ref": "Déf. 7.3 et Lemme 7.4",
+  "question": "Norme associée à un produit scalaire",
+  "reponse": "$\\|v\\| := \\sqrt{\\langle v, v \\rangle}$. $\\|v\\| = 0 \\Leftrightarrow v = 0$, et $\\|\\lambda v\\| = |\\lambda|\\,\\|v\\|$.",
+  "piege": {
+   "texte": "Pour tout $\\lambda \\in \\mathbb{R}$ : $\\|\\lambda v\\| = \\lambda\\,\\|v\\|$.",
+   "erreur": "Il faut $|\\lambda|$ : une norme n'est jamais négative."
+  },
+  "etat_initial": "nouveau",
+  "priorite": 2
+ },
+ {
+  "id": "al-93",
+  "matiere": "algebre",
+  "chapitre": 7,
+  "type": "definition",
+  "ref": "Déf. 7.5",
+  "question": "Vecteur unitaire",
+  "reponse": "$v$ est unitaire si $\\|v\\| = 1$. Pour $v \\neq 0$, $\\frac{v}{\\|v\\|}$ est unitaire.",
+  "piege": {
+   "texte": "Pour $v \\neq 0$, le vecteur $\\frac{v}{\\|v\\|^2}$ est unitaire.",
+   "erreur": "On divise par $\\|v\\|$, pas par son carré."
+  },
+  "etat_initial": "nouveau",
+  "priorite": 2
+ },
+ {
+  "id": "al-94",
+  "matiere": "algebre",
+  "chapitre": 7,
+  "type": "enonce",
+  "ref": "Cor. 7.7",
+  "question": "Inégalité du triangle pour une norme",
+  "reponse": "$\\|v + w\\| \\leq \\|v\\| + \\|w\\|$ pour tous $v, w \\in V$.",
+  "piege": {
+   "texte": "$\\|v + w\\| = \\|v\\| + \\|w\\|$ pour tous $v, w \\in V$ orthogonaux.",
+   "erreur": "Pour des vecteurs orthogonaux, c'est Pythagore : $\\|v + w\\|^2 = \\|v\\|^2 + \\|w\\|^2$."
+  },
+  "etat_initial": "nouveau",
+  "priorite": 2
+ },
+ {
+  "id": "al-95",
+  "matiere": "algebre",
+  "chapitre": 7,
+  "type": "definition",
+  "ref": "Déf. 7.8",
+  "question": "Vecteurs orthogonaux",
+  "reponse": "$v \\perp w$ si $\\langle v, w \\rangle = 0$.",
+  "piege": {
+   "texte": "$v \\perp w$ si $\\langle v, w \\rangle = -1$.",
+   "erreur": "C'est $0$. Le $-1$ vient du produit des pentes de deux droites perpendiculaires."
+  },
+  "etat_initial": "nouveau",
+  "priorite": 2
+ },
+ {
+  "id": "al-96",
+  "matiere": "algebre",
+  "chapitre": 7,
+  "type": "enonce",
+  "ref": "Cor. 7.12 et 7.13",
+  "question": "Base orthonormée d'un espace euclidien",
+  "reponse": "Tout espace euclidien $V$ admet une base orthonormée. Il existe donc un isomorphisme $\\varphi : V \\to \\mathbb{R}^n$ avec $\\langle \\varphi(v), \\varphi(w) \\rangle = \\langle v, w \\rangle_V$.",
+  "piege": {
+   "texte": "Toute base d'un espace euclidien est orthonormée.",
+   "erreur": "Il en existe une, obtenue par Gram-Schmidt. $\\big((1,0), (1,1)\\big)$ n'est pas orthonormée."
+  },
+  "etat_initial": "nouveau",
+  "priorite": 2
+ },
+ {
+  "id": "al-97",
+  "matiere": "algebre",
+  "chapitre": 7,
+  "type": "enonce",
+  "ref": "Lemme 7.16",
+  "question": "$X^\\perp$ est un sous-espace",
+  "reponse": "Pour tout sous-ensemble $X \\subset V$, $X^\\perp$ est un sous-espace vectoriel, même si $X$ n'en est pas un.",
+  "piege": {
+   "texte": "$X^\\perp$ est un sous-espace vectoriel seulement si $X$ en est un.",
+   "erreur": "C'est toujours vrai, pour n'importe quel sous-ensemble $X$."
+  },
+  "etat_initial": "nouveau",
+  "priorite": 2
+ },
+ {
+  "id": "al-98",
+  "matiere": "algebre",
+  "chapitre": 7,
+  "type": "enonce",
+  "ref": "Prop. 7.18",
+  "question": "Norme de la projection orthogonale",
+  "reponse": "Pour $U \\subset V$ un sous-espace et $p_U$ la projection orthogonale sur $U$ : $\\|p_U(v)\\| \\leq \\|v\\|$, avec égalité si et seulement si $v \\in U$.",
+  "piege": {
+   "texte": "$\\|p_U(v)\\| \\leq \\|v\\|$, avec égalité si et seulement si $v \\in U^\\perp$.",
+   "erreur": "Si $v \\in U^\\perp$, la projection est $0$. L'égalité, c'est quand $v \\in U$."
+  },
+  "etat_initial": "nouveau",
+  "priorite": 2
+ },
+ {
+  "id": "al-99",
+  "matiere": "algebre",
+  "chapitre": 7,
+  "type": "enonce",
+  "ref": "Lemme 7.19",
+  "question": "Groupe orthogonal $O(n)$",
+  "reponse": "$O(n) = \\{A \\in M_n(\\mathbb{R}) : A^t A = \\mathrm{Id}_n\\}$, c'est-à-dire les matrices qui conservent le produit scalaire. Alors $A^{-1} = A^t$.",
+  "piege": {
+   "texte": "$O(n) = \\{A \\in M_n(\\mathbb{R}) : A^t = A\\}$.",
+   "erreur": "Ça, ce sont les matrices symétriques. Orthogonale : $A^t A = \\mathrm{Id}_n$."
+  },
+  "etat_initial": "nouveau",
+  "priorite": 2
+ },
+ {
+  "id": "al-100",
+  "matiere": "algebre",
+  "chapitre": 7,
+  "type": "enonce",
+  "ref": "Lemme 7.21",
+  "question": "Changement de base entre deux bases orthonormées",
+  "reponse": "Si $B$ et $C$ sont deux bases orthonormées de $\\mathbb{R}^n$, alors $P_{C,B} \\in O(n)$.",
+  "piege": {
+   "texte": "Si $B$ et $C$ sont deux bases de $\\mathbb{R}^n$, alors $P_{C,B} \\in O(n)$.",
+   "erreur": "Il manque \"orthonormées\". En général, $P_{C,B}$ est seulement inversible."
+  },
+  "etat_initial": "nouveau",
+  "priorite": 2
+ },
+ {
+  "id": "al-101",
+  "matiere": "algebre",
+  "chapitre": 7,
+  "type": "enonce",
+  "ref": "Lemme 7.22",
+  "question": "Déterminant et valeurs propres réelles d'une matrice orthogonale",
+  "reponse": "Si $A \\in O(n)$ : $\\operatorname{Det}(A) \\in \\{+1, -1\\}$ et $\\operatorname{Spec}_{\\mathbb{R}}(A) \\subset \\{+1, -1\\}$.",
+  "piege": {
+   "texte": "Si $\\operatorname{Det}(A) = \\pm 1$, alors $A \\in O(n)$.",
+   "erreur": "C'est la réciproque, fausse : $\\begin{pmatrix} 1 & 1 \\\\ 0 & 1 \\end{pmatrix}$ a pour déterminant $1$ sans être orthogonale."
+  },
+  "etat_initial": "nouveau",
+  "priorite": 2
+ },
+ {
+  "id": "al-102",
+  "matiere": "algebre",
+  "chapitre": 7,
+  "type": "enonce",
+  "ref": "Lemme 7.23",
+  "question": "Matrice orthogonale et distances",
+  "reponse": "Si $A \\in O(n)$ : $\\|Ay - Ax\\| = \\|y - x\\|$ pour tous $x, y \\in \\mathbb{R}^n$. $A$ conserve les distances.",
+  "piege": {
+   "texte": "Si $A \\in O(n)$ : $Ax = x$ pour tout $x \\in \\mathbb{R}^n$.",
+   "erreur": "Elle conserve les distances, elle ne laisse pas les points fixes. Exemple : une rotation."
+  },
+  "etat_initial": "nouveau",
+  "priorite": 2
+ },
+ {
+  "id": "al-103",
+  "matiere": "algebre",
+  "chapitre": 7,
+  "type": "enonce",
+  "ref": "Thm 7.24",
+  "question": "Forme d'une matrice de $O(3)$",
+  "reponse": "Pour $A \\in O(3)$, il existe une base orthonormée $B$ de $\\mathbb{R}^3$ telle que $$M(f_A)_B = \\begin{pmatrix} \\operatorname{Det}(A) & 0 & 0 \\\\ 0 & \\cos\\alpha & -\\sin\\alpha \\\\ 0 & \\sin\\alpha & \\cos\\alpha \\end{pmatrix}$$",
+  "piege": {
+   "texte": "Toute $A \\in O(3)$ est diagonalisable sur $\\mathbb{R}$ dans une base orthonormée.",
+   "erreur": "Pas en général : une rotation d'angle $\\frac{\\pi}{2}$ ne l'est pas. On obtient seulement un bloc de rotation."
+  },
+  "etat_initial": "nouveau",
+  "priorite": 2
+ },
+ {
+  "id": "al-104",
+  "matiere": "algebre",
+  "chapitre": 7,
+  "type": "enonce",
+  "ref": "Cor. 7.25",
+  "question": "Trouver l'angle d'une matrice de $O(3)$ avec la trace",
+  "reponse": "$\\operatorname{Det}(A) = 1$ : identité si $\\operatorname{Tr}(A) = 3$, sinon rotation d'axe $E_1$ avec $\\operatorname{Tr}(A) = 2\\cos\\alpha + 1$. $\\operatorname{Det}(A) = -1$ : réflexion par rapport au plan $E_1$ si $\\operatorname{Tr}(A) = 1$, sinon rotation d'axe $E_{-1}$ avec $\\operatorname{Tr}(A) = 2\\cos\\alpha - 1$, composée avec la réflexion par rapport à $E_{-1}^\\perp$.",
+  "piege": {
+   "texte": "Si $A \\in O(3)$ et $\\operatorname{Det}(A) = 1$, l'angle de la rotation vérifie $\\operatorname{Tr}(A) = 2\\cos\\alpha$.",
+   "erreur": "Il manque $+1$, qui vient de l'axe : $\\operatorname{Tr}(A) = 2\\cos\\alpha + 1$."
+  },
+  "etat_initial": "nouveau",
+  "priorite": 2
+ },
+ {
+  "id": "al-105",
+  "matiere": "algebre",
+  "chapitre": 7,
+  "type": "enonce",
+  "ref": "Déf. 7.26 et Cor. 7.28",
+  "question": "Matrice symétrique et diagonalisable",
+  "reponse": "$A \\in M_n(\\mathbb{R})$ est symétrique si $A = A^t$. Toute matrice symétrique réelle est diagonalisable.",
+  "piege": {
+   "texte": "$A \\in M_n(\\mathbb{R})$ est symétrique si $A^{-1} = A^t$.",
+   "erreur": "Ça, c'est orthogonale. Symétrique : $A = A^t$."
+  },
+  "etat_initial": "nouveau",
+  "priorite": 2
+ },
+ {
+  "id": "al-106",
+  "matiere": "algebre",
+  "chapitre": 7,
+  "type": "enonce",
+  "ref": "Cor. 7.29",
+  "question": "Décomposition en valeurs singulières (SVD)",
+  "reponse": "Pour toute $M \\in M_{m,n}(\\mathbb{R})$, il existe $Q \\in O(m)$, $P \\in O(n)$ et $\\Sigma \\in M_{m,n}(\\mathbb{R})$ diagonale telles que $M = Q\\,\\Sigma\\,P^t$.",
+  "piege": {
+   "texte": "Seules les matrices carrées symétriques admettent une décomposition $M = Q\\,\\Sigma\\,P^t$ avec $Q$, $P$ orthogonales et $\\Sigma$ diagonale.",
+   "erreur": "Elle existe pour toute matrice réelle, même rectangulaire."
+  },
+  "etat_initial": "nouveau",
+  "priorite": 2
+ }
+]
