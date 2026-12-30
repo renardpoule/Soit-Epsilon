@@ -989,10 +989,13 @@ addEventListener('storage', (ev) => {
 
 function installerHorsLigne() {
   if (!('serviceWorker' in navigator)) return;
-  const dejaControle = !!navigator.serviceWorker.controller;
+  let dejaControle = !!navigator.serviceWorker.controller;
   navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' }).catch(() => {});
   navigator.serviceWorker.addEventListener('controllerchange', () => {
-    if (!dejaControle) return; // première visite : rien à recharger
+    if (!dejaControle) { // première visite : rien à recharger
+      dejaControle = true;
+      return;
+    }
     if (ecran === 'partie' || ecran === 'fin' || ['nouveau', 'code', 'retrouver'].includes(ecran) || dialogue.open) majEnAttente = true;
     else location.reload();
   });
@@ -1011,6 +1014,7 @@ async function demarrer() {
   const liste = S.profils();
   const connu = liste.find((p) => [S.joueurSession(), S.resterConnecte()].includes(p.id) && S.chargerLien(p.id) && !S.chargerLien(p.id).perime);
   if (connu) entrer(connu.id);
+  else if (liste.length === 1) ACTIONS.ouvrir(liste[0].id);
   else aller(liste.length ? 'profils' : 'nouveau');
   document.fonts.ready.then(() => ajuster(vue));
   installerHorsLigne();

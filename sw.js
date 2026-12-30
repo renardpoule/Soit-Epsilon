@@ -1,5 +1,5 @@
 // VERSION et FICHIERS sont écrits par outils/version.mjs.
-const VERSION = 'd0571052';
+const VERSION = '5653a88d';
 const FICHIERS = [
   './',
   './cartes.json',
